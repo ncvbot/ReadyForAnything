@@ -12,7 +12,7 @@
 //   npm install --prefix hazards
 //   npm run start:trip            # = hazards/node_modules/.bin/tsx server/index.js
 // Env (repo-root .env or hazards/.env): TAVILY_API_KEY, ANTHROPIC_API_KEY, and ORS_API_KEY for typed addresses.
-import { createRouteFromRequest, UserInputError } from "../../server/services/routing.js";
+import { createRouteFromRequest, nowWithLocalOffset, resolvePlace, UserInputError } from "../../server/services/routing.js";
 import { DepartureOutOfRange, runCheck } from "../src/hazards.ts";
 
 /** Team decision (2026-12-12): "near your route" is 10 miles, whatever the request says. */
@@ -58,4 +58,60 @@ export async function handleTrip(request, { fast = false, route = createRouteFro
 
 function fail(status, error, message) {
   return { status, body: { error, message } };
+}
+
+/**
+ * Place check (front end's POST /check, CheckRequest { location, lang } -> CheckResponse): the same hazard
+ * check (official sources + Tavily local reports read and verified by Claude) for a one-point "trip" that
+ * starts and ends at the place, leaving now.
+ */
+export async function handleCheck(request, { fast = false } = {}) {
+  const text = typeof request?.location === "string" ? request.location.trim() : "";
+  if (!text) return fail(400, "empty_query", "Enter a place or an address.");
+  let place;
+  try {
+    place = await resolvePlace(text, { apiKey: process.env.ORS_API_KEY });
+  } catch (e) {
+    if (e instanceof UserInputError) return fail(400, e.code ?? "bad_request", e.message);
+    console.error("place lookup failed:", e.message);
+    return fail(502, "upstream_unavailable", "We couldn't look up that place. Please try again in a minute.");
+  }
+  const departAt = nowWithLocalOffset();
+  const trip = {
+    trip_id: "check",
+    depart_at: departAt,
+    origin: { name: place.name, lat: place.lat, lon: place.lon },
+    stops: [{ name: place.name, lat: place.lat, lon: place.lon }],
+    path: [{ lat: place.lat, lon: place.lon, eta: departAt, road: null }],
+  };
+  try {
+    const result = await runCheck({
+      trip,
+      nearbyRadiusMiles: NEARBY_MILES,
+      localReports: !fast,
+      tavilyKey: process.env.TAVILY_API_KEY,
+      anthropicKey: process.env.ANTHROPIC_API_KEY,
+    });
+    if (result.points.every((p) => !p.covered)) {
+      return fail(400, "outside_coverage", result.coverage.note ?? "We're focused on Southern California for now.");
+    }
+    const t = result.trip_response;
+    const advisories = t.advisories.map((a) => ({ ...a, relation: a.relation === "near_route" ? "near_route" : "at_location", route_order: null }));
+    const here = advisories.filter((a) => a.relation === "at_location");
+    const names = [...new Set(here.map((a) => a.title))];
+    return {
+      status: 200,
+      body: {
+        query: t.to,
+        status: t.status,
+        summary: here.length ? `${names.join(", ")}.` : "No advisories here right now.",
+        checked_at: t.checked_at,
+        sources_checked: t.sources_checked,
+        advisories,
+      },
+    };
+  } catch (e) {
+    console.error("place check failed:", e.message);
+    return fail(502, "upstream_unavailable", "We couldn't reach our sources right now. Please try again in a minute.");
+  }
 }

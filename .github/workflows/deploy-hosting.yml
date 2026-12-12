@@ -61,9 +61,14 @@ jobs:
       - name: Build front end
         run: |
           URL="https://us-central1-$PROJECT_ID.cloudfunctions.net/trip"
-          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://wpwt.web.app' -H 'Access-Control-Request-Method: POST' "$URL" || true)
-          if [ "$CODE" = "204" ]; then echo "::notice::Live trip check at $URL"; export NEXT_PUBLIC_TRIP_API_URL="$URL";
-          else echo "::warning::Trip function not reachable ($CODE): building with sample trip data"; fi
+          # Go live only if a real trip check (official sources only, ?fast=1) returns a valid answer.
+          CODE=$(curl -s -m 90 -o check.json -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+            -d '{"from":"34.0522,-118.2437","to":"33.8303,-116.5453","depart":"now","lang":"en"}' "$URL?fast=1" || true)
+          if [ "$CODE" = "200" ] && jq -e '.route.geometry.coordinates | length > 1' check.json >/dev/null; then
+            echo "::notice::Live trip check works at $URL"; export NEXT_PUBLIC_TRIP_API_URL="$URL"
+          else
+            echo "::warning::Trip check not working ($CODE): building with sample data"; head -c 400 check.json || true
+          fi
           npm ci --prefix frontend
           npm run build:static --prefix frontend
 
