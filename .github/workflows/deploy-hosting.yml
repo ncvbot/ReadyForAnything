@@ -1,0 +1,50 @@
+name: Deploy to Firebase Hosting
+
+# Deploys public/ to https://ready4any.web.app (site "ready4any" in Firebase project ncweblink).
+# Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key)
+# The project comes from repo variable FIREBASE_PROJECT_ID if set, else .firebaserc.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write service account key
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is empty or missing"; exit 1; fi
+          if [ -z "$PROJECT_ID" ]; then PROJECT_ID=$(jq -r .projects.default .firebaserc); fi
+          echo "PROJECT_ID=$PROJECT_ID" >> "$GITHUB_ENV"
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          if ! jq -e '.type == "service_account"' "$RUNNER_TEMP/sa.json" >/dev/null; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT is not a service account JSON key"; exit 1
+          fi
+          KEY_PROJECT=$(jq -r .project_id "$RUNNER_TEMP/sa.json")
+          echo "::notice::Key project: $KEY_PROJECT, target project: $PROJECT_ID"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Deploy
+        run: |
+          set -o pipefail
+          if ! npx --yes firebase-tools@latest deploy --only hosting --project "$PROJECT_ID" --non-interactive 2>&1 | tee deploy.log; then
+            grep -v 'npm warn' deploy.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
+            exit 1
+          fi
+
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
