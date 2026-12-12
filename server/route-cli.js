@@ -28,7 +28,6 @@ const { values } = parseArgs({
     from: { type: 'string' },
     to: { type: 'string' },
     depart: { type: 'string' },
-    leave: { type: 'string' },
     'trip-id': { type: 'string' },
     mode: { type: 'string', default: 'driving' },
     provider: { type: 'string', default: 'valhalla' },
@@ -47,15 +46,14 @@ if (values.help || (!values.input && !haveFlags)) {
 
 Options:
   --input <file>      Trip request JSON with start, end and depart_at (see trip_request_format.txt).
-                      When given, --from, --to, --depart, --leave, --trip-id and --mode are not used
+                      When given, --from, --to, --depart, --trip-id and --mode are not used
   --depart <time>     Departure time with offset, e.g. 2026-11-26T07:15:00-08:00 (default: now)
-  --leave <time>      When the traveller leaves the destination (default: null)
   --trip-id <id>      Value for trip_id (default: generated)
   --mode <mode>       ${Object.keys(MODES).join(' | ')} (default: driving)
   --provider <name>   ${PROVIDERS.join(' | ')} (default: valhalla; it names freeways, ors mostly does not)
   --out <file>        Write the check route (trip details JSON) to a new file instead of printing it
   --map-out <file>    Also write the map route (full line as GeoJSON, longitude first) to a new file
-  --spacing <metres>  Distance between check route points (default: 1500; 0 keeps every point)
+  --spacing <metres>  Thin the check route to a point about this often (default: 0, every point)
   --save-raw <file>   Also write the provider's untouched response to a new file
                       (for test fixtures; it contains the route's coordinates)`);
   process.exit(values.help ? 0 : 1);
@@ -79,7 +77,6 @@ try {
     from: values.from,
     to: values.to,
     departAt: values.depart,
-    leaveAt: values.leave ?? null,
     tripId: values['trip-id'],
     mode: values.mode,
     provider: values.provider,
@@ -95,7 +92,7 @@ try {
   }
   if (values['map-out']) {
     await writeFile(values['map-out'], JSON.stringify(mapRoute, null, 2) + '\n', { flag: 'wx' });
-    console.error(`Wrote map route (${mapRoute.line.geometry.coordinates.length} points) to ${values['map-out']}`);
+    console.error(`Wrote map route (${mapRoute.route.geometry.coordinates.length} points) to ${values['map-out']}`);
   }
   if (values.out) {
     await writeFile(values.out, json + '\n', { flag: 'wx' });

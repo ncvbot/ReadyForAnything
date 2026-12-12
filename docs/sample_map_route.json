@@ -1,9 +1,15 @@
 {
-  "from_label": "Irvine Spectrum, Irvine, CA, USA",
-  "to_label": "Main Beach, Laguna Beach, CA",
-  "line": {
-    "type": "Feature",
-    "properties": {},
+  "from": {
+    "label": "Irvine Spectrum, Irvine, CA, USA",
+    "lat": 33.656444,
+    "lng": -117.749381
+  },
+  "to": {
+    "label": "Main Beach, Laguna Beach, CA",
+    "lat": 33.5427,
+    "lng": -117.7854
+  },
+  "route": {
     "geometry": {
       "type": "LineString",
       "coordinates": [
@@ -1720,6 +1726,8 @@
           33.542764
         ]
       ]
-    }
+    },
+    "distance_miles": 9.9,
+    "duration_minutes": 15
   }
 }

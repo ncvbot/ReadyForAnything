@@ -27,6 +27,15 @@ body {
   background: var(--surface);
 }
 
+/* Marks the page as a test tool, so it is not mistaken for the product. */
+.test-note {
+  margin: 0;
+  padding: 4px 16px;
+  background: #e8e8e8;
+  color: #333;
+  font-size: 0.8125rem;
+}
+
 /* Safety banner: always visible, never scrolls away. */
 .banner {
   margin: 0;

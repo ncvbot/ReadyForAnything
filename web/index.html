@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Route map</title>
+  <title>Route test tool</title>
   <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -14,9 +14,14 @@
     In an emergency call 911. Follow official instructions.
   </p>
 
+  <!-- This page is a test tool for the route step, not the product's front end. -->
+  <p class="test-note" role="note">
+    Test tool for the route step. Not the product's front end.
+  </p>
+
   <div class="layout">
     <section class="panel" aria-label="Trip">
-      <h1>Plan a route</h1>
+      <h1>Route test tool</h1>
 
       <form id="route-form" novalidate>
         <label for="from">Start</label>
@@ -55,7 +60,7 @@
           <div><dt>To</dt><dd id="destination-name"></dd></div>
         </dl>
 
-        <h2>Roads at the check points</h2>
+        <h2>Roads on this route</h2>
         <ol id="roads" class="roads"></ol>
 
         <p class="disclaimer">

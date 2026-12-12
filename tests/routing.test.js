@@ -21,7 +21,9 @@ import {
   normalizeValhalla,
   parseOffsetMinutes,
   parseTripRequest,
+  resolveDeparture,
   resolvePlace,
+  UNNAMED_ROAD,
 } from '../server/services/routing.js';
 
 // Recorded responses, named explicitly (never picked by pattern).
@@ -108,17 +110,16 @@ test('decodePolyline decodes the published reference example', () => {
 
 // --- Shaping the output -----------------------------------------------------
 
-test('buildTripDetails produces the team format with the same keys as the sample', () => {
+test('buildTripDetails produces the fields of the check route', () => {
   const trip = buildTripDetails({
     route: sampleRoute(),
     tripId: 'demo-thanksgiving',
     departAt: DEPART,
     destination,
-    leaveAt: '2026-11-26T10:00:00-08:00',
   });
 
   assert.deepEqual(Object.keys(trip), ['trip_id', 'depart_at', 'stops', 'path']);
-  assert.deepEqual(Object.keys(trip.stops[0]), ['name', 'lat', 'lon', 'arrive_at', 'leave_at']);
+  assert.deepEqual(Object.keys(trip.stops[0]), ['name', 'lat', 'lon', 'arrive_at']);
   assert.deepEqual(Object.keys(trip.path[0]), ['lat', 'lon', 'eta', 'road']);
 
   assert.equal(trip.trip_id, 'demo-thanksgiving');
@@ -129,7 +130,6 @@ test('buildTripDetails produces the team format with the same keys as the sample
       lat: 33.63,
       lon: -117.75,
       arrive_at: '2026-11-26T07:18:00-08:00',
-      leave_at: '2026-11-26T10:00:00-08:00',
     },
   ]);
 });
@@ -147,7 +147,6 @@ test('with spacing 0 the path has one entry per route point, with interpolated t
     // Last point keeps its road; the zero-length arrival step must not blank it.
     { lat: 33.63, lon: -117.75, eta: '2026-11-26T07:18:00-08:00', road: 'Second Road' },
   ]);
-  assert.equal(trip.stops[0].leave_at, null);
 });
 
 test('buildTripDetails rejects steps that point outside the route line or leave a gap', () => {
@@ -169,8 +168,13 @@ function longStraightRoute() {
   return { coords, steps: [{ first: 0, last: 100, duration: 1000, road: 'Long Road' }] };
 }
 
-test('check route keeps the first point, one about every 1.5 km, and the last', () => {
+test('by default the check route keeps every point of the line', () => {
   const trip = buildTripDetails({ route: longStraightRoute(), tripId: 't', departAt: DEPART, destination });
+  assert.equal(trip.path.length, 101);
+});
+
+test('with spacing 1500 the check route keeps the first point, one about every 1.5 km, and the last', () => {
+  const trip = buildTripDetails({ route: longStraightRoute(), tripId: 't', departAt: DEPART, destination, spacingMeters: 1500 });
 
   // 11.1 km at 1.5 km spacing: points at 0, 1.56, 3.11, ... 10.9 km, plus the end.
   assert.equal(trip.path.length, 9);
@@ -189,18 +193,36 @@ test('map route is the full line as GeoJSON, longitude first, with both labels',
   const route = sampleRoute();
   const mapRoute = buildMapRoute({ route, origin: { name: 'Start place', lat: 33.65, lon: -117.74 }, destination });
 
-  assert.deepEqual(Object.keys(mapRoute), ['from_label', 'to_label', 'line']);
-  assert.equal(mapRoute.from_label, 'Start place');
-  assert.equal(mapRoute.to_label, 'Main Beach, Laguna Beach');
-  assert.equal(mapRoute.line.type, 'Feature');
-  assert.equal(mapRoute.line.geometry.type, 'LineString');
+  // The shape of the front end's contract: from, to, route.
+  assert.deepEqual(Object.keys(mapRoute), ['from', 'to', 'route']);
+  assert.deepEqual(mapRoute.from, { label: 'Start place', lat: 33.65, lng: -117.74 });
+  assert.deepEqual(mapRoute.to, { label: 'Main Beach, Laguna Beach', lat: 33.63, lng: -117.75 });
+  assert.deepEqual(Object.keys(mapRoute.route), ['geometry', 'distance_miles', 'duration_minutes']);
+  assert.deepEqual(Object.keys(mapRoute.route.geometry), ['type', 'coordinates']); // a bare line, no Feature envelope
+  assert.equal(mapRoute.route.geometry.type, 'LineString');
+  // Two legs of 0.01 degrees of latitude (1.112 km each) and one of 0.01
+  // degrees of longitude at latitude 33.63 (0.926 km): 3.15 km, 1.96 miles.
+  assert.equal(mapRoute.route.distance_miles, 2);
+  // The sample route's steps take 180 seconds.
+  assert.equal(mapRoute.route.duration_minutes, 3);
   // Every point of the line, each as [longitude, latitude].
-  assert.deepEqual(mapRoute.line.geometry.coordinates, [
+  assert.deepEqual(mapRoute.route.geometry.coordinates, [
     [-117.74, 33.65],
     [-117.74, 33.64],
     [-117.74, 33.63],
     [-117.75, 33.63],
   ]);
+});
+
+test('check route writes "(unnamed road)" where the routing service has no name', () => {
+  const route = sampleRoute();
+  route.steps[1].road = null; // the second stretch has no name
+  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination, spacingMeters: 0 });
+
+  assert.equal(UNNAMED_ROAD, '(unnamed road)'); // the hazard check matches this exact text
+  assert.deepEqual(trip.path.map((p) => p.road), ['First Road', 'First Road', '(unnamed road)', '(unnamed road)']);
+  // `road` is always text, never null.
+  assert.ok(trip.path.every((p) => typeof p.road === 'string' && p.road !== ''));
 });
 
 // --- Converting provider responses -----------------------------------------
@@ -258,14 +280,16 @@ test('recorded Valhalla response: sound trip with freeway and state route names'
   assert.ok(roads.has('I 405 North / San Diego Freeway'));
   assert.ok(roads.has('CA 133'));
   // Only the last few metres to the door are unnamed.
-  const unnamed = trip.path.filter((p) => p.road === null).length;
+  const unnamed = trip.path.filter((p) => p.road === UNNAMED_ROAD).length;
   assert.ok(unnamed / trip.path.length < 0.05, `${unnamed} of ${trip.path.length} points unnamed`);
 });
 
-test('recorded Valhalla response: default check route is about 1.5 km apart, map route keeps every point', () => {
+test('recorded Valhalla response: a 1.5 km check route, and a map route with every point', () => {
   const route = normalizeValhalla(readFixture(VALHALLA_FIXTURE));
   const origin = { name: 'Irvine Spectrum', lat: 33.656466, lon: -117.749109 };
-  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination });
+  // By default the check route has every point, the same as the map line.
+  assert.equal(buildTripDetails({ route, tripId: 't', departAt: DEPART, destination }).path.length, route.coords.length);
+  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination, spacingMeters: 1500 });
   const mapRoute = buildMapRoute({ route, origin, destination });
 
   // A 16.2 km drive: about a dozen check points instead of several hundred.
@@ -281,7 +305,10 @@ test('recorded Valhalla response: default check route is about 1.5 km apart, map
     assert.ok(km <= 2, `points ${i - 1} and ${i} are ${km.toFixed(2)} km apart`);
   }
   // The check route's ends are the map route's ends.
-  const line = mapRoute.line.geometry.coordinates;
+  // The recorded drive is 16.2 km (10.1 miles) and about 15 minutes.
+  assert.ok(Math.abs(mapRoute.route.distance_miles - 10.1) <= 0.2, `${mapRoute.route.distance_miles} miles`);
+  assert.equal(mapRoute.route.duration_minutes, 15);
+  const line = mapRoute.route.geometry.coordinates;
   assert.equal(line.length, route.coords.length);
   assert.deepEqual([trip.path[0].lon, trip.path[0].lat], line[0]);
   assert.deepEqual([trip.path.at(-1).lon, trip.path.at(-1).lat], line.at(-1));
@@ -298,7 +325,7 @@ test('recorded openrouteservice response: sound trip, but most points unnamed', 
 
   // Documents why openrouteservice is not the default: the freeway and canyon
   // stretch comes back without a name.
-  const unnamed = trip.path.filter((p) => p.road === null).length;
+  const unnamed = trip.path.filter((p) => p.road === UNNAMED_ROAD).length;
   assert.ok(unnamed / trip.path.length > 0.5);
 });
 
@@ -374,8 +401,7 @@ test('createRoute with provider "ors" sends longitude first and the key in the h
   assert.deepEqual(JSON.parse(directions.options.body), {
     coordinates: [[-117.74, 33.65], [-117.75, 33.63]],
   });
-  // Four sample points 1.1 km apart: thinning keeps the first, third and last.
-  assert.equal(trip.path.length, 3);
+  assert.equal(trip.path.length, 4);
 });
 
 test('createRoute reports bad inputs and failed requests clearly', async () => {
@@ -437,6 +463,94 @@ test('parseTripRequest says which field is wrong', () => {
   assert.equal(parseTripRequest({ ...good, trip_id: undefined }).tripId, undefined);
 });
 
+// --- The front end's request: { from, to, depart } ---------------------------
+
+// A fixed clock: 12:20 pm on December 12, 2026, Southern California time.
+const NOON_ISH = new Date('2026-12-12T12:20:00-08:00');
+
+test('depart "now" is the current time, written in Southern California time', () => {
+  assert.equal(resolveDeparture('now', NOON_ISH), '2026-12-12T12:20:00-08:00');
+  // The same instant given in UTC still comes out in region time.
+  assert.equal(resolveDeparture('now', new Date('2026-12-12T20:20:00Z')), '2026-12-12T12:20:00-08:00');
+  // Summer: Pacific Daylight Time.
+  assert.equal(resolveDeparture('now', new Date('2026-07-04T15:00:00-07:00')), '2026-07-04T15:00:00-07:00');
+});
+
+test('depart "later_today" is halfway between now and midnight tonight', () => {
+  // 12:20 pm: 11 h 40 min to midnight, half is 5 h 50 min -> 6:10 pm.
+  assert.equal(resolveDeparture('later_today', NOON_ISH), '2026-12-12T18:10:00-08:00');
+  // 9:00 pm: 3 h to midnight, half is 1 h 30 min -> 10:30 pm.
+  assert.equal(resolveDeparture('later_today', new Date('2026-12-12T21:00:00-08:00')), '2026-12-12T22:30:00-08:00');
+  // Just after midnight: about noon.
+  assert.equal(resolveDeparture('later_today', new Date('2026-12-12T00:01:00-08:00')), '2026-12-12T12:00:00-08:00');
+  // In the last minute of the day it is never earlier than now.
+  assert.equal(resolveDeparture('later_today', new Date('2026-12-12T23:59:30-08:00')), '2026-12-12T23:59:30-08:00');
+});
+
+test('depart "tomorrow" is noon tomorrow, including across a clock change', () => {
+  assert.equal(resolveDeparture('tomorrow', NOON_ISH), '2026-12-13T12:00:00-08:00');
+  assert.equal(resolveDeparture('tomorrow', new Date('2026-12-12T23:50:00-08:00')), '2026-12-13T12:00:00-08:00');
+  // Clocks go forward on March 8, 2026 and back on November 1, 2026.
+  assert.equal(resolveDeparture('tomorrow', new Date('2026-03-07T20:00:00-08:00')), '2026-03-08T12:00:00-07:00');
+  assert.equal(resolveDeparture('tomorrow', new Date('2026-10-31T20:00:00-07:00')), '2026-11-01T12:00:00-08:00');
+});
+
+test('a picked time is used exactly as given; anything else is refused', () => {
+  assert.equal(resolveDeparture('2026-12-13T08:30:00-08:00', NOON_ISH), '2026-12-13T08:30:00-08:00');
+  assert.throws(() => resolveDeparture('soon', NOON_ISH), /depart "soon" is not "now", "later_today", "tomorrow"/);
+  assert.throws(() => resolveDeparture('2026-12-13T08:30:00', NOON_ISH), /exact time with an offset/);
+  assert.throws(() => resolveDeparture(undefined, NOON_ISH), /"depart" is missing/);
+});
+
+test('parseTripRequest accepts the front end shape: typed text, a start-time word, lang ignored', () => {
+  const parsed = parseTripRequest(
+    { from: ' Irvine Spectrum Center ', to: '33.5427, -117.7854', depart: 'tomorrow', lang: 'es' },
+    NOON_ISH
+  );
+  assert.deepEqual(parsed, {
+    tripId: undefined,
+    departAt: '2026-12-13T12:00:00-08:00',
+    start: { name: 'Irvine Spectrum Center' },                        // text: looked up later
+    end: { name: '33.5427, -117.7854', lat: 33.5427, lon: -117.7854 }, // "lat,lon": used as given
+  });
+  assert.throws(() => parseTripRequest({ from: '', to: 'b', depart: 'now' }, NOON_ISH), /"from" is missing/);
+  assert.throws(() => parseTripRequest({ from: 'a', depart: 'now' }, NOON_ISH), /"to" is missing/);
+});
+
+test('createRouteFromRequest builds a route from the front end shape', async () => {
+  const calls = [];
+  const { trip, mapRoute } = await createRouteFromRequest(
+    { from: 'Irvine Spectrum Center', to: 'Main Beach, Laguna Beach', depart: 'later_today', lang: 'es' },
+    { apiKey: 'test-key', now: NOON_ISH, fetchImpl: fakeFetch(calls, readFixture(VALHALLA_FIXTURE)) }
+  );
+  // Two lookups (both places are text) and one directions call.
+  assert.equal(calls.length, 3);
+  assert.equal(trip.depart_at, '2026-12-12T18:10:00-08:00');
+  assert.equal(trip.path[0].eta, '2026-12-12T18:10:00-08:00');
+  assert.ok(trip.trip_id.startsWith('trip-'));
+  // The check route has every point, so it matches the map line point for point.
+  assert.equal(mapRoute.route.geometry.coordinates.length, trip.path.length);
+});
+
+test('errors carry the names in the front end contract', async () => {
+  const codeOf = (fn) => { try { fn(); } catch (error) { return error.code; } return 'no error'; };
+  // A blank start or destination.
+  assert.equal(codeOf(() => parseTripRequest({ from: '  ', to: 'b', depart: 'now' }, NOON_ISH)), 'empty_query');
+  assert.equal(codeOf(() => parseTripRequest({ from: 'a', depart: 'now' }, NOON_ISH)), 'empty_query');
+  assert.equal(codeOf(() => parseTripRequest({ start: { name: '' }, end: { name: 'b' }, depart_at: DEPART })), 'empty_query');
+  // Anything else wrong with the request.
+  assert.equal(codeOf(() => parseTripRequest({ from: 'a', to: 'b', depart: 'soon' }, NOON_ISH)), 'bad_request');
+  assert.equal(codeOf(() => parseTripRequest('not an object')), 'bad_request');
+  // A place the lookup cannot find.
+  await assert.rejects(
+    createRouteFromRequest(
+      { from: 'zzzz', to: 'Main Beach', depart: 'now' },
+      { apiKey: 'test-key', now: NOON_ISH, fetchImpl: async () => ({ ok: true, status: 200, text: async () => JSON.stringify({ features: [] }) }) }
+    ),
+    (error) => error.code === 'location_not_found'
+  );
+});
+
 test('createRouteFromRequest looks up a name-only place and uses given coordinates as they are', async () => {
   const calls = [];
   const { trip, mapRoute, start } = await createRouteFromRequest(readFixture(SAMPLE_REQUEST), {
@@ -454,6 +568,9 @@ test('createRouteFromRequest looks up a name-only place and uses given coordinat
   });
 
   assert.equal(start.name, 'Irvine, CA, USA'); // the lookup's label
+  // The start is written in the check route as `origin`, before the stops.
+  assert.deepEqual(Object.keys(trip), ['trip_id', 'depart_at', 'origin', 'stops', 'path']);
+  assert.deepEqual(trip.origin, { name: 'Irvine, CA, USA', lat: 33.65, lon: -117.74 });
   assert.equal(trip.trip_id, 'demo-thanksgiving');
   assert.equal(trip.depart_at, '2026-11-26T07:15:00-08:00');
   // The end had coordinates, so its name and position come straight from the request.
@@ -461,11 +578,12 @@ test('createRouteFromRequest looks up a name-only place and uses given coordinat
     { name: trip.stops[0].name, lat: trip.stops[0].lat, lon: trip.stops[0].lon },
     { name: 'Main Beach, Laguna Beach, CA', lat: 33.5427, lon: -117.7854 }
   );
-  assert.equal(trip.stops[0].leave_at, null);
+  // The stop has no leave time: the trip is one way, A to B.
+  assert.equal('leave_at' in trip.stops[0], false);
   // The map route carries the looked-up start label and the given end name.
-  assert.equal(mapRoute.from_label, 'Irvine, CA, USA');
-  assert.equal(mapRoute.to_label, 'Main Beach, Laguna Beach, CA');
-  assert.ok(mapRoute.line.geometry.coordinates.length > trip.path.length);
+  assert.deepEqual(mapRoute.from, { label: 'Irvine, CA, USA', lat: 33.65, lng: -117.74 });
+  assert.deepEqual(mapRoute.to, { label: 'Main Beach, Laguna Beach, CA', lat: 33.5427, lng: -117.7854 });
+  assert.equal(mapRoute.route.geometry.coordinates.length, trip.path.length);
 });
 
 test('createRouteFromRequest needs no key when both places have coordinates', async () => {

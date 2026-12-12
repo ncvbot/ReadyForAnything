@@ -1,12 +1,17 @@
 // Web server for the routing and mapping workstream.
 //
-//   GET  /                 the page (web/index.html)
+// POST /api/route is the part other code calls. The page it also serves is a
+// test tool for looking at a route on a map, not the product's front end.
+//
+//   GET  /                 the test tool page (web/index.html)
 //   GET  /app.js, /styles.css
 //   GET  /vendor/maplibre/<file>   the pinned MapLibre files from node_modules
-//   POST /api/route        a trip request (trip_request_format.txt):
+//   POST /api/route        a trip request, in either accepted shape:
+//                            { from, to, depart }   (the front end's; depart is "now",
+//                                                    "later_today", "tomorrow" or an ISO time)
 //                            { start: {name, lat?, lon?}, end: {...}, depart_at, trip_id? }
 //                          -> { trip: <check route: trip details JSON>,
-//                               map_route: <map route: GeoJSON line + labels>,
+//                               map_route: <map route: from, to, route, as in the front end's contract>,
 //                               start: { name, lat, lon } }
 //
 // Keys stay on the server: the browser only ever talks to this server, which
@@ -91,25 +96,31 @@ async function readJsonBody(req) {
 async function handleRoute(req, res) {
   try {
     const body = await readJsonBody(req);
-    // The body is a trip request (trip_request_format.txt); it is checked
+    // The body is a trip request in either accepted shape; it is checked
     // inside createRouteFromRequest before any outside service is called.
     const { trip, mapRoute, start } = await inTurn(() =>
       createRouteFromRequest(body, { apiKey: process.env.ORS_API_KEY })
     );
     // Two routes come back from one request:
     //   trip       the check route: the team's trip details format, with a
-    //              path point about every 1.5 km (for the hazard check)
-    //   map_route  the full line as GeoJSON, longitude first (for the map)
+    //              every point of the line (for the hazard check)
+    //   map_route  from, to and route in the front end's contract form; the
+    //              line is GeoJSON, longitude first (for the map)
     // `start` is the place the start text was matched to.
     sendJson(res, 200, { trip, map_route: mapRoute, start });
   } catch (error) {
+    // Errors use the names in the front end's contract: `error` is the name,
+    // `message` is a sentence for developers and logs.
     if (error instanceof UserInputError) {
-      sendJson(res, 400, { error: error.message });
+      sendJson(res, 400, { error: error.code, message: error.message });
     } else {
       // Log the reason for the operator, but not the request (it holds
       // locations). The services' own messages do not echo addresses or keys.
       console.error(`Route request failed: ${error.message}`);
-      sendJson(res, 502, { error: 'The routing service could not produce a route. Check the two places and try again.' });
+      sendJson(res, 502, {
+        error: 'upstream_unavailable',
+        message: 'The routing service could not produce a route. Check the two places and try again.',
+      });
     }
   }
 }

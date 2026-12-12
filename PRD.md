@@ -14,10 +14,12 @@ This workstream covers **routing and mapping only**:
 1. Take a starting point, a destination and a departure time.
 2. Produce two outputs from that route (section 8.6):
    - a **check route** in the team's trip details format
-     (`trip_details_format.txt`), with a point about every 1.5 km, for the
-     hazard check;
+     (`trip_details_format.txt`), with a time and road for every point of
+     the line, for the hazard check;
    - a **map route**, the full line as GeoJSON, for drawing.
-3. Show the map route on a map, possibly with hazard icons along it.
+3. Show the map route on a map, possibly with hazard icons along it. The
+   page in this workstream (`web/`) is a **test tool** for checking routes; the
+   product's map is built by the front end from the map route.
 
 The search for disasters and issues along the route (Tavily) is built
 separately by a teammate, using the route output as its input. The sections
@@ -234,7 +236,7 @@ brief only, not on the map.
 ```
 /server        backend routes and service clients
 /server/services   tavily, claude, routing (one file each)
-/web           the page, styles, and map code
+/web           the route test tool: page, styles, and map code (not the product's front end)
 /docs          this document and notes
 /tests         tests for the brief builder and routing
 ```
@@ -248,20 +250,23 @@ they always agree. Field-by-field detail and samples are in
 | | Check route | Map route |
 |---|---|---|
 | Purpose | Input to the hazard check: where the traveller is, when, and on which road | Drawing the route on the map |
-| Points | The first point of the route, then one each time 1.5 kilometers has been driven, and always the last point | Every point on the route line |
+| Points | Every point on the route line | Every point on the route line |
 | Each point | `lat`, `lon`, `eta` (ISO 8601 with offset), `road` | Position only |
-| Format | Trip details (`trip_details_format.txt`): `trip_id`, `depart_at`, `stops`, `path` | `from_label`, `to_label`, and `line`: a GeoJSON Feature holding a LineString |
+| Format | Trip details (`trip_details_format.txt`): `trip_id`, `depart_at`, `stops`, `path` | `from` and `to` (each `label`, `lat`, `lng`) and `route`: `geometry` (a bare GeoJSON LineString), `distance_miles`, `duration_minutes` |
 | Coordinate order | Named fields, `lat` and `lon` | **Longitude first**: each pair is `[longitude, latitude]`, as GeoJSON requires |
-| Sample drive (Irvine Spectrum Center to Main Beach, 16 kilometers) | 12 points | 428 points |
+| Sample drive (Irvine Spectrum Center to Main Beach, 16 kilometers) | 428 points | 428 points |
 
 Requirements:
 
-1. **Check route spacing is 1.5 kilometers.** The hazard check looks up a
-   weather zone for every point, and its handoff notes ask for a point every 1
-   to 2 kilometers. Points at turns only were considered and rejected: a long
-   stretch with no turn (CA 133 runs 13.6 kilometers through Laguna Canyon as
-   one stretch) would have no points along it.
-2. **Times are worked out on the full line, then the path is thinned**, so
+1. **The check route carries every point of the route line.** The hazard
+   check (branch `feat/hazard-check`, as of 12:18 pm on December 12, 2026)
+   thins the path to a point about every 1.5 kilometers itself, and builds the
+   front end's map line and distance from the full path. A thinned path would
+   make that map line cut corners. Earlier the same day this requirement was
+   a point every 1.5 kilometers, because the hazard check's notes then asked
+   for that; the thinning code is kept as an option (`--spacing`), off by
+   default.
+2. **Times are worked out on the full line before any thinning**, so
    thinning never changes an `eta` or the arrival time.
 3. **The map route is GeoJSON** because MapLibre and Leaflet both draw it as
    it is, with no conversion step, and the front-end PRD already uses GeoJSON
@@ -274,8 +279,82 @@ Requirements:
    the command; two download buttons on the test page). `POST /api/route`
    returns both in one response, as `trip` and `map_route`.
 
-Known limit: a road shorter than the spacing can fall between two check points
-and not appear in the check route.
+6. **`road` is always text in the check route.** Where the routing service
+   has no name for a stretch (usually the last few meters into a car park),
+   the check route writes exactly `(unnamed road)`. This is the hazard check's
+   own label: its code declares `road` as text and looks for this value to
+   leave unnamed stretches out of its descriptions of where an advisory
+   applies. Before this decision the check route wrote `null`.
+
+7. **The check route names the start as `origin`**, with `name`, `lat` and
+   `lon`, in the same form as a stop. The original trip details format had a
+   place for stops but none for the start; the hazard check has an optional
+   `origin` field and uses it to say where the trip begins.
+
+8. **The stop has no `leave_at`.** The original trip details format had a
+   time for leaving the destination. The front end sends only a start time
+   (`depart`), and the hazard check has no stay length, so the field is
+   removed. `depart_at` and `arrive_at` stay.
+
+9. **The map route matches the front end's contract exactly** (`docs/API.md`
+   and `frontend/src/lib/contract.ts` on the `feat/web-prototype` branch):
+   `from` and `to` as `label`, `lat`, `lng`; `route.geometry` as a bare
+   GeoJSON LineString; `route.distance_miles`; `route.duration_minutes`. The
+   front end checks every response against that contract and shows the user
+   an error when a field is wrong. Note the two spellings: `lng` in the map
+   route (front end), `lon` in the check route (hazard check).
+
+### 8.7 Route input: the front end's request and the start time
+
+The route step accepts the request the front-end PRD (section 14) says the
+front end sends:
+
+```json
+{ "from": "Irvine Spectrum Center", "to": "Main Beach, Laguna Beach", "depart": "now", "lang": "es" }
+```
+
+- `from` and `to` are the text the user typed. The route step looks them up.
+- `lang` is not used by the route step.
+- The earlier request shape (`start`, `end`, `depart_at`, optional `trip_id`;
+  `trip_request_format.txt`) is still accepted, for a caller that already has
+  coordinates.
+
+`depart` carries one of the four choices on the trip screen. The route step
+turns it into one exact start time, because every `eta` on the route is
+counted from it:
+
+| Choice on the trip screen | `depart` value | Start time used |
+|---|---|---|
+| Leaving now | `"now"` | The time now |
+| Later today | `"later_today"` | Halfway between now and midnight tonight. At 12:20 pm that is 6:10 pm; at 9:00 pm it is 10:30 pm |
+| Tomorrow | `"tomorrow"` | Noon tomorrow |
+| Pick a time | An ISO 8601 time with a UTC offset | The time specified |
+
+Requirements:
+
+1. **All four are worked out in Southern California time** (the coverage
+   region), whatever clock the server runs on, and written with the UTC
+   offset.
+2. **The start time used is returned** as `depart_at` in the check route, so
+   the front end can show the user which time was checked.
+3. **"Later today" is given to the minute** and is never earlier than now.
+4. A `depart` value that is none of the four is refused with a message naming
+   the field.
+5. **The route step does not limit how far ahead or back the start time is.**
+   The front end limits trips to the next 48 hours (front-end PRD 7.4). If a
+   time outside that reaches the route step anyway, it builds the route. The
+   hazard check applies its own limit (15 minutes back, 48 hours ahead) and
+   will refuse such a trip.
+6. **Errors use the names in the front end's contract**, as `error`, with a
+   sentence for developers as `message`: `empty_query` (blank start or
+   destination), `location_not_found` (no match for a place), `bad_request`
+   (anything else wrong with the request) and `upstream_unavailable` (an
+   outside service failed). The route step does not send `outside_coverage`
+   or "Did you mean" `candidates`.
+
+The front-end PRD does not say what clock time "Later today" and "Tomorrow"
+mean; the two rules above are this workstream's decision and should be
+confirmed with the front end.
 
 ## 9. Acceptance criteria
 
@@ -357,3 +436,33 @@ Stop after any step and there is still something to show.
    check route with a point every 1.5 kilometers for the hazard check, and a
    map route as a GeoJSON line (longitude first) for drawing. Before this, one
    output carried every point of the line for both uses.
+6. **Unnamed roads (decided December 12, 2026).** The check route writes
+   `(unnamed road)` instead of `null` where a stretch has no name, to match
+   the hazard check (section 8.6, requirement 6).
+7. **Route input and start times (decided December 12, 2026).** Added section
+   8.7: the route step accepts the front end's `from` / `to` / `depart`
+   request, and translates the four start-time choices (now; later today =
+   halfway to midnight; tomorrow = noon; pick a time = as specified).
+8. **Map page relabeled as a test tool (decided December 12, 2026).** The
+   page in `web/` is kept for checking routes and is labeled as a test tool
+   on the page and in the docs. The product's map belongs to the front end.
+9. **No start-time limit in the route step (decided December 12, 2026).** The
+   front end enforces the 48-hour window; the route step runs whatever time
+   it is given (section 8.7, requirement 5).
+10. **`origin` added to the check route (decided December 12, 2026).** The
+    start's looked-up name and position are written as `origin` (section 8.6,
+    requirement 7).
+11. **`leave_at` removed from the check route (decided December 12, 2026).**
+    See section 8.6, requirement 8.
+12. **Map route matched to the front end's contract (decided December 12,
+    2026).** Bare line, `from` / `to` with `label`, `lat`, `lng`, plus
+    `distance_miles` and `duration_minutes` (section 8.6, requirement 9).
+    This replaces the `from_label` / `to_label` / `line` form agreed earlier
+    the same day.
+13. **Error names (decided December 12, 2026).** Errors from the route step
+    use the front end's error names (section 8.7, requirement 6).
+14. **Check route back to every point (decided December 12, 2026).** The
+    updated hazard check thins the path itself and draws the map line from
+    it, so the check route again carries every point (section 8.6,
+    requirement 1). This reverses the 1.5-kilometer spacing in change 5. The
+    map route is kept as a second output.
