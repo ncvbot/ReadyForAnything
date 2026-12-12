@@ -14,6 +14,8 @@
 // Env (repo-root .env or hazards/.env): TAVILY_API_KEY, ANTHROPIC_API_KEY, and ORS_API_KEY for typed addresses.
 import { createRouteFromRequest, nowWithLocalOffset, resolvePlace, UserInputError } from "../../server/services/routing.js";
 import { DepartureOutOfRange, runCheck } from "../src/hazards.ts";
+import { overview } from "../src/overview.ts";
+import { OverviewResponse } from "../test/frontend-contract.ts";
 
 /** Team decision (2026-12-12): "near your route" is 10 miles, whatever the request says. */
 const NEARBY_MILES = 10;
@@ -112,6 +114,19 @@ export async function handleCheck(request, { fast = false } = {}) {
     };
   } catch (e) {
     console.error("place check failed:", e.message);
+    return fail(502, "upstream_unavailable", "We couldn't reach our sources right now. Please try again in a minute.");
+  }
+}
+
+/** SoCal overview for the home map (OverviewResponse): live weather.gov alerts and CAL FIRE incidents. */
+export async function handleOverview() {
+  try {
+    // Checked against the front end's own schema, so a bad answer falls back to sample data instead of breaking the page.
+    const parsed = OverviewResponse.safeParse(await overview());
+    if (!parsed.success) throw new Error(JSON.stringify(parsed.error.issues.slice(0, 3)));
+    return { status: 200, body: parsed.data };
+  } catch (e) {
+    console.error("overview failed:", e.message);
     return fail(502, "upstream_unavailable", "We couldn't reach our sources right now. Please try again in a minute.");
   }
 }
