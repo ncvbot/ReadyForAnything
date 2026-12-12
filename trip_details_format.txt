@@ -1,0 +1,11 @@
+{
+  "trip_id": "demo-thanksgiving",
+  "depart_at": "2026-11-26T07:15:00-08:00",
+  "stops": [
+    {"name": "Main Beach, Laguna Beach", "lat": 33.5427, "lon": -117.7854,
+     "arrive_at": "2026-11-26T07:35:00-08:00", "leave_at": "2026-11-26T10:00:00-08:00"}
+  ],
+  "path": [
+    {"lat": 33.6500, "lon": -117.7400, "eta": "2026-11-26T07:15:00-08:00", "road": "San Diego Freeway"}
+  ]
+}

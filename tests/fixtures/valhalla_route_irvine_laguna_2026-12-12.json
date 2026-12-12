@@ -1,0 +1,216 @@
+{
+  "trip": {
+    "locations": [
+      {
+        "type": "break",
+        "lat": 33.656444,
+        "lon": -117.749381,
+        "side_of_street": "right",
+        "original_index": 0
+      },
+      {
+        "type": "break",
+        "lat": 33.543268,
+        "lon": -117.787398,
+        "side_of_street": "right",
+        "original_index": 1
+      }
+    ],
+    "legs": [
+      {
+        "maneuvers": [
+          {
+            "type": 2,
+            "instruction": "Drive south on Irvine Center Drive.",
+            "verbal_succinct_transition_instruction": "Drive south.",
+            "verbal_pre_transition_instruction": "Drive south on Irvine Center Drive.",
+            "verbal_post_transition_instruction": "Continue for 700 meters.",
+            "street_names": [
+              "Irvine Center Drive"
+            ],
+            "bearing_after": 174,
+            "time": 64.219,
+            "length": 0.687,
+            "cost": 111.953,
+            "begin_shape_index": 0,
+            "end_shape_index": 25,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 18,
+            "instruction": "Take the I 405 North ramp.",
+            "verbal_transition_alert_instruction": "Take the Interstate 4 o5 North ramp.",
+            "verbal_pre_transition_instruction": "Take the Interstate 4 o5 North ramp.",
+            "verbal_post_transition_instruction": "Continue for 1 kilometer.",
+            "street_names": [
+              "I 405 North",
+              "San Diego Freeway"
+            ],
+            "bearing_before": 161,
+            "bearing_after": 173,
+            "time": 74.418,
+            "length": 1.222,
+            "cost": 145.67,
+            "begin_shape_index": 25,
+            "end_shape_index": 58,
+            "highway": true,
+            "sign": {
+              "exit_branch_elements": [
+                {
+                  "text": "I 405 North",
+                  "consecutive_count": 1
+                }
+              ]
+            },
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 20,
+            "instruction": "Take exit 2 onto CA 133 South toward Laguna Beach.",
+            "verbal_transition_alert_instruction": "Take exit 2.",
+            "verbal_pre_transition_instruction": "Take exit 2 onto California 1 33 South toward Laguna Beach.",
+            "verbal_post_transition_instruction": "Continue for 14 kilometers.",
+            "street_names": [
+              "CA 133"
+            ],
+            "bearing_before": 281,
+            "bearing_after": 298,
+            "time": 712.191,
+            "length": 13.614,
+            "cost": 729.309,
+            "begin_shape_index": 58,
+            "end_shape_index": 399,
+            "highway": true,
+            "sign": {
+              "exit_number_elements": [
+                {
+                  "text": "2"
+                }
+              ],
+              "exit_branch_elements": [
+                {
+                  "text": "CA 133 South"
+                }
+              ],
+              "exit_toward_elements": [
+                {
+                  "text": "Laguna Beach"
+                }
+              ]
+            },
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 9,
+            "instruction": "Bear right onto Broadway Street/CA 133.",
+            "verbal_transition_alert_instruction": "Bear right onto Broadway Street.",
+            "verbal_succinct_transition_instruction": "Bear right.",
+            "verbal_pre_transition_instruction": "Bear right onto Broadway Street, California 1 33.",
+            "verbal_post_transition_instruction": "Continue for 500 meters.",
+            "street_names": [
+              "Broadway Street",
+              "CA 133"
+            ],
+            "bearing_before": 154,
+            "bearing_after": 192,
+            "time": 26.646,
+            "length": 0.501,
+            "cost": 25.688,
+            "begin_shape_index": 399,
+            "end_shape_index": 426,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 10,
+            "instruction": "Turn right onto Pacific Coast Highway/CA 1.",
+            "verbal_transition_alert_instruction": "Turn right onto Pacific Coast Highway.",
+            "verbal_succinct_transition_instruction": "Turn right. Then, in 200 meters, Turn left.",
+            "verbal_pre_transition_instruction": "Turn right onto Pacific Coast Highway, California 1. Then, in 200 meters, Turn left.",
+            "verbal_post_transition_instruction": "Continue for 200 meters.",
+            "street_names": [
+              "Pacific Coast Highway",
+              "CA 1"
+            ],
+            "bearing_before": 216,
+            "bearing_after": 298,
+            "time": 13.16,
+            "length": 0.201,
+            "cost": 17.686,
+            "begin_shape_index": 426,
+            "end_shape_index": 433,
+            "verbal_multi_cue": true,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 15,
+            "instruction": "Turn left.",
+            "verbal_transition_alert_instruction": "Turn left.",
+            "verbal_succinct_transition_instruction": "Turn left. Then Your destination will be on the right.",
+            "verbal_pre_transition_instruction": "Turn left. Then Your destination will be on the right.",
+            "verbal_post_transition_instruction": "Continue for 20 meters.",
+            "bearing_before": 293,
+            "bearing_after": 205,
+            "time": 13.83,
+            "length": 0.017,
+            "cost": 97.522,
+            "begin_shape_index": 433,
+            "end_shape_index": 436,
+            "verbal_multi_cue": true,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 5,
+            "instruction": "Your destination is on the right.",
+            "verbal_transition_alert_instruction": "Your destination will be on the right.",
+            "verbal_pre_transition_instruction": "Your destination is on the right.",
+            "bearing_before": 194,
+            "time": 0,
+            "length": 0,
+            "cost": 0,
+            "begin_shape_index": 436,
+            "end_shape_index": 436,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": true,
+          "has_ferry": false,
+          "min_lat": 33.542749,
+          "min_lon": -117.78738,
+          "max_lat": 33.656465,
+          "max_lon": -117.748301,
+          "time": 904.466,
+          "length": 16.243,
+          "cost": 1127.831
+        },
+        "shape": "chfe_Ahvyq_FdVuA~F[vXAfA?jGEnIEfGAns@QlIK|IKvX]xFIlFChK?fj@]jMQhISrHe@tHu@`QcCZEnIuHrHw@pC]~b@oMfTcBbWiBrB_@`CCzBNhCf@rBz@pBhAhBdB~A|BfAjCz@rCh@rCT~CJzCKjDe@`G}@fJ{C|WkD~X_EbYHpd@iCnNuh@hmCae@t`CeCnMkFzWyKtk@aGt^iE~ZkDvXcDzZiGpr@cPle@}OhnAa@lCe@rDe@~Bi@tBq@~AiAnBkA|AiB~AgCpA_Cr@oC`@oDB_CS_Co@qB}@gBgAuBuByA}BkAuCy@}C]cDOkDHkD^eE|@sDfAgCfBeChB_BtBuAlBcAhCg@rCU|TpF|Ce@~Ce@vLvDrHdC~Y~HfB`@xEjAxs@zNdi@fHd[hDri@pDleAlF`s@tDj[~@fj@XzZ@l[gA|M}@dRoB~LwAfc@wHzEgAtFqAjGkB`GmAdm@eMrz@gTt[wI|q@gRjV}Ezj@_G`d@wBhG[pLBne@Hxg@fBbe@~Eta@|FheCba@hg@vGjf@v@~f@qCfg@_I~f@aPvQ_JfUiLvNcKpV{RnyBudB`cA{z@|TqP|YkNrXoKt[{JxUgEtZ}CnQ{@|PQbST|ZzAvW~C`Y`GhPvExLdErObGzuBnjAp`D|dB|n@j]jWbO~VvMnCrA`J~DxCnAfFhBzJdD~ThGdOrCbO|BfNxAbPbAxNXlR?n@CdIUnIWrSkA`o@iDb|AyIx_@sA|HChIPj]pCxUjCj]jGzOdFnj@lTzKjF~y@na@tLnEbUvGx]hHh_@tDpRz@hRLf^g@~[kCt^qH`|@oVnyBcn@~ZyIfuBcm@zC_ApIaCzC{@pY{Ihx@kWrFwH`GaBnLyDfPoDdYuBtj@{EvR_@n^jAf[fEjUhEj^|JzMhEpS`Hhb@|JjyEtcApV|E`XnAz[k@|X_Bdh@iFbPw@hVkAjFOvXrBrDj@|Dn@nn@tPtd@`Ih~@nMdbA`NrjAzOxTzCr^~Edr@lJtU~CfRhCtGx@dBTtTnC`Pz@vPFzLgBhOyBvFoA`TmDbH}@xKi@jLS|KThEf@nKpArR`ChMhBjJhArEj@xFr@nLlBjDL~LbAfJ|@vj@|Fx^hDlOxA|l@tFtr@tGtWpB~RRlA@rSy@nq@oChZM~TpD|@NdJnEbChBxCzB^^hFhFfGfJ|G`OnChJlC~M~@~Fp@nEx@tP?tHM~Gu@pPa@bDeArI_C`NoOzm@Mh@kCpQq@jNQbCEhJMfIDdPVxEh@dK|AvPbAvGrAnKbB`HzC|LpElMtGjNbIbOhJfMjLlLtLrJdGhE~GzExDfC|JrGxMzIrClBLHpChBjKbHtE~CbNzI`DpBHDxA~@dRrLj@^l_@|UtQfLjIxFvKfFdBh@dM|DdJ|AlHv@`QxA|I|@zANpVbChGl@jHr@z@HtPzA~Gl@v@L|HhAnHdA|MvCdJhDrBt@dc@bPrMtFpBz@jIbErF`G|GpDnf@n[bJbG~DrCfCxBzUlSfk@fk@`NjPbDfElo@~|@tAhBpj@lu@hXb`@jO~SnLdPhMfOdTrTnRjOtIlG|CdC~O`JrC`BxOnJnLtFvJ~C~DjArCx@pEdArA\\rHv@`Kn@|f@bCbBy@jB}@lOfCjCVfEbAlGxChWpVbCpBnGbGnEbEzCrCvP`P~FtFxJpJrDlDfBbBn@j@ZZnP~PfJdIhHnG~EjEnGvF|KrKpClCnDhDbExDtEnE`DjCuBlG}@hDwDbOyBrIaBpGkRdu@iFnSbDxAnB|@HY"
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": false,
+      "has_highway": true,
+      "has_ferry": false,
+      "min_lat": 33.542749,
+      "min_lon": -117.78738,
+      "max_lat": 33.656465,
+      "max_lon": -117.748301,
+      "time": 904.466,
+      "length": 16.243,
+      "cost": 1127.831
+    },
+    "status_message": "Found route between points",
+    "status": 0,
+    "units": "kilometers",
+    "language": "en-US"
+  }
+}
