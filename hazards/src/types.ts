@@ -14,6 +14,8 @@ export interface Stop extends Place {
   leave_at?: string | null;
   /** Optional: Tavily query for this place. Default is built from the place name. */
   search_query?: string;
+  /** Optional: several Tavily queries, run verbatim (a monitor fixes its queries this way). */
+  search_queries?: string[];
 }
 
 /** One point of the route, as the routing step (branch feat/route-map) produces it. */

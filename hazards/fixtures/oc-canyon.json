@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-12-12T20:08:53.332Z",
-  "note": "Real data, recorded 2026-12-12. Wind Advisory for Orange County Inland (CAZ554) along the canyon roads and at the destination.",
+  "recorded_at": "2026-12-12T20:27:20.838Z",
+  "note": "Real data, recorded 2026-12-12. Wind Advisory for Orange County Inland (CAZ554) along the canyon roads and at the destination; unincorporated destination (County of Orange).",
   "responses": {
     "GET https://router.project-osrm.org/route/v1/driving/-117.74,33.65;-117.637,33.747?overview=full&geometries=geojson&steps=true": {
       "code": "Ok",
@@ -2945,7 +2945,7 @@
         }
       ]
     },
-    "GET https://api.weather.gov/points/33.6385,-117.7305": {
+    "GET https://api.weather.gov/points/33.6264,-117.7191": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
         "county": "https://api.weather.gov/zones/county/CAC059",
@@ -2953,10 +2953,10 @@
         "timeZone": "America/Los_Angeles",
         "gridId": "SGX",
         "gridX": 43,
-        "gridY": 58,
+        "gridY": 57,
         "relativeLocation": {
           "properties": {
-            "city": "Irvine"
+            "city": "Laguna Hills"
           }
         }
       }
@@ -3025,6 +3025,22 @@
         }
       }
     },
+    "GET https://api.weather.gov/points/33.6385,-117.7305": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
+        "county": "https://api.weather.gov/zones/county/CAC059",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ554",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 43,
+        "gridY": 58,
+        "relativeLocation": {
+          "properties": {
+            "city": "Irvine"
+          }
+        }
+      }
+    },
     "GET https://api.weather.gov/points/33.7025,-117.6419": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
@@ -3057,22 +3073,6 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.7478,-117.6706": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
-        "county": "https://api.weather.gov/zones/county/CAC059",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ554",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 46,
-        "gridY": 62,
-        "relativeLocation": {
-          "properties": {
-            "city": "Silverado"
-          }
-        }
-      }
-    },
     "GET https://api.weather.gov/points/33.7472,-117.6434": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
@@ -3089,7 +3089,23 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.7468,-117.6371": {
+    "GET https://api.weather.gov/points/33.7478,-117.6706": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
+        "county": "https://api.weather.gov/zones/county/CAC059",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ554",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 46,
+        "gridY": 62,
+        "relativeLocation": {
+          "properties": {
+            "city": "Silverado"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/33.7470,-117.6370": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
         "county": "https://api.weather.gov/zones/county/CAC059",
@@ -3105,7 +3121,7 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.7470,-117.6370": {
+    "GET https://api.weather.gov/points/33.7468,-117.6371": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
         "county": "https://api.weather.gov/zones/county/CAC059",
@@ -3153,63 +3169,52 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.6264,-117.7191": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
-        "county": "https://api.weather.gov/zones/county/CAC059",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ554",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 43,
-        "gridY": 57,
-        "relativeLocation": {
-          "properties": {
-            "city": "Laguna Hills"
-          }
-        }
-      }
-    },
     "GET https://api.weather.gov/zones/forecast/CAZ554": {
       "properties": {
         "name": "Orange County Inland"
       }
     },
-    "nws gridpoint series SGX/47,59": {
+    "nws gridpoint series SGX/47,62": {
       "windGust": [
         {
-          "start": "2026-12-12T18:00:00.000Z",
-          "end": "2026-12-12T21:00:00.000Z",
+          "start": "2026-12-12T19:00:00.000Z",
+          "end": "2026-12-12T20:00:00.000Z",
           "value": 9.206232736
+        },
+        {
+          "start": "2026-12-12T20:00:00.000Z",
+          "end": "2026-12-12T21:00:00.000Z",
+          "value": 10.357011828
         },
         {
           "start": "2026-12-12T21:00:00.000Z",
           "end": "2026-12-12T22:00:00.000Z",
-          "value": 11.50779092
+          "value": 12.658570012
         },
         {
           "start": "2026-12-12T22:00:00.000Z",
           "end": "2026-12-12T23:00:00.000Z",
-          "value": 13.809349104
+          "value": 16.110907288
         },
         {
           "start": "2026-12-12T23:00:00.000Z",
           "end": "2026-12-13T00:00:00.000Z",
-          "value": 18.412465472
+          "value": 20.714023656
         },
         {
           "start": "2026-12-13T00:00:00.000Z",
           "end": "2026-12-13T01:00:00.000Z",
-          "value": 23.01558184
+          "value": 25.317140024
         },
         {
           "start": "2026-12-13T01:00:00.000Z",
           "end": "2026-12-13T02:00:00.000Z",
-          "value": 28.7694773
+          "value": 31.071035484
         },
         {
           "start": "2026-12-13T02:00:00.000Z",
           "end": "2026-12-13T03:00:00.000Z",
-          "value": 35.674151852
+          "value": 36.824930944
         },
         {
           "start": "2026-12-13T03:00:00.000Z",
@@ -3219,152 +3224,187 @@
         {
           "start": "2026-12-13T04:00:00.000Z",
           "end": "2026-12-13T05:00:00.000Z",
-          "value": 43.729605496000005
+          "value": 44.880384588
         },
         {
           "start": "2026-12-13T05:00:00.000Z",
           "end": "2026-12-13T06:00:00.000Z",
-          "value": 46.03116368
+          "value": 47.181942772
         },
         {
           "start": "2026-12-13T06:00:00.000Z",
           "end": "2026-12-13T07:00:00.000Z",
-          "value": 47.181942772
+          "value": 49.483500956
         },
         {
           "start": "2026-12-13T07:00:00.000Z",
           "end": "2026-12-13T08:00:00.000Z",
-          "value": 50.634280048
+          "value": 51.78505914
         },
         {
           "start": "2026-12-13T08:00:00.000Z",
           "end": "2026-12-13T09:00:00.000Z",
-          "value": 55.237396416
+          "value": 52.935838231999995
         },
         {
           "start": "2026-12-13T09:00:00.000Z",
           "end": "2026-12-13T10:00:00.000Z",
-          "value": 57.5389546
+          "value": 55.237396416
         },
         {
           "start": "2026-12-13T10:00:00.000Z",
           "end": "2026-12-13T11:00:00.000Z",
-          "value": 58.689733692
+          "value": 56.388175508
         },
         {
           "start": "2026-12-13T11:00:00.000Z",
           "end": "2026-12-13T12:00:00.000Z",
-          "value": 59.840512784000005
+          "value": 57.5389546
         },
         {
           "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T13:00:00.000Z",
+          "end": "2026-12-13T14:00:00.000Z",
           "value": 58.689733692
         },
         {
-          "start": "2026-12-13T13:00:00.000Z",
-          "end": "2026-12-13T15:00:00.000Z",
-          "value": 59.840512784000005
-        },
-        {
-          "start": "2026-12-13T15:00:00.000Z",
+          "start": "2026-12-13T14:00:00.000Z",
           "end": "2026-12-13T16:00:00.000Z",
-          "value": 55.237396416
+          "value": 57.5389546
         },
         {
           "start": "2026-12-13T16:00:00.000Z",
           "end": "2026-12-13T17:00:00.000Z",
-          "value": 40.277268219999996
+          "value": 56.388175508
         },
         {
           "start": "2026-12-13T17:00:00.000Z",
           "end": "2026-12-13T18:00:00.000Z",
-          "value": 21.864802748000002
+          "value": 55.237396416
         },
         {
           "start": "2026-12-13T18:00:00.000Z",
           "end": "2026-12-13T19:00:00.000Z",
-          "value": 8.055453644
+          "value": 54.086617323999995
         },
         {
           "start": "2026-12-13T19:00:00.000Z",
           "end": "2026-12-13T20:00:00.000Z",
-          "value": 5.75389546
+          "value": 51.78505914
         },
         {
           "start": "2026-12-13T20:00:00.000Z",
           "end": "2026-12-13T21:00:00.000Z",
-          "value": 9.206232736
+          "value": 49.483500956
         },
         {
           "start": "2026-12-13T21:00:00.000Z",
           "end": "2026-12-13T22:00:00.000Z",
-          "value": 12.658570012
+          "value": 47.181942772
         },
         {
           "start": "2026-12-13T22:00:00.000Z",
           "end": "2026-12-13T23:00:00.000Z",
-          "value": 14.960128196000001
+          "value": 43.729605496000005
         },
         {
           "start": "2026-12-13T23:00:00.000Z",
           "end": "2026-12-14T00:00:00.000Z",
-          "value": 16.110907288
+          "value": 41.428047312
         },
         {
           "start": "2026-12-14T00:00:00.000Z",
           "end": "2026-12-14T01:00:00.000Z",
-          "value": 17.26168638
+          "value": 39.126489128
         },
         {
           "start": "2026-12-14T01:00:00.000Z",
-          "end": "2026-12-14T03:00:00.000Z",
-          "value": 19.563244564
-        },
-        {
-          "start": "2026-12-14T03:00:00.000Z",
-          "end": "2026-12-14T04:00:00.000Z",
-          "value": 18.412465472
-        },
-        {
-          "start": "2026-12-14T04:00:00.000Z",
           "end": "2026-12-14T05:00:00.000Z",
-          "value": 16.110907288
+          "value": 37.975710036
         },
         {
           "start": "2026-12-14T05:00:00.000Z",
           "end": "2026-12-14T06:00:00.000Z",
-          "value": 11.50779092
+          "value": 39.126489128
         },
         {
           "start": "2026-12-14T06:00:00.000Z",
-          "end": "2026-12-14T07:00:00.000Z",
-          "value": 8.055453644
+          "end": "2026-12-14T08:00:00.000Z",
+          "value": 40.277268219999996
         },
         {
-          "start": "2026-12-14T07:00:00.000Z",
+          "start": "2026-12-14T08:00:00.000Z",
           "end": "2026-12-14T09:00:00.000Z",
-          "value": 6.904674552
+          "value": 41.428047312
         },
         {
           "start": "2026-12-14T09:00:00.000Z",
           "end": "2026-12-14T10:00:00.000Z",
-          "value": 8.055453644
+          "value": 40.277268219999996
         },
         {
           "start": "2026-12-14T10:00:00.000Z",
-          "end": "2026-12-14T12:00:00.000Z",
-          "value": 9.206232736
+          "end": "2026-12-14T11:00:00.000Z",
+          "value": 39.126489128
         },
         {
-          "start": "2026-12-14T12:00:00.000Z",
+          "start": "2026-12-14T11:00:00.000Z",
+          "end": "2026-12-14T13:00:00.000Z",
+          "value": 36.824930944
+        },
+        {
+          "start": "2026-12-14T13:00:00.000Z",
+          "end": "2026-12-14T14:00:00.000Z",
+          "value": 37.975710036
+        },
+        {
+          "start": "2026-12-14T14:00:00.000Z",
+          "end": "2026-12-14T15:00:00.000Z",
+          "value": 40.277268219999996
+        },
+        {
+          "start": "2026-12-14T15:00:00.000Z",
+          "end": "2026-12-14T16:00:00.000Z",
+          "value": 42.578826404000004
+        },
+        {
+          "start": "2026-12-14T16:00:00.000Z",
+          "end": "2026-12-14T18:00:00.000Z",
+          "value": 43.729605496000005
+        },
+        {
+          "start": "2026-12-14T18:00:00.000Z",
+          "end": "2026-12-14T19:00:00.000Z",
+          "value": 42.578826404000004
+        },
+        {
+          "start": "2026-12-14T19:00:00.000Z",
+          "end": "2026-12-14T20:00:00.000Z",
+          "value": 39.126489128
+        },
+        {
+          "start": "2026-12-14T20:00:00.000Z",
+          "end": "2026-12-14T21:00:00.000Z",
+          "value": 35.674151852
+        },
+        {
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-14T22:00:00.000Z",
+          "value": 32.221814576
+        },
+        {
+          "start": "2026-12-14T22:00:00.000Z",
+          "end": "2026-12-14T23:00:00.000Z",
+          "value": 29.920256392000002
+        },
+        {
+          "start": "2026-12-14T23:00:00.000Z",
           "end": "2026-12-15T00:00:00.000Z",
-          "value": 10.357011828
+          "value": 28.7694773
         },
         {
           "start": "2026-12-15T00:00:00.000Z",
           "end": "2026-12-15T01:00:00.000Z",
-          "value": 11.50779092
+          "value": 27.618698208
         },
         {
           "start": "2026-12-15T01:00:00.000Z",
@@ -3381,192 +3421,202 @@
         {
           "start": "2026-12-12T19:00:00.000Z",
           "end": "2026-12-12T20:00:00.000Z",
-          "value": 62
+          "value": 60
         },
         {
           "start": "2026-12-12T20:00:00.000Z",
           "end": "2026-12-12T21:00:00.000Z",
-          "value": 63
+          "value": 61
         },
         {
           "start": "2026-12-12T21:00:00.000Z",
+          "end": "2026-12-12T22:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-12T22:00:00.000Z",
           "end": "2026-12-12T23:00:00.000Z",
-          "value": 64
+          "value": 63
         },
         {
           "start": "2026-12-12T23:00:00.000Z",
           "end": "2026-12-13T00:00:00.000Z",
-          "value": 65
+          "value": 62
         },
         {
           "start": "2026-12-13T00:00:00.000Z",
           "end": "2026-12-13T01:00:00.000Z",
-          "value": 63
+          "value": 60
         },
         {
           "start": "2026-12-13T01:00:00.000Z",
           "end": "2026-12-13T02:00:00.000Z",
-          "value": 60
+          "value": 58
         },
         {
           "start": "2026-12-13T02:00:00.000Z",
           "end": "2026-12-13T03:00:00.000Z",
-          "value": 58
-        },
-        {
-          "start": "2026-12-13T03:00:00.000Z",
-          "end": "2026-12-13T05:00:00.000Z",
-          "value": 56
-        },
-        {
-          "start": "2026-12-13T05:00:00.000Z",
-          "end": "2026-12-13T10:00:00.000Z",
           "value": 55
         },
         {
-          "start": "2026-12-13T10:00:00.000Z",
-          "end": "2026-12-13T11:00:00.000Z",
+          "start": "2026-12-13T03:00:00.000Z",
+          "end": "2026-12-13T04:00:00.000Z",
           "value": 54
         },
         {
-          "start": "2026-12-13T11:00:00.000Z",
-          "end": "2026-12-13T12:00:00.000Z",
+          "start": "2026-12-13T04:00:00.000Z",
+          "end": "2026-12-13T07:00:00.000Z",
           "value": 53
         },
         {
-          "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T14:00:00.000Z",
+          "start": "2026-12-13T07:00:00.000Z",
+          "end": "2026-12-13T11:00:00.000Z",
           "value": 52
+        },
+        {
+          "start": "2026-12-13T11:00:00.000Z",
+          "end": "2026-12-13T13:00:00.000Z",
+          "value": 50
+        },
+        {
+          "start": "2026-12-13T13:00:00.000Z",
+          "end": "2026-12-13T14:00:00.000Z",
+          "value": 49
         },
         {
           "start": "2026-12-13T14:00:00.000Z",
-          "end": "2026-12-13T16:00:00.000Z",
-          "value": 51
-        },
-        {
-          "start": "2026-12-13T16:00:00.000Z",
           "end": "2026-12-13T17:00:00.000Z",
-          "value": 52
+          "value": 48
         },
         {
           "start": "2026-12-13T17:00:00.000Z",
           "end": "2026-12-13T18:00:00.000Z",
-          "value": 54
+          "value": 50
         },
         {
           "start": "2026-12-13T18:00:00.000Z",
           "end": "2026-12-13T19:00:00.000Z",
-          "value": 57
+          "value": 54
         },
         {
           "start": "2026-12-13T19:00:00.000Z",
           "end": "2026-12-13T20:00:00.000Z",
-          "value": 60
+          "value": 57
         },
         {
           "start": "2026-12-13T20:00:00.000Z",
           "end": "2026-12-13T21:00:00.000Z",
-          "value": 62
+          "value": 60
         },
         {
           "start": "2026-12-13T21:00:00.000Z",
           "end": "2026-12-13T22:00:00.000Z",
-          "value": 63
+          "value": 61
         },
         {
           "start": "2026-12-13T22:00:00.000Z",
+          "end": "2026-12-13T23:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-13T23:00:00.000Z",
           "end": "2026-12-14T00:00:00.000Z",
-          "value": 64
+          "value": 61
         },
         {
           "start": "2026-12-14T00:00:00.000Z",
           "end": "2026-12-14T01:00:00.000Z",
-          "value": 62
+          "value": 59
         },
         {
           "start": "2026-12-14T01:00:00.000Z",
           "end": "2026-12-14T02:00:00.000Z",
-          "value": 58
+          "value": 56
         },
         {
           "start": "2026-12-14T02:00:00.000Z",
           "end": "2026-12-14T03:00:00.000Z",
-          "value": 55
+          "value": 52
         },
         {
           "start": "2026-12-14T03:00:00.000Z",
-          "end": "2026-12-14T05:00:00.000Z",
-          "value": 53
+          "end": "2026-12-14T04:00:00.000Z",
+          "value": 51
         },
         {
-          "start": "2026-12-14T05:00:00.000Z",
+          "start": "2026-12-14T04:00:00.000Z",
           "end": "2026-12-14T11:00:00.000Z",
-          "value": 52
+          "value": 50
         },
         {
           "start": "2026-12-14T11:00:00.000Z",
           "end": "2026-12-14T12:00:00.000Z",
-          "value": 51
+          "value": 49
         },
         {
           "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-14T13:00:00.000Z",
+          "value": 50
+        },
+        {
+          "start": "2026-12-14T13:00:00.000Z",
           "end": "2026-12-14T15:00:00.000Z",
-          "value": 53
+          "value": 51
         },
         {
           "start": "2026-12-14T15:00:00.000Z",
           "end": "2026-12-14T16:00:00.000Z",
-          "value": 54
+          "value": 52
         },
         {
           "start": "2026-12-14T16:00:00.000Z",
           "end": "2026-12-14T17:00:00.000Z",
-          "value": 58
+          "value": 56
         },
         {
           "start": "2026-12-14T17:00:00.000Z",
           "end": "2026-12-14T18:00:00.000Z",
-          "value": 62
+          "value": 60
         },
         {
           "start": "2026-12-14T18:00:00.000Z",
           "end": "2026-12-14T19:00:00.000Z",
-          "value": 66
+          "value": 64
         },
         {
           "start": "2026-12-14T19:00:00.000Z",
           "end": "2026-12-14T20:00:00.000Z",
-          "value": 68
+          "value": 66
         },
         {
           "start": "2026-12-14T20:00:00.000Z",
           "end": "2026-12-14T21:00:00.000Z",
-          "value": 70
+          "value": 68
         },
         {
           "start": "2026-12-14T21:00:00.000Z",
           "end": "2026-12-14T23:00:00.000Z",
-          "value": 71
+          "value": 69
         },
         {
           "start": "2026-12-14T23:00:00.000Z",
           "end": "2026-12-15T00:00:00.000Z",
-          "value": 70
+          "value": 68
         },
         {
           "start": "2026-12-15T00:00:00.000Z",
           "end": "2026-12-15T01:00:00.000Z",
-          "value": 69
+          "value": 66
         },
         {
           "start": "2026-12-15T01:00:00.000Z",
           "end": "2026-12-15T02:00:00.000Z",
-          "value": 66
+          "value": 64
         },
         {
           "start": "2026-12-15T02:00:00.000Z",
           "end": "2026-12-15T03:00:00.000Z",
-          "value": 63
+          "value": 61
         }
       ],
       "quantitativePrecipitation": [
@@ -4149,6 +4199,568 @@
         }
       ]
     },
+    "GET https://api.weather.gov/alerts/active?zone=CAZ554": {
+      "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+          "@version": "1.1",
+          "wx": "https://api.weather.gov/ontology#",
+          "@vocab": "https://api.weather.gov/ontology#"
+        }
+      ],
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.004.1",
+          "type": "Feature",
+          "geometry": null,
+          "properties": {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.004.1",
+            "@type": "wx:Alert",
+            "id": "urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.004.1",
+            "areaDesc": "Orange County Inland",
+            "geocode": {
+              "SAME": [
+                "006059"
+              ],
+              "UGC": [
+                "CAZ554"
+              ]
+            },
+            "affectedZones": [
+              "https://api.weather.gov/zones/forecast/CAZ554"
+            ],
+            "references": [
+              {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
+                "identifier": "urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "sent": "2026-12-12T05:14:00-08:00"
+              },
+              {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
+                "identifier": "urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "sent": "2026-12-12T00:18:00-08:00"
+              }
+            ],
+            "sent": "2026-12-12T12:20:00-08:00",
+            "effective": "2026-12-12T12:20:00-08:00",
+            "onset": "2026-12-12T12:20:00-08:00",
+            "expires": "2026-12-12T22:30:00-08:00",
+            "ends": "2026-12-14T12:00:00-08:00",
+            "status": "Actual",
+            "messageType": "Update",
+            "category": "Met",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "event": "Wind Advisory",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "senderName": "NWS San Diego CA",
+            "headline": "Wind Advisory issued December 12 at 12:20PM PST until December 14 at 12:00PM PST by NWS San Diego CA",
+            "description": "* WHAT...Northeast winds 25 to 35 mph with gusts 45 to 65 mph\nexpected. Strongest winds will be in places below canyons/passes in\nthe Santa Ana mountains.\n\n* WHERE...Orange County Inland Areas.\n\n* WHEN...Until noon PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Use\ncaution if driving high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds are expected tonight into\nSunday morning.",
+            "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
+            "response": "Execute",
+            "note": null,
+            "parameters": {
+              "AWIPSidentifier": [
+                "NPWSGX"
+              ],
+              "WMOidentifier": [
+                "WWUS76 KSGX 122020"
+              ],
+              "NWSheadline": [
+                "WIND ADVISORY REMAINS IN EFFECT UNTIL NOON PST MONDAY"
+              ],
+              "BLOCKCHANNEL": [
+                "EAS",
+                "NWEM",
+                "CMAS"
+              ],
+              "VTEC": [
+                "/O.CON.KSGX.WI.Y.0030.000000T0000Z-261214T2000Z/"
+              ],
+              "eventEndingTime": [
+                "2026-12-14T12:00:00-08:00"
+              ],
+              "expiredReferences": [
+                "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d5bd8aaa5a4c7abdd0e2fc81b120ebd621afd02e.004.1,2026-12-11T11:06:00-08:00"
+              ]
+            },
+            "scope": "Public",
+            "code": "IPAWSv1.0",
+            "language": "en-US",
+            "web": "http://www.weather.gov",
+            "eventCode": {
+              "SAME": [
+                "NWS"
+              ],
+              "NationalWeatherService": [
+                "WIY"
+              ]
+            }
+          }
+        }
+      ],
+      "title": "Current watches, warnings, and advisories for Orange County Inland (CAZ554) CA",
+      "updated": "2026-12-12T20:24:06+00:00"
+    },
+    "nws gridpoint series SGX/47,59": {
+      "windGust": [
+        {
+          "start": "2026-12-12T18:00:00.000Z",
+          "end": "2026-12-12T21:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-12T21:00:00.000Z",
+          "end": "2026-12-12T22:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-12T22:00:00.000Z",
+          "end": "2026-12-12T23:00:00.000Z",
+          "value": 13.809349104
+        },
+        {
+          "start": "2026-12-12T23:00:00.000Z",
+          "end": "2026-12-13T00:00:00.000Z",
+          "value": 18.412465472
+        },
+        {
+          "start": "2026-12-13T00:00:00.000Z",
+          "end": "2026-12-13T01:00:00.000Z",
+          "value": 23.01558184
+        },
+        {
+          "start": "2026-12-13T01:00:00.000Z",
+          "end": "2026-12-13T02:00:00.000Z",
+          "value": 28.7694773
+        },
+        {
+          "start": "2026-12-13T02:00:00.000Z",
+          "end": "2026-12-13T03:00:00.000Z",
+          "value": 35.674151852
+        },
+        {
+          "start": "2026-12-13T03:00:00.000Z",
+          "end": "2026-12-13T04:00:00.000Z",
+          "value": 41.428047312
+        },
+        {
+          "start": "2026-12-13T04:00:00.000Z",
+          "end": "2026-12-13T05:00:00.000Z",
+          "value": 43.729605496000005
+        },
+        {
+          "start": "2026-12-13T05:00:00.000Z",
+          "end": "2026-12-13T06:00:00.000Z",
+          "value": 46.03116368
+        },
+        {
+          "start": "2026-12-13T06:00:00.000Z",
+          "end": "2026-12-13T07:00:00.000Z",
+          "value": 47.181942772
+        },
+        {
+          "start": "2026-12-13T07:00:00.000Z",
+          "end": "2026-12-13T08:00:00.000Z",
+          "value": 50.634280048
+        },
+        {
+          "start": "2026-12-13T08:00:00.000Z",
+          "end": "2026-12-13T09:00:00.000Z",
+          "value": 55.237396416
+        },
+        {
+          "start": "2026-12-13T09:00:00.000Z",
+          "end": "2026-12-13T10:00:00.000Z",
+          "value": 57.5389546
+        },
+        {
+          "start": "2026-12-13T10:00:00.000Z",
+          "end": "2026-12-13T11:00:00.000Z",
+          "value": 58.689733692
+        },
+        {
+          "start": "2026-12-13T11:00:00.000Z",
+          "end": "2026-12-13T12:00:00.000Z",
+          "value": 59.840512784000005
+        },
+        {
+          "start": "2026-12-13T12:00:00.000Z",
+          "end": "2026-12-13T13:00:00.000Z",
+          "value": 58.689733692
+        },
+        {
+          "start": "2026-12-13T13:00:00.000Z",
+          "end": "2026-12-13T15:00:00.000Z",
+          "value": 59.840512784000005
+        },
+        {
+          "start": "2026-12-13T15:00:00.000Z",
+          "end": "2026-12-13T16:00:00.000Z",
+          "value": 55.237396416
+        },
+        {
+          "start": "2026-12-13T16:00:00.000Z",
+          "end": "2026-12-13T17:00:00.000Z",
+          "value": 40.277268219999996
+        },
+        {
+          "start": "2026-12-13T17:00:00.000Z",
+          "end": "2026-12-13T18:00:00.000Z",
+          "value": 21.864802748000002
+        },
+        {
+          "start": "2026-12-13T18:00:00.000Z",
+          "end": "2026-12-13T19:00:00.000Z",
+          "value": 8.055453644
+        },
+        {
+          "start": "2026-12-13T19:00:00.000Z",
+          "end": "2026-12-13T20:00:00.000Z",
+          "value": 5.75389546
+        },
+        {
+          "start": "2026-12-13T20:00:00.000Z",
+          "end": "2026-12-13T21:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-13T21:00:00.000Z",
+          "end": "2026-12-13T22:00:00.000Z",
+          "value": 12.658570012
+        },
+        {
+          "start": "2026-12-13T22:00:00.000Z",
+          "end": "2026-12-13T23:00:00.000Z",
+          "value": 14.960128196000001
+        },
+        {
+          "start": "2026-12-13T23:00:00.000Z",
+          "end": "2026-12-14T00:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-14T00:00:00.000Z",
+          "end": "2026-12-14T01:00:00.000Z",
+          "value": 17.26168638
+        },
+        {
+          "start": "2026-12-14T01:00:00.000Z",
+          "end": "2026-12-14T03:00:00.000Z",
+          "value": 19.563244564
+        },
+        {
+          "start": "2026-12-14T03:00:00.000Z",
+          "end": "2026-12-14T04:00:00.000Z",
+          "value": 18.412465472
+        },
+        {
+          "start": "2026-12-14T04:00:00.000Z",
+          "end": "2026-12-14T05:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-14T05:00:00.000Z",
+          "end": "2026-12-14T06:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-14T06:00:00.000Z",
+          "end": "2026-12-14T07:00:00.000Z",
+          "value": 8.055453644
+        },
+        {
+          "start": "2026-12-14T07:00:00.000Z",
+          "end": "2026-12-14T09:00:00.000Z",
+          "value": 6.904674552
+        },
+        {
+          "start": "2026-12-14T09:00:00.000Z",
+          "end": "2026-12-14T10:00:00.000Z",
+          "value": 8.055453644
+        },
+        {
+          "start": "2026-12-14T10:00:00.000Z",
+          "end": "2026-12-14T12:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 10.357011828
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T01:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-15T01:00:00.000Z",
+          "end": "2026-12-15T02:00:00.000Z",
+          "value": 10.357011828
+        },
+        {
+          "start": "2026-12-15T02:00:00.000Z",
+          "end": "2026-12-15T03:00:00.000Z",
+          "value": 13.809349104
+        }
+      ],
+      "temperature": [
+        {
+          "start": "2026-12-12T19:00:00.000Z",
+          "end": "2026-12-12T20:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-12T20:00:00.000Z",
+          "end": "2026-12-12T21:00:00.000Z",
+          "value": 63
+        },
+        {
+          "start": "2026-12-12T21:00:00.000Z",
+          "end": "2026-12-12T23:00:00.000Z",
+          "value": 64
+        },
+        {
+          "start": "2026-12-12T23:00:00.000Z",
+          "end": "2026-12-13T00:00:00.000Z",
+          "value": 65
+        },
+        {
+          "start": "2026-12-13T00:00:00.000Z",
+          "end": "2026-12-13T01:00:00.000Z",
+          "value": 63
+        },
+        {
+          "start": "2026-12-13T01:00:00.000Z",
+          "end": "2026-12-13T02:00:00.000Z",
+          "value": 60
+        },
+        {
+          "start": "2026-12-13T02:00:00.000Z",
+          "end": "2026-12-13T03:00:00.000Z",
+          "value": 58
+        },
+        {
+          "start": "2026-12-13T03:00:00.000Z",
+          "end": "2026-12-13T05:00:00.000Z",
+          "value": 56
+        },
+        {
+          "start": "2026-12-13T05:00:00.000Z",
+          "end": "2026-12-13T10:00:00.000Z",
+          "value": 55
+        },
+        {
+          "start": "2026-12-13T10:00:00.000Z",
+          "end": "2026-12-13T11:00:00.000Z",
+          "value": 54
+        },
+        {
+          "start": "2026-12-13T11:00:00.000Z",
+          "end": "2026-12-13T12:00:00.000Z",
+          "value": 53
+        },
+        {
+          "start": "2026-12-13T12:00:00.000Z",
+          "end": "2026-12-13T14:00:00.000Z",
+          "value": 52
+        },
+        {
+          "start": "2026-12-13T14:00:00.000Z",
+          "end": "2026-12-13T16:00:00.000Z",
+          "value": 51
+        },
+        {
+          "start": "2026-12-13T16:00:00.000Z",
+          "end": "2026-12-13T17:00:00.000Z",
+          "value": 52
+        },
+        {
+          "start": "2026-12-13T17:00:00.000Z",
+          "end": "2026-12-13T18:00:00.000Z",
+          "value": 54
+        },
+        {
+          "start": "2026-12-13T18:00:00.000Z",
+          "end": "2026-12-13T19:00:00.000Z",
+          "value": 57
+        },
+        {
+          "start": "2026-12-13T19:00:00.000Z",
+          "end": "2026-12-13T20:00:00.000Z",
+          "value": 60
+        },
+        {
+          "start": "2026-12-13T20:00:00.000Z",
+          "end": "2026-12-13T21:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-13T21:00:00.000Z",
+          "end": "2026-12-13T22:00:00.000Z",
+          "value": 63
+        },
+        {
+          "start": "2026-12-13T22:00:00.000Z",
+          "end": "2026-12-14T00:00:00.000Z",
+          "value": 64
+        },
+        {
+          "start": "2026-12-14T00:00:00.000Z",
+          "end": "2026-12-14T01:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-14T01:00:00.000Z",
+          "end": "2026-12-14T02:00:00.000Z",
+          "value": 58
+        },
+        {
+          "start": "2026-12-14T02:00:00.000Z",
+          "end": "2026-12-14T03:00:00.000Z",
+          "value": 55
+        },
+        {
+          "start": "2026-12-14T03:00:00.000Z",
+          "end": "2026-12-14T05:00:00.000Z",
+          "value": 53
+        },
+        {
+          "start": "2026-12-14T05:00:00.000Z",
+          "end": "2026-12-14T11:00:00.000Z",
+          "value": 52
+        },
+        {
+          "start": "2026-12-14T11:00:00.000Z",
+          "end": "2026-12-14T12:00:00.000Z",
+          "value": 51
+        },
+        {
+          "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-14T15:00:00.000Z",
+          "value": 53
+        },
+        {
+          "start": "2026-12-14T15:00:00.000Z",
+          "end": "2026-12-14T16:00:00.000Z",
+          "value": 54
+        },
+        {
+          "start": "2026-12-14T16:00:00.000Z",
+          "end": "2026-12-14T17:00:00.000Z",
+          "value": 58
+        },
+        {
+          "start": "2026-12-14T17:00:00.000Z",
+          "end": "2026-12-14T18:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-14T18:00:00.000Z",
+          "end": "2026-12-14T19:00:00.000Z",
+          "value": 66
+        },
+        {
+          "start": "2026-12-14T19:00:00.000Z",
+          "end": "2026-12-14T20:00:00.000Z",
+          "value": 68
+        },
+        {
+          "start": "2026-12-14T20:00:00.000Z",
+          "end": "2026-12-14T21:00:00.000Z",
+          "value": 70
+        },
+        {
+          "start": "2026-12-14T21:00:00.000Z",
+          "end": "2026-12-14T23:00:00.000Z",
+          "value": 71
+        },
+        {
+          "start": "2026-12-14T23:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 70
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T01:00:00.000Z",
+          "value": 69
+        },
+        {
+          "start": "2026-12-15T01:00:00.000Z",
+          "end": "2026-12-15T02:00:00.000Z",
+          "value": 66
+        },
+        {
+          "start": "2026-12-15T02:00:00.000Z",
+          "end": "2026-12-15T03:00:00.000Z",
+          "value": 63
+        }
+      ],
+      "quantitativePrecipitation": [
+        {
+          "start": "2026-12-12T18:00:00.000Z",
+          "end": "2026-12-13T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T00:00:00.000Z",
+          "end": "2026-12-13T06:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T06:00:00.000Z",
+          "end": "2026-12-13T12:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T12:00:00.000Z",
+          "end": "2026-12-13T18:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T18:00:00.000Z",
+          "end": "2026-12-14T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T00:00:00.000Z",
+          "end": "2026-12-14T06:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T06:00:00.000Z",
+          "end": "2026-12-14T12:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-14T18:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T18:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T06:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "snowfallAmount": [
+        {
+          "start": "2026-12-12T13:00:00.000Z",
+          "end": "2026-12-16T00:00:00.000Z",
+          "value": 0
+        }
+      ]
+    },
     "GET https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson": {
       "features": [
         {
@@ -4166,6 +4778,44 @@
             "time": 1797102985923,
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wb",
             "title": "M 4.3 - 287 km WNW of Houma, Tonga",
+            "alert": null,
+            "tsunami": 0
+          }
+        },
+        {
+          "id": "us7000u5vw",
+          "geometry": {
+            "coordinates": [
+              146.8204,
+              43.318,
+              51.439
+            ]
+          },
+          "properties": {
+            "mag": 4.6,
+            "place": "54 km S of Shikotan, Russia",
+            "time": 1797094662053,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vw",
+            "title": "M 4.6 - 54 km S of Shikotan, Russia",
+            "alert": null,
+            "tsunami": 0
+          }
+        },
+        {
+          "id": "us7000u5wg",
+          "geometry": {
+            "coordinates": [
+              148.7497,
+              -59.016,
+              10
+            ]
+          },
+          "properties": {
+            "mag": 4.5,
+            "place": "west of Macquarie Island",
+            "time": 1797094068492,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wg",
+            "title": "M 4.5 - west of Macquarie Island",
             "alert": null,
             "tsunami": 0
           }
@@ -4533,613 +5183,315 @@
         }
       ]
     },
-    "GET https://api.weather.gov/alerts/active?zone=CAZ554": {
-      "@context": [
-        "https://geojson.org/geojson-ld/geojson-context.jsonld",
-        {
-          "@version": "1.1",
-          "wx": "https://api.weather.gov/ontology#",
-          "@vocab": "https://api.weather.gov/ontology#"
-        }
-      ],
-      "type": "FeatureCollection",
-      "features": [
-        {
-          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
-          "type": "Feature",
-          "geometry": null,
-          "properties": {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
-            "@type": "wx:Alert",
-            "id": "urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
-            "areaDesc": "Orange County Inland",
-            "geocode": {
-              "SAME": [
-                "006059"
-              ],
-              "UGC": [
-                "CAZ554"
-              ]
-            },
-            "affectedZones": [
-              "https://api.weather.gov/zones/forecast/CAZ554"
-            ],
-            "references": [
-              {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
-                "identifier": "urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "sent": "2026-12-12T00:18:00-08:00"
-              }
-            ],
-            "sent": "2026-12-12T05:14:00-08:00",
-            "effective": "2026-12-12T05:14:00-08:00",
-            "onset": "2026-12-12T07:00:00-08:00",
-            "expires": "2026-12-12T16:00:00-08:00",
-            "ends": "2026-12-14T12:00:00-08:00",
-            "status": "Actual",
-            "messageType": "Update",
-            "category": "Met",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "event": "Wind Advisory",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "senderName": "NWS San Diego CA",
-            "headline": "Wind Advisory issued December 12 at 5:14AM PST until December 14 at 12:00PM PST by NWS San Diego CA",
-            "description": "* WHAT...Northeast winds 25 to 35 mph with gusts 45 to 65 mph\nexpected. Strongest winds will be in places below canyons/passes in\nthe Santa Ana mountains.\n\n* WHERE...Orange County Inland Areas.\n\n* WHEN...Until noon PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Use\ncaution if driving high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds are expected tonight into\nSunday morning.",
-            "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
-            "response": "Execute",
-            "note": null,
-            "parameters": {
-              "AWIPSidentifier": [
-                "NPWSGX"
-              ],
-              "WMOidentifier": [
-                "WWUS76 KSGX 121314"
-              ],
-              "NWSheadline": [
-                "WIND ADVISORY REMAINS IN EFFECT UNTIL NOON PST MONDAY"
-              ],
-              "BLOCKCHANNEL": [
-                "EAS",
-                "NWEM",
-                "CMAS"
-              ],
-              "VTEC": [
-                "/O.CON.KSGX.WI.Y.0030.261212T1500Z-261214T2000Z/"
-              ],
-              "eventEndingTime": [
-                "2026-12-14T12:00:00-08:00"
-              ],
-              "expiredReferences": [
-                "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d5bd8aaa5a4c7abdd0e2fc81b120ebd621afd02e.004.1,2026-12-11T11:06:00-08:00"
-              ]
-            },
-            "scope": "Public",
-            "code": "IPAWSv1.0",
-            "language": "en-US",
-            "web": "http://www.weather.gov",
-            "eventCode": {
-              "SAME": [
-                "NWS"
-              ],
-              "NationalWeatherService": [
-                "WIY"
-              ]
-            }
-          }
-        }
-      ],
-      "title": "Current watches, warnings, and advisories for Orange County Inland (CAZ554) CA",
-      "updated": "2026-12-12T20:08:40+00:00"
-    },
-    "nws gridpoint series SGX/47,62": {
-      "windGust": [
-        {
-          "start": "2026-12-12T19:00:00.000Z",
-          "end": "2026-12-12T20:00:00.000Z",
-          "value": 9.206232736
-        },
-        {
-          "start": "2026-12-12T20:00:00.000Z",
-          "end": "2026-12-12T21:00:00.000Z",
-          "value": 10.357011828
-        },
-        {
-          "start": "2026-12-12T21:00:00.000Z",
-          "end": "2026-12-12T22:00:00.000Z",
-          "value": 12.658570012
-        },
-        {
-          "start": "2026-12-12T22:00:00.000Z",
-          "end": "2026-12-12T23:00:00.000Z",
-          "value": 16.110907288
-        },
-        {
-          "start": "2026-12-12T23:00:00.000Z",
-          "end": "2026-12-13T00:00:00.000Z",
-          "value": 20.714023656
-        },
-        {
-          "start": "2026-12-13T00:00:00.000Z",
-          "end": "2026-12-13T01:00:00.000Z",
-          "value": 25.317140024
-        },
-        {
-          "start": "2026-12-13T01:00:00.000Z",
-          "end": "2026-12-13T02:00:00.000Z",
-          "value": 31.071035484
-        },
-        {
-          "start": "2026-12-13T02:00:00.000Z",
-          "end": "2026-12-13T03:00:00.000Z",
-          "value": 36.824930944
-        },
-        {
-          "start": "2026-12-13T03:00:00.000Z",
-          "end": "2026-12-13T04:00:00.000Z",
-          "value": 41.428047312
-        },
-        {
-          "start": "2026-12-13T04:00:00.000Z",
-          "end": "2026-12-13T05:00:00.000Z",
-          "value": 44.880384588
-        },
-        {
-          "start": "2026-12-13T05:00:00.000Z",
-          "end": "2026-12-13T06:00:00.000Z",
-          "value": 47.181942772
-        },
-        {
-          "start": "2026-12-13T06:00:00.000Z",
-          "end": "2026-12-13T07:00:00.000Z",
-          "value": 49.483500956
-        },
-        {
-          "start": "2026-12-13T07:00:00.000Z",
-          "end": "2026-12-13T08:00:00.000Z",
-          "value": 51.78505914
-        },
-        {
-          "start": "2026-12-13T08:00:00.000Z",
-          "end": "2026-12-13T09:00:00.000Z",
-          "value": 52.935838231999995
-        },
-        {
-          "start": "2026-12-13T09:00:00.000Z",
-          "end": "2026-12-13T10:00:00.000Z",
-          "value": 55.237396416
-        },
-        {
-          "start": "2026-12-13T10:00:00.000Z",
-          "end": "2026-12-13T11:00:00.000Z",
-          "value": 56.388175508
-        },
-        {
-          "start": "2026-12-13T11:00:00.000Z",
-          "end": "2026-12-13T12:00:00.000Z",
-          "value": 57.5389546
-        },
-        {
-          "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T14:00:00.000Z",
-          "value": 58.689733692
-        },
-        {
-          "start": "2026-12-13T14:00:00.000Z",
-          "end": "2026-12-13T16:00:00.000Z",
-          "value": 57.5389546
-        },
-        {
-          "start": "2026-12-13T16:00:00.000Z",
-          "end": "2026-12-13T17:00:00.000Z",
-          "value": 56.388175508
-        },
-        {
-          "start": "2026-12-13T17:00:00.000Z",
-          "end": "2026-12-13T18:00:00.000Z",
-          "value": 55.237396416
-        },
-        {
-          "start": "2026-12-13T18:00:00.000Z",
-          "end": "2026-12-13T19:00:00.000Z",
-          "value": 54.086617323999995
-        },
-        {
-          "start": "2026-12-13T19:00:00.000Z",
-          "end": "2026-12-13T20:00:00.000Z",
-          "value": 51.78505914
-        },
-        {
-          "start": "2026-12-13T20:00:00.000Z",
-          "end": "2026-12-13T21:00:00.000Z",
-          "value": 49.483500956
-        },
-        {
-          "start": "2026-12-13T21:00:00.000Z",
-          "end": "2026-12-13T22:00:00.000Z",
-          "value": 47.181942772
-        },
-        {
-          "start": "2026-12-13T22:00:00.000Z",
-          "end": "2026-12-13T23:00:00.000Z",
-          "value": 43.729605496000005
-        },
-        {
-          "start": "2026-12-13T23:00:00.000Z",
-          "end": "2026-12-14T00:00:00.000Z",
-          "value": 41.428047312
-        },
-        {
-          "start": "2026-12-14T00:00:00.000Z",
-          "end": "2026-12-14T01:00:00.000Z",
-          "value": 39.126489128
-        },
-        {
-          "start": "2026-12-14T01:00:00.000Z",
-          "end": "2026-12-14T05:00:00.000Z",
-          "value": 37.975710036
-        },
-        {
-          "start": "2026-12-14T05:00:00.000Z",
-          "end": "2026-12-14T06:00:00.000Z",
-          "value": 39.126489128
-        },
-        {
-          "start": "2026-12-14T06:00:00.000Z",
-          "end": "2026-12-14T08:00:00.000Z",
-          "value": 40.277268219999996
-        },
-        {
-          "start": "2026-12-14T08:00:00.000Z",
-          "end": "2026-12-14T09:00:00.000Z",
-          "value": 41.428047312
-        },
-        {
-          "start": "2026-12-14T09:00:00.000Z",
-          "end": "2026-12-14T10:00:00.000Z",
-          "value": 40.277268219999996
-        },
-        {
-          "start": "2026-12-14T10:00:00.000Z",
-          "end": "2026-12-14T11:00:00.000Z",
-          "value": 39.126489128
-        },
-        {
-          "start": "2026-12-14T11:00:00.000Z",
-          "end": "2026-12-14T13:00:00.000Z",
-          "value": 36.824930944
-        },
-        {
-          "start": "2026-12-14T13:00:00.000Z",
-          "end": "2026-12-14T14:00:00.000Z",
-          "value": 37.975710036
-        },
-        {
-          "start": "2026-12-14T14:00:00.000Z",
-          "end": "2026-12-14T15:00:00.000Z",
-          "value": 40.277268219999996
-        },
-        {
-          "start": "2026-12-14T15:00:00.000Z",
-          "end": "2026-12-14T16:00:00.000Z",
-          "value": 42.578826404000004
-        },
-        {
-          "start": "2026-12-14T16:00:00.000Z",
-          "end": "2026-12-14T18:00:00.000Z",
-          "value": 43.729605496000005
-        },
-        {
-          "start": "2026-12-14T18:00:00.000Z",
-          "end": "2026-12-14T19:00:00.000Z",
-          "value": 42.578826404000004
-        },
-        {
-          "start": "2026-12-14T19:00:00.000Z",
-          "end": "2026-12-14T20:00:00.000Z",
-          "value": 39.126489128
-        },
-        {
-          "start": "2026-12-14T20:00:00.000Z",
-          "end": "2026-12-14T21:00:00.000Z",
-          "value": 35.674151852
-        },
-        {
-          "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-14T22:00:00.000Z",
-          "value": 32.221814576
-        },
-        {
-          "start": "2026-12-14T22:00:00.000Z",
-          "end": "2026-12-14T23:00:00.000Z",
-          "value": 29.920256392000002
-        },
-        {
-          "start": "2026-12-14T23:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 28.7694773
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T01:00:00.000Z",
-          "value": 27.618698208
-        },
-        {
-          "start": "2026-12-15T01:00:00.000Z",
-          "end": "2026-12-15T02:00:00.000Z",
-          "value": 10.357011828
-        },
-        {
-          "start": "2026-12-15T02:00:00.000Z",
-          "end": "2026-12-15T03:00:00.000Z",
-          "value": 13.809349104
-        }
-      ],
-      "temperature": [
-        {
-          "start": "2026-12-12T19:00:00.000Z",
-          "end": "2026-12-12T20:00:00.000Z",
-          "value": 60
-        },
-        {
-          "start": "2026-12-12T20:00:00.000Z",
-          "end": "2026-12-12T21:00:00.000Z",
-          "value": 61
-        },
-        {
-          "start": "2026-12-12T21:00:00.000Z",
-          "end": "2026-12-12T22:00:00.000Z",
-          "value": 62
-        },
-        {
-          "start": "2026-12-12T22:00:00.000Z",
-          "end": "2026-12-12T23:00:00.000Z",
-          "value": 63
-        },
-        {
-          "start": "2026-12-12T23:00:00.000Z",
-          "end": "2026-12-13T00:00:00.000Z",
-          "value": 62
-        },
-        {
-          "start": "2026-12-13T00:00:00.000Z",
-          "end": "2026-12-13T01:00:00.000Z",
-          "value": 60
-        },
-        {
-          "start": "2026-12-13T01:00:00.000Z",
-          "end": "2026-12-13T02:00:00.000Z",
-          "value": 58
-        },
-        {
-          "start": "2026-12-13T02:00:00.000Z",
-          "end": "2026-12-13T03:00:00.000Z",
-          "value": 55
-        },
-        {
-          "start": "2026-12-13T03:00:00.000Z",
-          "end": "2026-12-13T04:00:00.000Z",
-          "value": 54
-        },
-        {
-          "start": "2026-12-13T04:00:00.000Z",
-          "end": "2026-12-13T07:00:00.000Z",
-          "value": 53
-        },
-        {
-          "start": "2026-12-13T07:00:00.000Z",
-          "end": "2026-12-13T11:00:00.000Z",
-          "value": 52
-        },
-        {
-          "start": "2026-12-13T11:00:00.000Z",
-          "end": "2026-12-13T13:00:00.000Z",
-          "value": 50
-        },
-        {
-          "start": "2026-12-13T13:00:00.000Z",
-          "end": "2026-12-13T14:00:00.000Z",
-          "value": 49
-        },
-        {
-          "start": "2026-12-13T14:00:00.000Z",
-          "end": "2026-12-13T17:00:00.000Z",
-          "value": 48
-        },
-        {
-          "start": "2026-12-13T17:00:00.000Z",
-          "end": "2026-12-13T18:00:00.000Z",
-          "value": 50
-        },
-        {
-          "start": "2026-12-13T18:00:00.000Z",
-          "end": "2026-12-13T19:00:00.000Z",
-          "value": 54
-        },
-        {
-          "start": "2026-12-13T19:00:00.000Z",
-          "end": "2026-12-13T20:00:00.000Z",
-          "value": 57
-        },
-        {
-          "start": "2026-12-13T20:00:00.000Z",
-          "end": "2026-12-13T21:00:00.000Z",
-          "value": 60
-        },
-        {
-          "start": "2026-12-13T21:00:00.000Z",
-          "end": "2026-12-13T22:00:00.000Z",
-          "value": 61
-        },
-        {
-          "start": "2026-12-13T22:00:00.000Z",
-          "end": "2026-12-13T23:00:00.000Z",
-          "value": 62
-        },
-        {
-          "start": "2026-12-13T23:00:00.000Z",
-          "end": "2026-12-14T00:00:00.000Z",
-          "value": 61
-        },
-        {
-          "start": "2026-12-14T00:00:00.000Z",
-          "end": "2026-12-14T01:00:00.000Z",
-          "value": 59
-        },
-        {
-          "start": "2026-12-14T01:00:00.000Z",
-          "end": "2026-12-14T02:00:00.000Z",
-          "value": 56
-        },
-        {
-          "start": "2026-12-14T02:00:00.000Z",
-          "end": "2026-12-14T03:00:00.000Z",
-          "value": 52
-        },
-        {
-          "start": "2026-12-14T03:00:00.000Z",
-          "end": "2026-12-14T04:00:00.000Z",
-          "value": 51
-        },
-        {
-          "start": "2026-12-14T04:00:00.000Z",
-          "end": "2026-12-14T11:00:00.000Z",
-          "value": 50
-        },
-        {
-          "start": "2026-12-14T11:00:00.000Z",
-          "end": "2026-12-14T12:00:00.000Z",
-          "value": 49
-        },
-        {
-          "start": "2026-12-14T12:00:00.000Z",
-          "end": "2026-12-14T13:00:00.000Z",
-          "value": 50
-        },
-        {
-          "start": "2026-12-14T13:00:00.000Z",
-          "end": "2026-12-14T15:00:00.000Z",
-          "value": 51
-        },
-        {
-          "start": "2026-12-14T15:00:00.000Z",
-          "end": "2026-12-14T16:00:00.000Z",
-          "value": 52
-        },
-        {
-          "start": "2026-12-14T16:00:00.000Z",
-          "end": "2026-12-14T17:00:00.000Z",
-          "value": 56
-        },
-        {
-          "start": "2026-12-14T17:00:00.000Z",
-          "end": "2026-12-14T18:00:00.000Z",
-          "value": 60
-        },
-        {
-          "start": "2026-12-14T18:00:00.000Z",
-          "end": "2026-12-14T19:00:00.000Z",
-          "value": 64
-        },
-        {
-          "start": "2026-12-14T19:00:00.000Z",
-          "end": "2026-12-14T20:00:00.000Z",
-          "value": 66
-        },
-        {
-          "start": "2026-12-14T20:00:00.000Z",
-          "end": "2026-12-14T21:00:00.000Z",
-          "value": 68
-        },
-        {
-          "start": "2026-12-14T21:00:00.000Z",
-          "end": "2026-12-14T23:00:00.000Z",
-          "value": 69
-        },
-        {
-          "start": "2026-12-14T23:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 68
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T01:00:00.000Z",
-          "value": 66
-        },
-        {
-          "start": "2026-12-15T01:00:00.000Z",
-          "end": "2026-12-15T02:00:00.000Z",
-          "value": 64
-        },
-        {
-          "start": "2026-12-15T02:00:00.000Z",
-          "end": "2026-12-15T03:00:00.000Z",
-          "value": 61
-        }
-      ],
-      "quantitativePrecipitation": [
-        {
-          "start": "2026-12-12T18:00:00.000Z",
-          "end": "2026-12-13T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T00:00:00.000Z",
-          "end": "2026-12-13T06:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T06:00:00.000Z",
-          "end": "2026-12-13T12:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T18:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T18:00:00.000Z",
-          "end": "2026-12-14T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T00:00:00.000Z",
-          "end": "2026-12-14T06:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T06:00:00.000Z",
-          "end": "2026-12-14T12:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T12:00:00.000Z",
-          "end": "2026-12-14T18:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T18:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T06:00:00.000Z",
-          "value": 0
-        }
-      ],
-      "snowfallAmount": [
-        {
-          "start": "2026-12-12T13:00:00.000Z",
-          "end": "2026-12-16T00:00:00.000Z",
-          "value": 0
-        }
-      ]
-    },
     "GET https://incidents.fire.ca.gov/umbraco/api/IncidentApi/List?inactive=false": [],
+    "tavily City of Silverado Orange County California official website {\"searchDepth\":\"basic\",\"maxResults\":8}": {
+      "query": "City of Silverado Orange County California official website",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Silverado, California - Community Guide",
+          "url": "https://www.orangecounty.net/cities/Silverado.html",
+          "content": "Home - Visitor - Fun - Surf & Sand - Art & Music - Shop & Dine - Business - Health - Locals Only - Education - Real Estate - Disclaimer\n\n©2025 OrangeCounty.net  \nSite Owned and Operated by Purpose Media  \nFor info on ad rates call 949.443.1323 or sales@orangecounty.net  \nPhotographic images courtesy of OCBook.com\n\n OrangeCounty.net & Purpose Media.  \nNo unauthorized duplication without written consent. Copyright violations are prosecuted to the fullest extent of the law. [...] OrangeCounty.Net click for home page | Silverado\n\nSearch within the site\n\nSilverado\n\nback to top\n\nSilverado, California  \n\nSilverado Information  \n\\\n- For Residents & Visitors - [...] Things to Do Annual Events \n\nLinks\n\n  \nNearby Irvine Lake (Lake water level dependant on rainfall years)\n\nSilverado lies in the Santa Ana Mountains in eastern Orange County next to the cities of Irvine, Lake Forest and Tustin.\n\nThe first people to live in the canyons were Native Americans who arrived to find woods densely filled with live oaks, sycamores, mountain ash, and pines. In the 1800s, the area was mined for silver.",
+          "rawContent": null,
+          "score": 0.57600546,
+          "id": "23876a-00",
+          "images": []
+        },
+        {
+          "title": "Silverado, California",
+          "url": "https://en.wikipedia.org/wiki/Silverado,_California",
+          "content": "# Silverado, California\nCensus-designated place in California, United States\n- Country: United States\n- State: California\n- County: Orange\n- • Total: 5.719 sq mi (14.81 km2)\n- • Land: 5.719 sq mi (14.81 km2)\n- • Water: 0 sq mi (0 km2)\n- Elevation: 1,677 ft (511 m)\n- • Total: 932\n- • Density: 163/sq mi (62.9/km2)\n- Time zone: UTC-8 (PST)\n- • Summer (DST): UTC-7 (PDT)\n- ZIP code: 92676\n- Area code: 714\n- GNIS feature ID: 2805252\n- Reference no.: 202 [...] \nSilverado is an unincorporated community and census-designated place (CDP) in Silverado Canyon, which is located in the Santa Ana Mountains in eastern Orange County, California. Portions of the town sit on a former Mexican land grant Rancho Lomas de Santiago. Silverado is located at the boundaries of Cleveland National Forest. The site is a California Historical Landmark, and is located near the village site of Puhú.\n\nAs of the 2020 census, Silverado had a population of 932. [...] \n## History\nMany weekend cabins were also built at that time. Home to a number of artists and craftsmen, the town now consists of about 2,000 residents, a general store, a cafe, a public library, a church, two fire stations, a community center, and a post office. It hosts summer concerts, an annual Country Fair, and an Easter breakfast. A local landmark near Silverado is Cook's Corner, a bar popular with motorcyclists.\n\nSilverado California Historical Landmark 202",
+          "rawContent": null,
+          "score": 0.30725408,
+          "id": "e0846e-01",
+          "images": []
+        },
+        {
+          "title": "City of Silverado, CA Zip Codes | ZipCode.org",
+          "url": "https://zipcode.org/city/CA/SILVERADO",
+          "content": "ZipCode.org\n\nHome Zip Code Search About Us Copyright Privacy Policy\n\nHome > California > City of Silverado\n\n# City of Silverado, CA Zip Codes\n\n## City of Silverado, CA Demographic Information\n\nPopulation:\n\n1,839\n\nWhite Population:\n\n1,663\n\nBlack Population:\n\n9\n\nHispanic Population:\n\n132\n\nAsian Population:\n\n16\n\nHawaiian Population:\n\n4\n\nIndian Population:\n\n14\n\nOther Population:\n\n83\n\nMale Population:\n\n945\n\nFemale Population:\n\n894\n\nAvg House Value:\n\n$253,300\n\nAvg Household Income:\n\n$78,269 [...] \n\n\\ Demographic data is based on information taken from the 2000 Census.\n\n## City of Silverado, CA covers 1 Area Code\n\n714 Area Code\n\n## City of Silverado, CA covers 1 Zip Code\n\n92676 Zip Code\n\n## 20 Cities within 15 Miles of the City of Silverado, CA\n\nAliso Viejo ,CA  \n Corona ,CA  \n East Irvine ,CA  \n El Toro ,CA  \n Foothill Ranch ,CA\n\nIrvine ,CA  \n Ladera Ranch ,CA  \n Laguna Hills ,CA  \n Laguna Woods ,CA  \n Lake Forest ,CA [...] Mission Viejo ,CA  \n Norco ,CA  \n Orange ,CA  \n Rancho Santa Margarita ,CA  \n San Juan Capistrano ,CA\n\nSanta Ana ,CA  \n Trabuco Canyon ,CA  \n Tustin ,CA  \n Villa Park ,CA  \n Yorba Linda ,CA\n\nZipCode.org\n\nHome | Zip Code Search | About Us | Copyright | Privacy Policy",
+          "rawContent": null,
+          "score": 0.30218512,
+          "id": "efa35e-02",
+          "images": []
+        },
+        {
+          "title": "Hospice & Palliative Care in Orange County | Silverado Hospice",
+          "url": "https://www.silveradohospice.com/location/silverado-hospice-orange-county",
+          "content": "# Silverado Hospice Orange County\n## Your Orange County Team\nAdministrator\n\nHeather’s journey with Silverado began in 2014, when she joined a Silverado memory care community while pursuing her goal of becoming a nurse. Over the years, her career grew alongside a deep appreciation for Silverado’s culture and the importance of caring for people during some of life’s most vulnerable moments. [...] Heather is proud to lead a team that approaches each patient as an individual, supports families through an incredibly meaningful time, and brings Silverado’s LOVE>fear philosophy to life every day.\n\nHeadshot of Jason Abney\n\nJason Abney, DO\n\nMedical Director\n\nJason Abney, DO\n\nMedical Director\n\nJason Abney, DO developed his compassion for working with the elderly much earlier than most doctors. [...] \n## Orange County News\nShow All News\n\nBy clicking “Allow”, you agree to our Terms of Service and Privacy Policy. You can learn more about how we use cookies by reviewing our Privacy Policy.",
+          "rawContent": null,
+          "score": 0.15405756,
+          "id": "f05868-03",
+          "images": []
+        },
+        {
+          "title": "Silverado Festival 2026 Lineup | Orange County, CA",
+          "url": "https://silveradofestival.com",
+          "content": "# Silverado\n## Oak Canyon Park\nKnow before you go\n\n## Questions from the front row.\n\nConfirmed details are listed here. Anything not yet announced is clearly marked so you can plan from verified information.\n\n### 01When and where is Silverado?+\n\nSilverado takes place Saturday, November 28, 2026 from noon to 10 PM at Oak Canyon Park in Silverado, Orange County, California.\n\n### 02Are tickets on sale?+\n\nYes. General admission starts at $59.99 plus fees, and VIP packages are available through the official ticket listing. [...] \n\n### 03Is this an all-ages event?+\nYes. Silverado is an all-ages event. Minors under 18 must be accompanied by a parent or guardian.\n\n### 04What is happening at the tattoo expo?+\n\nSilverado will include a tattoo expo with live tattooing on site. Participating artists, booking procedures, pricing, service rules, and any age or identification requirements will be announced closer to the event. [...] \n\n### 05What should I know about parking and arrival?+\nOak Canyon Park is located at 5305 E Santiago Canyon Road in Silverado. Final parking, rideshare, accessibility, and arrival instructions will be released through official event communications before show day.\n\n### 06What time is Silverado?+\n\nDoors open at noon and the event runs until 10 PM on Saturday, November 28, 2026.",
+          "rawContent": null,
+          "score": 0.14306793,
+          "id": "485a38-04",
+          "images": []
+        },
+        {
+          "title": "Top Rated Memory Care and Assisted Living | Silverado",
+          "url": "https://www.silverado.com",
+          "content": "# Find memory care assisted living for your loved one\nSearch by City, State or Zip Code\n\nProud to receive a world-class NPS score from US News and World Report\n\nNet Promoter Score scale showing a score of 72, within the Excellent range of 70 to 100\n\nAbout our NPS score\n\nsilverado resident with staff member\n\n## Our latest updates\n\nWhat sets Silverado apart? [...] \n## Your guide along the path of dementia\n### Memory care assisted living\nComfort, respect and dignity are all vital to maintaining quality of life when living with memory impairment. This in mind, our approach to memory care facilities is not to make them like a home, but to make it a resident's home fully and completely. Care from a skilled, compassionate staff in a warm environment forms the foundation of our mission to enrich the lives of residents and their families, making Silverado much more than just an assisted living facility. [...] \n## Is my loved one ready for a memory care community?\ntwo Silverado residents doing a drum activity\n\nOur Communities\n\n## Communities near you\n\nWhen living at home is no longer an option for a loved one it doesn’t mean that their days at home are over - all it means is that it’s time for a different home. Care from a skilled, compassionate staff in a warm environment forms the foundation of our mission to enrich the lives of residents and their families.",
+          "rawContent": null,
+          "score": 0.14211279,
+          "id": "e0944e-05",
+          "images": []
+        },
+        {
+          "title": "City of Orange, CA | Home",
+          "url": "https://www.cityoforange.org",
+          "content": "Certified results are expected on December 3, 2026.\n\nFind meeting minutes and public hearing notices for City Council and Boards, Commissions, & Committees.\n\nMembers of the public may request meeting agendas and related documents by submitting the online request form.\n\nFall registration is now open! Explore upcoming classes, programs, and activities in Our Orange.\n\nNew Water Utility Billing System Is Now Live\n\nTrash Pickup Delays: What to Know\n\nResidential Turf Replacement Program [...] Fall registration is now open!\n\n2026 Fireworks Enforcement Results\n\nCity Council Meeting\n\n6:00pm - 11:59pm\n\nThanksgiving - City Hall Closed\n\nAll Day - until Nov, 27\n\nDesign Review Committee Meeting\n\n5:30pm - 7:00pm\n\nPlanning Commission Meeting\n\n5:30pm - 7:00pm\n\nCity Council Meeting\n\n6:00pm - 11:59pm\n\nTraffic Commission\n\n5:30pm - 7:30pm\n\nOrange, CA, is a great place to live, work, and shop. From the Plaza to our top-rated hospitals, schools, and parks, we’re a “Slice of Old Towne Charm.”",
+          "rawContent": null,
+          "score": 0.13262685,
+          "id": "4f6fc2-06",
+          "images": []
+        },
+        {
+          "title": "Silverado Hospice Orange County | BBB Business Profile",
+          "url": "https://www.bbb.org/us/ca/irvine/profile/hospice/silverado-hospice-orange-county-1126-100121689",
+          "content": "We use cookies to give users the best content and online experience. By clicking “Accept All Cookies”, you agree to allow us to use all cookies. Visit our Privacy Policy to learn more.",
+          "rawContent": null,
+          "score": 0.08834723,
+          "id": "075170-07",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "41cbd5e6-0c21-4913-8f76-f1d2ef049bd5"
+    },
+    "tavily City of Silverado California city government {\"searchDepth\":\"basic\",\"maxResults\":8,\"includeDomains\":[\"*.gov\",\"*.ca.us\",\"*.org\",\"*.net\"]}": {
+      "query": "City of Silverado California city government",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "**PRESS RELEASE** COUNCILMEMBER BOB BLUMENFIELD UNVEILS THE CITY’S CHEVROLET SILVERADO EV FLEET | CD3",
+          "url": "https://cd3.lacity.gov/articles/press-release-councilmember-bob-blumenfield-unveils-citys-chevrolet-silverado-ev-fleet",
+          "content": "“Leveraging the purchasing power of the city as a major customer can drive and support electrification and innovation, and it’s exciting to be part of this transition to electric vehicles throughout our City fleet,” said Councilmember Bob Blumenfield. [...] \"The Department of General Services thanks Councilmember Blumenfield and Mayor Bass for their leadership towards improving our environment while reducing our dependence on fossil fuels,” said General Services Department Assistant General Manager John Trevgoda on behalf of General Manager Tony Royster. “General Services continuously seeks opportunities to replace the City's fleet to EV vehicles and equipment. [...] The Mayor and City Council have directed all City departments to mitigate the effects of climate change in the City. As Chair of the Budget, Finance, and Innovation Committee, Blumenfield is working diligently with all departments, especially the General Services Department and LA Sanitation to electrify the City’s fleet.\n\n\\###",
+          "rawContent": null,
+          "score": 0.42101613,
+          "id": "87b813-00",
+          "images": []
+        },
+        {
+          "title": "Silverado, California",
+          "url": "https://en.wikipedia.org/wiki/Silverado,_California",
+          "content": "# Silverado, California\nCensus-designated place in California, United States\n- Country: United States\n- State: California\n- County: Orange\n- • Total: 5.719 sq mi (14.81 km2)\n- • Land: 5.719 sq mi (14.81 km2)\n- • Water: 0 sq mi (0 km2)\n- Elevation: 1,677 ft (511 m)\n- • Total: 932\n- • Density: 163/sq mi (62.9/km2)\n- Time zone: UTC-8 (PST)\n- • Summer (DST): UTC-7 (PDT)\n- ZIP code: 92676\n- Area code: 714\n- GNIS feature ID: 2805252\n- Reference no.: 202 [...] \nSilverado is an unincorporated community and census-designated place (CDP) in Silverado Canyon, which is located in the Santa Ana Mountains in eastern Orange County, California. Portions of the town sit on a former Mexican land grant Rancho Lomas de Santiago. Silverado is located at the boundaries of Cleveland National Forest. The site is a California Historical Landmark, and is located near the village site of Puhú.\n\nAs of the 2020 census, Silverado had a population of 932. [...] \n## History\nMany weekend cabins were also built at that time. Home to a number of artists and craftsmen, the town now consists of about 2,000 residents, a general store, a cafe, a public library, a church, two fire stations, a community center, and a post office. It hosts summer concerts, an annual Country Fair, and an Easter breakfast. A local landmark near Silverado is Cook's Corner, a bar popular with motorcyclists.\n\nSilverado California Historical Landmark 202",
+          "rawContent": null,
+          "score": 0.35387462,
+          "id": "985ae3-01",
+          "images": []
+        },
+        {
+          "title": "City of Orange, CA | Home",
+          "url": "https://www.cityoforange.org",
+          "content": "Certified results are expected on December 3, 2026.\n\nFind meeting minutes and public hearing notices for City Council and Boards, Commissions, & Committees.\n\nMembers of the public may request meeting agendas and related documents by submitting the online request form.\n\nFall registration is now open! Explore upcoming classes, programs, and activities in Our Orange.\n\nNew Water Utility Billing System Is Now Live\n\nTrash Pickup Delays: What to Know\n\nResidential Turf Replacement Program [...] Fall registration is now open!\n\n2026 Fireworks Enforcement Results\n\nCity Council Meeting\n\n6:00pm - 11:59pm\n\nThanksgiving - City Hall Closed\n\nAll Day - until Nov, 27\n\nDesign Review Committee Meeting\n\n5:30pm - 7:00pm\n\nPlanning Commission Meeting\n\n5:30pm - 7:00pm\n\nCity Council Meeting\n\n6:00pm - 11:59pm\n\nTraffic Commission\n\n5:30pm - 7:30pm\n\nOrange, CA, is a great place to live, work, and shop. From the Plaza to our top-rated hospitals, schools, and parks, we’re a “Slice of Old Towne Charm.”",
+          "rawContent": null,
+          "score": 0.021574067,
+          "id": "82cc22-02",
+          "images": []
+        },
+        {
+          "title": "Permitting Services | OC Development Services California",
+          "url": "https://pwds.oc.gov/service-areas/oc-development-services/permitting-services",
+          "content": "# Permitting Services\nBody \n\nThe permitting service area is the “one-stop shop” for all of your permitting and land-use needs. Our customer service staff is dedicated to providing exceptional service, in a timely manner, to all of our customers. [...] \n\n## Some of the services we provide include:\n* Traditional Plan Check\n* Over-the-counter plan review\n* Property records research\n* Online Permits\n## We issue permits for a broad range of activities including but not limited to:\n* Building and ancillary\n* Grading\n* Solar\n* Encroachment\n* Transportation\n* Swimming pool\n* Special event\n* Filming [...] \n## Share This\n* Share this page to Facebook\n* Share this page to Twitter\n* Share this page to Linkedin\n* Copy this page as a Link\nContent block block-customjs\n\nBody   Links in this section relate to Body",
+          "rawContent": null,
+          "score": 0.019124037,
+          "id": "73996f-03",
+          "images": []
+        },
+        {
+          "title": "Yorba Linda, CA | Official Website",
+          "url": "https://www.yorbalindaca.gov",
+          "content": "<!--THE END-->\n12. City Council Meeting RecapCity Council Meeting Recap The following is a recap of the City Council Meeting on Tuesday, November 17, 2026.Read on...\n13. Freeway Closure SR-91 Upcoming SR-91 Closures Visit octa.net/91improvements for more information on segment and schedule details.Read on...\n/CivicAlerts.aspx\n1. # Upcoming City Events and Meetings\n<!--THE END-->\n1. #### Fri, Dec. 4 [...] \nCity Hall Closed City Hall is closed on alternate Fridays. Recreation facilities and the Library will remain open.\n2. #### Fri, Dec. 18\nCity Hall Closed City Hall is closed on alternate Fridays. Recreation facilities and the Library will remain open.\n3. #### Thu, Dec. 24\n/Calendar.aspx\n1. #### Tue, Dec. 8\n2. #### Wed, Dec. 9\n3. #### Tue, Dec. 15\n<!--THE END-->\n1. #### View the Parks and Recreation Events Calendar [...] \nThe City's monthly e-newsletter keeps residents informed about important matters around town.\n   \n   Cell phone showing the e-newsletter Opens in new window\n\n<!--THE END-->\n1. # City Spotlights\nGovernment Websites by CivicPlus®\n\nSearch our site…",
+          "rawContent": null,
+          "score": 0.018797074,
+          "id": "111cc6-04",
+          "images": []
+        },
+        {
+          "title": "City of Irvine | Official City Government Website",
+          "url": "https://cityofirvine.gov",
+          "content": "City of Irvine Mayor Larry Agran and Councilmembers Melinda Liu, Betty Martinez Franco, and Kathleen Treseder, PhD, were sworn into office for their new terms in front of a capacity audience tonight in the City Hall Council Chamber.\n\nIrvine City Councilmembers stand in the Council Chamber in front of the Irvine Police Honor Guard [...] Stay prepared for rainy weather in Irvine by learning where to get sandbags, checking weather-related closures, reporting rain-related issues, and signing up for emergency alerts.\n\nCity of Irvine logo. Photograph: Person with black umbrella walking on a wet path in the rain. The graphic reads Be Rain Ready [...] Annual Toy Drive graphic with gifts, toys, and snowflakes on a purple background.\n\nThe City of Irvine is excited to welcome back Santa’s magic mailboxes this holiday season, beginning November 24.\n\nletters to santa",
+          "rawContent": null,
+          "score": 0.018511046,
+          "id": "3ca978-05",
+          "images": []
+        },
+        {
+          "title": "Silverado, California Community Information",
+          "url": "https://www.orangecounty.net/cities/Silverado_Services.html",
+          "content": "Education\n\nback to top\n\nBusiness Services\n\nback to top\n\nHospitals & Health Care\n\nback to top\n\nParks & Recreation\n\nback to top\n\nShopping & Services\n\nback to top\n\nWedding Locations\n\nback to top\n\nNearby Restaurants & Dining\n\nback to top\n\nNearby Hotels & Lodging\n\nback to top\n\nFeaturing Community information and services in Silverado, California\n\nEMERGENCY SERVICES\n\nLIBRARIES\n\nPOST OFFICE LOCATIONS\n\nUTILITIES\n\n> Waste Mgmt of OC  \n> 949-345-1546\n\nCalvary Chapel Foothill Ranch [...] Children learn and play in classrooms filled with environmentally-specific learning materials, such as insect viewers, a water table, tree house fabric, science books, geodes discovery kits, etc. Children also enjoy a safe outdoor environment filled with plants, animals and adventure.\n\nOpen Mon-Fri, 7:15 am to 6:00 pm Ages 2 to 5 years  \n7525 Santiago Canyon Road, Silverado, CA 92676  \n(714) 649-2214\n\nBusiness Phone Service [...] SMRPD offers a year-round recreation program with summer evening concerts and movies in the parks, mountain bike rides, walking hikes, wildflower hikes, yoga classes, book clubs and special events. SMRPD buildings and parks can be rented to local residents and also non-residents for meetings, classes, workshops, parties, and weddings.",
+          "rawContent": null,
+          "score": 0.314998,
+          "id": "00bfaf-06",
+          "images": []
+        },
+        {
+          "title": "One moment, please...",
+          "url": "https://www.californiacity-ca.gov",
+          "content": "Please wait while your request is being verified...",
+          "rawContent": null,
+          "score": 0.01822929,
+          "id": "86f82a-07",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "68dd022f-d6ea-41d3-be73-f86ed0ff46ea"
+    },
+    "tavily extract https://www.silveradohospice.com/location/silverado-hospice-orange-county https://silveradofestival.com https://www.silverado.com": {
+      "responseTime": 0.02,
+      "results": [
+        {
+          "url": "https://www.silveradohospice.com/location/silverado-hospice-orange-county",
+          "title": "Hospice & Palliative Care in Orange County | Silverado Hospice",
+          "rawContent": "[Skip to content](#main)\n\n[Schedule a Phone Consultation](/phone-consultation/)\n\nCelebrating 25 Years Changing Lives [Learn More](https://www.silveradohospice.com/about-us/celebrating-25-years-changing-lives/)\n\n[![Silverado Hospice](https://www.silveradohospice.com/wp-content/themes/silverado-hospice/assets/images/logo.svg) Silverado Hospice](https://www.silveradohospice.com \"Silverado Hospice\")\n\n\n\n[Home](https://www.silveradohospice.com/) > [Locations](https://www.silveradohospice.com/location/) > Orange County\n\n# Silverado Hospice Orange County\n\nProudly providing compassionate hospice and palliative care to patients in cities including, but are not limited to Mission Viejo, Newport Beach, Laguna Beach, Orange, Westminster, Santa Ana, Anaheim, Huntington Beach, Downey and Long Beach.\n\nOrange County highlights:\n\n* Cardiac Hospice Program\n* Pulmonary Hospice Program\n* Demential & Neurological Hospice Program\n* We Honor Veterans\n* Memory Catchers Program\n* Essential Oils Program\n\n![](https://www.silveradohospice.com/wp-content/uploads/2020/01/HospiceOC_473x295.jpg)\n\n**Office Address**\n\n[6400 Oak Canyon, Suite 200  \nIrvine, California 92618](https://www.google.com/maps/place/6400+Oak+Canyon+%23150,+Irvine,+CA+92618/@33.6766947,-117.7710342,17z/data=!3m1!4b1!4m6!3m5!1s0x80dcdd1168ae3c5d:0xbdedfeab221ec9f3!8m2!3d33.6766903!4d-117.7684593!16s%2Fg%2F11lkj74_fk?entry=ttu&g_ep=EgoyMDI0MTIwMy4wIKXMDSoASAFQAw%3D%3D)\n\n**Phone Number** [(949) 240-7744](tel:19492407744) and [(888) 328-5660](tel:18883285660)\n\n[Contact Us](https://www.silveradohospice.com/contact-us/)\n\n## Your care is our calling\n\n[![](https://www.silveradohospice.com/wp-content/uploads/2025/01/video-hospice-end-1.jpg) Play video](https://www.youtube.com/embed/vUPs2Wc8o9A) \n\nDoes hospice always mean the end?\n\n[![](https://www.silveradohospice.com/wp-content/uploads/2025/01/video-family-help-1.jpg) Play video](https://www.youtube.com/embed/P_wstv3jG2c) \n\nHow can hospice help a family through  a loved one's decline?\n\n[![](https://www.silveradohospice.com/wp-content/uploads/2025/01/video-hospice.jpg) Play video](https://www.youtube.com/embed/Z-tB_9yV9qU) \n\nDoes going on hospice mean giving up?\n\nThe nurses and all support staff were easy to contact, professional, and caring. I can’t recommend them highly enough.\n\n— Mary K\n\nThey were quick, efficient, caring, and professional. Meds and equipment were delivered within hours. House calls for home care were offered daily and arrived on time.\n\n— Joe Vraneza\n\nWe would encourage anyone who is caring for or planning for a loved one who may have a terminal diagnosis, please don't be reluctant to contact a Hospice Care Company. They will fully support both your loved one and your family through the entire enduring process of\n\n— Mark & Karen H.\n\n## Orange County, CA Hospice Care\n\nThe professionals who make up the team at Silverado Orange County Hospice are unique in their specialties, but united in their drive to provide compassionate care to both patients and their families. With this shared motivation, our long-tenured, multicultural family of associates has proudly served a diverse group of individuals, delivering end-of-life care with an emphasis on dignity and comfort.\n\nSilverado’s philosophy is based in the belief that personalized medical, social and spiritual care at the end of life’s journey is something everyone deserves. This helps patients experience life to the fullest while allowing their families a chance to create cherished memories. We provide this care throughout Orange County, as well as southern Los Angeles County-from Long Beach to San Clemente and everywhere in between.\n\n## It is Time For Hospice?\n\n[Take Assessment](https://www.silveradohospice.com/hospice-assessment/)\n\n**License #080000784, Medicare #051771**\n\nPatient services are provided without regard to race, color, religion, age, gender, sexual orientation, disability (mental or physical), communicable disease, or place of national origin. Read our nondiscriminat",
+          "images": []
+        },
+        {
+          "url": "https://silveradofestival.com",
+          "title": "Silverado Festival 2026 Lineup | Orange County, CA",
+          "rawContent": "![](https://silveradofestival.com/manus-storage/silverado-dog-original_a0ea5487.png)\n\nA Brew Ha Ha Production\n\n# Silverado![](/manus-storage/silverado-logo-original_dc634e73.png)\n\nORANGE COUNTY - CALIFORNIA\n\n![](https://silveradofestival.com/manus-storage/silverado-date-location-official_3c0f52df.png)\n\n**November 28, 2026**Saturday · Doors open at noon\n\n**Oak Canyon Park**Silverado · Orange County, California\n\n*✦*November 28, 2026\n\n*✦*Oak Canyon Park\n\n*✦*Live Tattoo Expo\n\n*✦*Silverado\n\n*✦*November 28, 2026\n\n*✦*Oak Canyon Park\n\n*✦*Live Tattoo Expo\n\n*✦*\n\nOfficial 2026 lineup\n\n## LINEUP OUT NOW\n\nOne day. Multiple stages. Silverado takes over Oak Canyon Park on November 28.\n\n[Get tickets](https://brewhahaproductions.ticketspice.com/silverado)\n\n![Updated Silverado Festival 2026 band lineup artwork with black lettering on white strips](https://silveradofestival.com/manus-storage/silverado-lineup-111726_4d17ae15.png)\n\nOrange County's premier music and tattoo festival\n\n## Memories are like tattoos. Forever.\n\nMultiple stages featuring an eclectic lineup of iconic artists across multiple genres that flow like your favorite playlist.\n\nTattooers from far and wide will be onsite memorializing an unforgettable day. Tattoos are forever... so are the memories you'll make at Silverado.\n\n![Music and Tattoo Festival](https://silveradofestival.com/manus-storage/silverado-music-tattoo-official_9b1f0854.webp)\n\nMore than a concert · One outdoor day\n\n## COOL ASS LOUNGES!\n\nThis isn't just some concert. Silverado is an immersive experience designed specifically for this fanbase.\n\nWe literally have something for everyone: music across multiple stages, ink at the live tattoo expo, food trucks, Punk Rock Karaoke, and three very different ways to take a break between sets. All on November 28 at Oak Canyon Park.\n\n![Warmly lit tiki bar with a carved tiki figure, thatched roof, and bar stools; illustrative mood photo](https://silveradofestival.com/manus-storage/silverado-tiki-photo_28d7dcc9.jpg)\n\n### Cranky's Tiki Lounge\n\nDuck in between sets for a tiki-flavored escape with specially curated offerings by a local mixologist.\n\n### Bourbon Experience Lounge\n\nIts own bourbon-themed stop, with specially curated offerings by a local mixologist.\n\n![A massive nighttime festival crowd facing the stage with hands raised](https://silveradofestival.com/manus-storage/silverado-crowd-fullbleed-web_d2103dc5.webp)\n\nOne day · Oak Canyon Park\n\n## Orange County, show up.\n\nOld friends and new. Let's get a tattoo.\n\n![Photocopied collage of a festival crowd, live performance, and tattoo artist at work](https://silveradofestival.com/manus-storage/silverado-experience-collage-web_c8b716b9.webp)Music / ink / Orange County![A real coil tattoo machine reproduced as a torn black-and-white Silverado collage with warning-red backing](https://silveradofestival.com/manus-storage/silverado-tattoo-machine-collage-web_7b5ea2eb.webp)\n\nAdded attraction\n\n## Live tattooing. On site.\n\nThe Silverado Tattoo Expo brings the scene's culture together from the stage to the chair. Live tattooing onsite as part of the festival experience.\n\n01 Participating artist roster to be announced\n\n02 Booking and walk-up details coming closer to show day\n\n03 Service rules published with the official expo details\n\n[Read event FAQ](#faq)\n\n[APPLY TO TATTOO AT THE EVENT](https://silveradoreg-tattooer.manus.space/)\n\nThe grounds\n\n## Oak Canyon Park\n\nOpen air, old oaks, and enough room for Orange County to make some noise.\n\nVenue address**5305 E Santiago Canyon Road**Silverado, CA 92676\n\n[Open directions](https://www.google.com/maps/search/?api=1&query=Oak%20Canyon%20Park%205305%20E%20Santiago%20Canyon%20Road%20Silverado%20CA%2092676)\n\n**Orange County**\n\n**One-day outdoor festival**\n\n**Saturday · Nov 28**\n\nKnow before you go\n\n## Questions from the front row.\n\nConfirmed details are listed here. Anything not yet announced is clearly marked so you can plan from verified information.\n\n### 01When and where is Silverado?*+*\n\nSilve",
+          "images": []
+        },
+        {
+          "url": "https://www.silverado.com",
+          "title": "Top Rated Memory Care and Assisted Living | Silverado",
+          "rawContent": "# Find memory care assisted living for your loved one\n\nSearch by City, State or Zip Code\n\nProud to receive a world-class NPS score from US News and World Report\n\n![Net Promoter Score scale showing a score of 72, within the Excellent range of 70 to 100](https://www.silverado.com/wp-content/uploads/2026/03/NPS-score-72-resized.png)\n\n[About our NPS score](https://www.silverado.com/community-happenings/silverado-earns-industry-leading-net-promoter-score-in-memory-care/)\n\n![silverado resident with staff member](https://www.silverado.com/wp-content/uploads/2025/10/Silverado_HomePage_Hero_1920x800_DESKTOP.webp)\n\n## Our latest updates\n\nWhat sets Silverado apart?\n\nWe believe that understanding all aspects of an individual - their needs, interests, beliefs, personality, etc. - and providing holistic care to nourish these aspects is the only way to truly achieve our goal of providing the high levels of care.\n\n![silverado resident doing an activity with staff member](https://www.silverado.com/wp-content/uploads/2025/10/Belmont-Hills-Activity-Edited.webp)\n\n## A higher standard of care\n\nServices\n\n## Your guide along the path of dementia\n\nFor more than 20 years we've been providing innovative Memory Care for residents at all stages of dementia. We're here to guide you through your options and help you understand the many choices and how they affect you and your loved ones. Take the first step and discover how we can help.\n\n### Memory care assisted living\n\nComfort, respect and dignity are all vital to maintaining quality of life when living with memory impairment. This in mind, our approach to memory care facilities is not to make them like a home, but to make it a resident's home fully and completely. Care from a skilled, compassionate staff in a warm environment forms the foundation of our mission to enrich the lives of residents and their families, making Silverado much more than just an assisted living facility.\n\n![silverado resident arranging flowers with staff member](https://www.silverado.com/wp-content/uploads/2025/10/AboutUs_BP4A9555_375x250_MOBILE-1.webp)\n\nWhat We Offer\n\n## Community amenities\n\n## Our latest blog updates\n\n![Great Place to Work Certified badge for Silverado, valid April 2026 through April 2027, USA.](https://www.silverado.com/wp-content/uploads/2026/06/FINAL_11922041451_GPTW2026_THUMBNAIL_350x300_060226.jpg)\n\nJune 9, 2026\n\nWe are Officially a Great Place to Work® for the Ninth Straight Year!\n\n![Illustration of a human profile with a colorful brain, representing brain health and mental wellness](https://www.silverado.com/wp-content/uploads/2026/05/MentalHealthAwarenessBlogPost.jpg)\n\nMay 7, 2026\n\nMental Health Awareness Month – Adding Brain Health to the Conversation\n\n![US NEws 2026 thumbnail](https://www.silverado.com/wp-content/uploads/2026/04/FINAL_11609026464_USNewsBestMC2026_BlogThumbnail_042126.jpg)\n\nApril 22, 2026\n\nSilverado Communities Named as 2026-2027 “Best Memory Care” by U.S. News & World Report\n\nTake the first step\n\n## Is my loved one ready for a memory care community?\n\nMaking the right decision can be difficult, but it isn’t something you have to do all on your own. We’re here to help you understand all of your options. Answer 10 questions in our quick quiz and we can help determine if a Silverado community is the right answer.\n\n![two Silverado residents doing a drum activity](https://www.silverado.com/wp-content/uploads/2025/10/Services_BP4A9555_375x250_MOBILE-1.webp)\n\nOur Communities\n\n## Communities near you\n\nWhen living at home is no longer an option for a loved one it doesn’t mean that their days at home are over - all it means is that it’s time for a different home. Care from a skilled, compassionate staff in a warm environment forms the foundation of our mission to enrich the lives of residents and their families.",
+          "images": []
+        }
+      ],
+      "failedResults": [],
+      "requestId": "17afcdab-e0f9-4a0f-8633-133c07b32bbb"
+    },
+    "tavily extract https://ocgov.com": {
+      "responseTime": 0.01,
+      "results": [
+        {
+          "url": "https://ocgov.com",
+          "title": "Orange County | Orange County",
+          "rawContent": "Select a language:\n\nContent block block-countyoc-content\n\n# Welcome to Orange County\n\nOur Community. Our Commitment.\n\n## OC Highlights\n\nPrevious\n\n[Image\n\n## Your Board of Supervisors\n\nBody \n\nThe Orange County Board of Supervisors oversees the management of County government and many special districts. The Board's legislative activities are conducted during public...](https://board.ocgov.com/)\n\n[Image\n\n## Board of Supervisors Meeting Agendas and Live Meetings\n\nBody \n\nClick here to view the Board of Supervisors meeting agendas, watch their live meetings and register to speak.\n\n Links in this section relate to Body](https://board.ocgov.com/meetings-agendas)\n\n[Image\n\n## OC Transparency\n\nBody \n\nLearn more about the County of Orange’s efforts toward transparency, including District Discretionary Plans, ARPA, and CARES Act funding; Office of Independent Review; and Forensic...\n\n Links in this section relate to Body](https://www.ocgov.com/transparency)\n\n[Image\n\n## Orange County Hall of Fame\n\nBody \n\nEstablished to celebrate and honor individuals who have made significant contributions to our community.](/about-county/orange-county-hall-fame)\n\n[Image\n\n## Sign Up for Emergency Alerts\n\nBody \n\nVisit AlertOC.com or text the word AlertOC to 888777 to sign up for Orange County emergency alerts!](https://member.everbridge.net/index/453003085613900#/login)\n\n[Image\n\n## OC Recycle Guide\n\nBody \n\nSearch an A-Z list of recycling options for Orange County residents.](https://ocrecycleguide.com/)\n\n[Image\n\n## Cooling Centers\n\nBody \n\nStay safe and find relief from soaring temperatures at a local cooling center during extreme heat events.](https://ocgov.com/cooling-centers)\n\nNext\n\n## What’s Happening in OC\n\nPrevious\n\n[Image\n\n## Got Sandbags? Here's What to Do Next\n\nBody \n\nLearn how to stack sandbags with OC Public Works to help protect your property during heavy rain and winter storms. Visit ocgov.com/el-nino for the latest storm preparedness...](https://youtu.be/-sixCI_mpNo)\n\n[Image\n\n## They Spent Years In Incarceration. Now, They’re Saving Lives in Orange County with OC Cares\n\nBody \n\nOC Cares is the County of Orange's initiative to reduce recidivism and support people reentering the community. Through partnerships with community organizations like The Break Off...](https://www.youtube.com/watch?v=LJc1lyXm4lk)\n\n[Image\n\n## Orangewood Children and Family Center Celebrates 40 Years!\n\nBody \n\nFor four decades, Orangewood Children and Family Center has provided safety, stability, and a path forward for abused and neglected children and teens - made possible by the...](https://www.youtube.com/watch?v=W37yW2SSkS8)\n\n[Image\n\n## Homeless Outreach Court and Vital Services at Same-Day Solutions Fair\n\nBody \n\nAt the Hub Resource Center in Orange, the Same-Day Solutions Fair connected over 200 individuals to essential services.\n\n Links in this section relate to Body](https://www.youtube.com/watch?v=vNpTVrTT5Ws)\n\n[Image\n\n## Orange County Gun BuyBack Removes Hundreds of Unwanted Firearms to Enhance Community Safety\n\nBody \n\nOrange County Supervisors Doug Chaffee, Janet Nguyen, and Vicente Sarmiento partnered with the Garden Grove Police Department and multiple local law enforcement agencies for a...](https://youtu.be/ppni44ghdL8)\n\n[Image\n\n## Eligibility Technicians On Serving The Most Vulnerable: Housing, Food, and Healthcare\n\nBody \n\nMeet the dedicated Eligibility Technicians (ETs) from OC Community Resources and Social Services Agency who help Orange County residents access life-changing services: from food...](https://www.youtube.com/watch?v=F67HsQUNzdk)\n\n[Image\n\n## Let’s Talk Budget | Episode 1: Where Planning Begins\n\nBody \n\nWe want to hear your input for the upcoming 2026 Strategic Financial Plan: https://cfo.oc.gov/public-feedback](https://youtu.be/MnU-KYdbjAc)\n\nNext\n\n[See All Videos](https://www.youtube.com/@countyoforange)\n\n## Headlines\n\n## [Orange County Honors Nine Luminaries at 4th Annual Orange County Hall of Fame Ceremony](/press/orange-county-honors-nine-lumi",
+          "images": []
+        }
+      ],
+      "failedResults": [],
+      "requestId": "90612c3c-dbf8-49a9-a0a0-1f976220a20d"
+    },
+    "tavily emergency preparedness alerts evacuation information {\"searchDepth\":\"basic\",\"maxResults\":5,\"includeDomains\":[\"ocgov.com\",\"readyoc.org\"],\"includeRawContent\":\"markdown\"}": {
+      "query": "emergency preparedness alerts evacuation information",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Supervisor Doug Chaffee - Are You Prepared for An Emergency",
+          "url": "https://bos.ocgov.com/legacy4dc/newsletters/American%20Red%20Cross%20Emergency%20Preparedness_Sep1720.html",
+          "content": "Sign up to receive emergency alert updates from the Orange County Sheriff Department - Emergency Management Division on your phone by registering your phone number on the mobile app AlertOC, a mass notification system that provides a critical link for Orange County residents to be notified immediately of any life saving actions, such as evacuating their homes during a fire.  Check out the resources below, which highlight what to do before, during, and after a disaster.",
+          "rawContent": "|  |  |\n| --- | --- |\n| |  | | --- | | Supervisor Doug Chaffee, Fourth District   [Facebook](https://www.facebook.com/SupervisorChaffee)      [Twitter](https://twitter.com/SupChaffee4)   September 17, 2020  September is \"Emergency Preparedness Month,\" which a great time to get prepared for a disaster, and spruce up your emergency kit. This year has shown us more than ever that we MUST prepare for the unexpected. Orange County is prone to many disasters, including pandemic, earthquakes, wildfires, landslides, flooding, terrorism, gas or chemical leaks, and more. Disasters can force people to leave their homes, even in areas under stay-at-home mandates. By having an emergency plan, you and your family will be able to pick up and go if an emergency is activated by the County. Preparing for a disaster occurs before, during, and after the emergency occurs. Please see all of the resources below to help you and your families prepare in the case of an emergency.  Our local Red Cross is offering ***free virtual preparedness presentations*** throughout the month of September. All presentations are hosted by Red Cross disaster experts and are open to the public. Presentations will be hosted on Zoom:  **Date:** Friday, September 18, 2020  **Time:** 10:00 a.m. (PST)  **Topic:** *Wildfire Preparedness*  **Zoom Link:** [https://bit.ly/3jsBUuU](https://gcc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbit.ly%2F3jsBUuU&data=02%7C01%7Cjessica.guerrero%40ocgov.com%7Cd3720bd178d745459fcd08d856afae23%7Ce4449a56cd3d40baae3225a63deaab3b%7C0%7C0%7C637354659819598310&sdata=nux%2BLLE0s%2FlsS%2Bk7D9OtGc4xX6CmOpiKBeEyp1Sb5nI%3D&reserved=0)    **Date**: Friday, September 25, 2020  **Time**: 4:00 p.m. (PST)  **Topic**: *Earthquake Preparedness*  **Zoom Link**: [https://bit.ly/2Gfwjd9](https://gcc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbit.ly%2F2Gfwjd9&data=02%7C01%7Cjessica.guerrero%40ocgov.com%7Cd3720bd178d745459fcd08d856afae23%7Ce4449a56cd3d40baae3225a63deaab3b%7C0%7C0%7C637354659819608266&sdata=Z34laT9sDZGCSzr%2FiPYeflmEytQQyf0r66SyvhC3xqI%3D&reserved=0)    **Date**: Wednesday, September 30, 2020  **Time**: 10:00 a.m. (PST)  **Topic**: *Home Fire Preparedness*  **Zoom** **Link**: [https://bit.ly/3hJBmR3](https://gcc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbit.ly%2F3hJBmR3&data=02%7C01%7Cjessica.guerrero%40ocgov.com%7Cd3720bd178d745459fcd08d856afae23%7Ce4449a56cd3d40baae3225a63deaab3b%7C0%7C0%7C637354659819608266&sdata=LiN9I7zubcPpQMht8ywnTunjPSV5%2Fx8Yuc86%2FyNsugA%3D&reserved=0)    **Date:** Wednesday, September 30, 2020  **Time:** 6:00 p.m. (PST)  **Topic:** *Game Night - Put Your Preparedness Knowledge to the Test!*  **Zoom Link:** [https://bit.ly/3hLFZd8](https://gcc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbit.ly%2F3hLFZd8&data=02%7C01%7Cjessica.guerrero%40ocgov.com%7Cd3720bd178d745459fcd08d856afae23%7Ce4449a56cd3d40baae3225a63deaab3b%7C0%7C0%7C637354659819618220&sdata=HCAnIXc%2B1WspN%2Bi7sOdboEDPYDRFuIL6LaHQreMEyA0%3D&reserved=0)  For more information, visit [redcross.org/prepare](https://gcc01.safelinks.protection.outlook.com/?url=http%3A%2F%2Fwww.redcross.org%2Fprepare&data=02%7C01%7Cjessica.guerrero%40ocgov.com%7Cd3720bd178d745459fcd08d856afae23%7Ce4449a56cd3d40baae3225a63deaab3b%7C0%7C0%7C637354659819628178&sdata=1w9UTf%2FY4fU66jgecdmLSCL%2BF1YhyMs%2BHEIhYMEER4o%3D&reserved=0) or download the free [Red Cross Emergency App](https://gcc01.safelinks.protection.outlook.com/?url=http%3A%2F%2Fwww.redcross.org%2Fget-help%2Fhow-to-prepare-for-emergencies%2Fmobile-apps.html&data=02%7C01%7Cjessica.guerrero%40ocgov.com%7Cd3720bd178d745459fcd08d856afae23%7Ce4449a56cd3d40baae3225a63deaab3b%7C0%7C0%7C637354659819628178&sdata=TwfHq06X6VF81QI6EwqWzmZifYJ6hdtmAUP3d2evRNw%3D&reserved=0), which includes severe weather alerts, preparedness checklists, step-by-step instructions on what to do if an emergency is occurring in your area, and so much more. Follow [@SoCal\\_RedCross](https://gcc01.safelinks.protection.out",
+          "score": 0.73392886,
+          "id": "a99398-00",
+          "images": []
+        },
+        {
+          "title": "StormSeasonSafety_Floods_EN",
+          "url": "https://www.ocgov.com/sites/ocgov/files/2026-09/StormSeasonSafety_Floods_EN.pdf",
+          "content": "# STORM SEASON SAFETY\n## STAY SAFE IN A FLOOD\n### PREPARE FOR A FLOOD\n- Sign up for local emergency alerts at ListosCalifornia.org/Alerts to get alerts sent to your phone.\n- Pay attention to authorities and local news. Be ready to evacuate all people and animals to higher ground if ordered.\n- Have a Go Bag ready with important documents and personal items you want to have if you must leave home fast.",
+          "rawContent": "# STORM SEASON SAFETY\n\n## STAY SAFE IN A FLOOD\n\n#### Hey Californians! As cooler months bring new challenges to our state, like floods, Listos\n\n#### California is taking action to protect our communities.\n\n**While the California Governor’s Office of Emergency Services (Cal OES) and first responders** **across our state prepare for this climate-driven extreme weather, there are a few simple steps** **YOU can take today to keep yourself, your loved ones and neighbors safe during flooding.**\n\n#### Most flooding can happen after extremely intense rainfall from severe storms. A flood can\n\n#### develop quickly, happen anywhere and sweep away most things in its path.\n\n### KNOW WHERE FLOODS HAPPEN\n\n- In **coastal areas:** Water from storm surge can rise quickly from the ocean and flood normally dry coastal land. Extreme flooding occurs when storm surge happens at the same time as high tide.\n- In areas near **rivers and streams:** Excessive rain can quickly overflow banks, especially where nearby ground is already saturated from previous rains.\n### PREPARE FOR A FLOOD\n\n- Sign up for local emergency alerts at **ListosCalifornia.org/Alerts** to get alerts sent to your phone.\n- Pay attention to authorities and local news. Be ready to evacuate all people and animals to higher ground if ordered.\n- Have a Go Bag ready with important documents and personal items you want to have if you must leave home fast.\n- Have flood control materials ready, such as plywood, plastic sheeting, lumber nails, a hammer and saw, a pry bar, shovels, and sandbags. Use plastic tarps and sandbags to block floodwater from entering vulnerable areas, such as exterior and garage doors.\n### ListosCalifornia.org\n\n## STAY SAFE IN A FLOOD\n\n### PREPARE FOR A FLOOD\n\n- Local authorities may tell you it is safer to shelter in place if flooding is not impacting your neighborhood. Pack a Stay Box with gallon jugs of water, food you could eat if there is no power and items you use every day. Plan to have enough of what you need for your entire family.\n- Check on neighbors. Older adults, people with disabilities and families with young children may need extra help.\n- Storms that bring flooding can also bring downed power lines and power outages. Have enough water and food that does not need refrigeration for every member of your household. Fully charge backup batteries, prepare to keep medicines cold and medical devices charged, and have access to a battery-powered radio for news.\n### STAY SAFE DURING A FLOOD\n\n- Do not walk through moving water. As little as 6 inches of water can make you fall. Often, you can’t tell how deep it is or what the water is hiding.\n- As little as 6 inches of water can cause a vehicle to lose control. Just 12 inches of water can sweep most cars away and 2 feet of rushing water can carry away any vehicle—cars, SUVs and trucks. Do not drive through floodwater. Nearly half of all flood deaths occur in vehicles. It’s safer to turn around and find another route.\n- Never drive around barricades. Local responders use them to safely direct traffic out of flooded areas and away from roads blocked or closed due to collapsed pavement or debris.\n- Do not touch floodwater, as it can make you sick. Floodwater may contain toilet waste, hazardous chemicals, dead animals, and heavy or sharp objects.\n### RECOVER FROM A FLOOD\n\n- If you had to evacuate, wait until officials say it is safe to go home.\n- Once you go home, document any damage with pictures.\n- Do not let children play in floodwater or play with toys or anything that got wet until they have been disinfected.\n- Do not drive or walk through areas with flooding or downed trees. There may be power lines or debris hiding below the surface.\n- Floods can make your water unsafe to use or drink. Listen for official announcements on the safety of public water. Water authorities will tell you if your tap water is not safe or how to make it safe by boiling or disinfecting.\n### ListosCalifornia.org\n",
+          "score": 0.7324005,
+          "id": "ade28f-01",
+          "images": []
+        },
+        {
+          "title": "Safety During and After a Storm | Orange County",
+          "url": "https://www.ocgov.com/safety-during-after-storm",
+          "content": "# Safety During a Storm\n- Use official TV, radio, and county emergency services channels to get the information you need to be safe. Keep listening for updates. Do not leave your home or where you are staying unless authorities tell you it is safe to do so. If they tell you to evacuate the area, follow their instructions.\n- Sign up for local emergency alerts (AlertOC) to help you know when to shelter in place with a Stay Box of essential supplies or when it’s time to grab your Go Bag and move to safer ground.",
+          "rawContent": "## If You Suspect Imminent Danger from Flooding or Debris Flow...\n\n1\\. Get out now!\n\n2\\. Contact local fire, police, or public works department.\n\n3\\. If possible, inform affected neighbors.\n\n## Safety During a Storm\n\n- Planning ahead for severe storms is the best way to ensure everyone’s safety. With severe storms, you may experience high winds, flash flooding, and multi-day power outages. Be prepared, stay aware of conditions around you, and stay informed to keep you and the people you care about safe.\n- Local government and other local news are resources for up-to-date information about conditions in your area.\n- Use official TV, radio, and county emergency services channels to get the information you need to be safe. Keep listening for updates. Do not leave your home or where you are staying unless authorities tell you it is safe to do so. If they tell you to evacuate the area, follow their instructions.\n- Sign up for local emergency alerts ([AlertOC](https://member.everbridge.net/453003085613900/login)) to help you know when to shelter in place with a Stay Box of essential supplies or when it’s time to grab your Go Bag and move to safer ground.\n\nLinks in this section relate to Body\n\n- **When thunder roars, go indoors!** Move from outdoors into a building or car with a roof.\n  \n  - **If Outside:** Go inside a sturdy building immediately if severe thunderstorms are approaching. Sheds and storage facilities are not safe. Taking shelter under a tree can be deadly. The tree may fall on you. Standing under a tree also put you at a greater risk of getting struck by lightning.\n  - **In a Vehicle:** Being in a vehicle during severe thunderstorms is safer than being outside; however, drive to closest secure shelter if there is sufficient time.\n  - **Pets:** If time allows, take your pets with you inside or secure larger animals in a safe, enclosed area.\n- Pay attention to alerts and warnings.\n- Unplug appliances and avoid using electronic devices connected to an electrical outlet.\n- Avoid running water or using landline phones. Electricity can travel through plumbing and phone lines.\n- **Turn Around. Don’t Drown!** Do not drive through flooded roadways. Just six inches of fast-moving water can knock you down, and one foot of moving water can sweep your vehicle away.\n\nFor more information, review the following in-language Safety During Severe Storms fact sheets:\n\n[Document](https://www.ocgov.com/sites/ocgov/files/2026-09/EvergreenOnePager_SevereStorms_EN.pdf)\n\n![](https://www.ocgov.com/sites/ocgov/files/styles/uncropped_200/public/pdfpreview/16921-EvergreenOnePager_SevereStorms_EN.png?itok=NLyiKKAA)\n\n[Document](https://www.ocgov.com/sites/ocgov/files/2026-09/EvergreenOnePager_SevereStorms_ES.pdf)\n\n![](https://www.ocgov.com/sites/ocgov/files/styles/uncropped_200/public/pdfpreview/16926-EvergreenOnePager_SevereStorms_ES.png?itok=NAwMM5-w)\n\n[Document](https://www.ocgov.com/sites/ocgov/files/2026-09/EvergreenOnePager_SevereStorms_VI.pdf)\n\n![](https://www.ocgov.com/sites/ocgov/files/styles/uncropped_200/public/pdfpreview/16931-EvergreenOnePager_SevereStorms_VI.png?itok=DcWL-eOy)\n\n- A flash food can develop quickly, happen anywhere, and can sweep away most things in its path. Pay attention to weather reports. Heavy rainfall can lead to flash flooding and mudslides.\n- Be ready to evacuate all people and animals to higher ground if ordered.\n- If trapped inside by floodwaters, move to higher floors or a roof, but not attics. Call 9-1-1.\n- Never drive into flooded areas. A foot – or 12 inches – of water will float many vehicles.\n- Whether at home or on the road, never attempt to charge your electric vehicle when flooding occurs.\n- Stay inside your car if it is trapped in rapidly moving water. If possible, try to get to your roof if water rises inside the car.\n- Do not walk through moving water. As little as six inches of water can make you fall. Often you can’t tell how deep it is or what the water is hiding.\n- For your safety, do not drive or",
+          "score": 0.7181004,
+          "id": "0a2f3c-02",
+          "images": []
+        },
+        {
+          "title": "IMPORTANT DOCUMENT. KEEP IN A SAFE PLACE.",
+          "url": "https://www.ocgov.com/sites/ocgov/files/2026-11/DisasterReadyGuide_EN.pdf",
+          "content": "# DISASTER\n## READY GUIDE\n### <u>2.EVACUATION ACTION</u>\n##### 1. FOLLOW THE GUIDANCE OF LOCAL AUTHORITIES\n\nThey will share the latest information with news stations and know the best ways to keep you safe. Instructions might come from your fire department, sheriff or police department, or from elected officials, like mayors or supervisors. [...] \n##### 3. BE READY TO GO TO YOUR SAFE PLACE\n\nHave your Connect & Protect plan in place, your Local Resource Directory completed, and a go bag of supplies packed. Reach out to the people you care about, and who care about you. Decide if it is safe, and possible, to get to the home of family or friends. Make a family meet-up plan in case of separate evacuation. If not, find a public shelter.\n\nListen to the news and sign up for local alerts at ListosCalifornia.org [...] \n### 5.NEIGHBORS GET READY\n• • • • •\n\nCarry extra medicine when you leave home.\n\nPhoto (or carry) list of doctors and prescriptions.\n\nAsk pharmacy to renew 30-day prescription at 28 days. Save extra doses in your Go Bag. Keep medicine cold and charge equipment/devices.\n\n• • • •\n\nLabel equipment before evacuation Sign up for alerts from your power company Pack specialty medical and communication supplies Plan to comfort those with Alzheimer’s or mental illness.",
+          "rawContent": "##### IMPORTANT DOCUMENT. KEEP IN A SAFE PLACE.\n\n# DISASTER\n\n## READY GUIDE\n\n**EN**\n\n**LISTOS CALIFORNIA: OFFICE OF THE GOVERNOR’S OFFICE ALSO AVAILABLE IN:**\n\n|ListosCalifornia.org|GOVERNOR OF|OF EMERGENCY|Español|Tiếng Việt|\n|---|---|---|---|---|\n||CALIFORNIA:|SERVICES:|中文|한국어|\n||Gov.CA.gov|CalOES.CA.gov|Filipino|Lus Hmoob|\n\nListosCalifornia.org **GOVERNOR OF OF EMERGENCY** Español Tiếng Việt\n\n#### <u>SAFETY STEPS FOR ANY DISASTER</u>\n\n#### GET ALERTS TO\n\n### 1. KNOW WHAT TO DO\n\n#### PLAN TO PROTECT\n\n### 2. YOUR PEOPLE\n\n#### PACK A GO BAG\n\n### 3. WITH THINGS YOU NEED\n\n#### BUILD A STAY BOX\n\n### 4. FOR WHEN YOU CAN’T LEAVE\n\n#### HELP FRIENDS AND\n\n### 5. NEIGHBORS GET READY\n\n#### GET ALERTS TO\n\n### 1.KNOW WHAT TO DO\n\nSign up to get your county alerts. Go to **ListosCalifornia.org** You can also sign up for the **MyShake earthquake warning** app.\n\n##### MY LOCAL COUNTY ALERT SYSTEM IS:\n\n**LOCAL ALERT SYSTEM**\n\n**OTHER ALERT SYSTEMS**\n\n##### FIND A NEWS SOURCE YOU CAN TRUST\n\nWhen a disaster strikes, you need to know what’s happening and get updated information about what you should do and where you should go. There are many ways to get this information.\n\n**TELEVISION RADIO LANDLINE PHONE CELL PHONE**\n\n##### EMERGENCY\n\n**EMAIL SMARTPHONE SOCIAL MEDIA HAM RADIORESOURCE WEBSITES:**\n\n- **CALOES.CA.GOV**\nFind your local radio station for emergency alerts at State guides, alerts **ListosCalifornia.org.** & resources\n\n- **LISTOSCALIFORNIA.ORG**\n##### RADIO STATIONS WHERE I LIVE/WORK:\n\nGet more resources to be prepared\n\n- **READY.CA.GOV** Get more disaster specific tips to prepare\n\n#### PLAN TO PROTECT YOUR PEOPLE:\n\n### 2.CONNECT & PROTECT\n\n||Think about who you want to connect with during an emergency. These may be family, neighbors, friends or caregivers. Write down their names and contact information. Share copies with everyone on your list. Also pick one person outside the area where you live who won’t be affected by your local disaster. You and your contacts might be able to check in as safe with that faraway relative or friend, and share where you are. EMERGENCY CONTACTS||OUT OF TOWN CONTACT|\n|---|---|---|---|\n||CONTACT NAME||OUT OF TOWN CONTACT NAME|\n||CELL PHONE HOME PHONE|||\n||WORK/ SCHOOL EMAIL ADDRESS||CELL PHONE|\n||CONTACT NAME||HOME PHONE|\n||CELL PHONE HOME PHONE|||\n||WORK/ SCHOOL EMAIL ADDRESS||WORK/SCHOOL|\n||CONTACT NAME|||\n||CELL PHONE HOME PHONE||ADDRESS|\n||WORK/ SCHOOL EMAIL ADDRESS|||\n\nTry **texting** if local phone calls can’t get through during a disaster.\n\n|2. PHONE|As part of your that can help you in an emergency. PUBLIC EMERGENCY CONTACTS FIRE DEPARTMENT/CALFIRE|PLAN TO PROTECT YOUR PEOPLE: LOCAL RESOURCE DIRECTORY Connect & Protect plan, you should also write down important phone numbers and websites of organizations WEBSITE|SUPPORT ORGANIZATION SUPPORT ORGANIZATION|\n|---|---|---|---|\n|PHONE|SHERIFF/POLICE DEPARTMENT|WEBSITE|PHONE|\n|PHONE|PUBLIC TRANSIT AGENCY|WEBSITE|EMAIL WEBSITE|\n|PHONE|POWER COMPANY|WEBSITE|SUPPORT ORGANIZATION|\n|PHONE|GAS COMPANY|WEBSITE|PHONE WEBSITE|\n|PHONE|WATER COMPANY|WEBSITE|SUPPORT ORGANIZATION|\n|PHONE|COUNTY EMERGENCY AGENCY|WEBSITE|PHONE WEBSITE 5|\n\n#### PLAN TO PROTECT YOUR PEOPLE:\n\n### <u>2.EVACUATION ACTION</u>\n\nIf you are not safe at home, work or school due to a disaster, you will need to go to a safe place and meet up with people you care about. Before a disaster, print or get a paper map. Because you may not have cell phone service, it may be helpful getting you to safety from where you are.\n\nBe ready to go in the safest direction, to the nearest **safe place**, with little warning.\n\n##### 1. FOLLOW THE GUIDANCE OF LOCAL AUTHORITIES\n\nThey will share the latest information with news stations and know the best ways to keep you safe. Instructions might come from your fire department, sheriff or police department, or from elected officials, like mayors or supervisors.\n\n##### 2. LEARN QUICK EXITS FROM YOUR COMMUNITY\n\nIn a disaster, the road to safety may not be your usual route.",
+          "score": 0.70942193,
+          "id": "fc8283-03",
+          "images": []
+        },
+        {
+          "title": "StormSeasonSafety_MudslideDebri_EN",
+          "url": "https://www.ocgov.com/sites/ocgov/files/2026-09/StormSeasonSafety_MudslideDebri_EN.pdf",
+          "content": "# STORM SEASON SAFETY\n## STAY SAFE IN MUDSLIDES & DEBRIS FLOWS\n### PREPARE FOR A MUDSLIDE OR DEBRIS FLOW\n### ListosCalifornia.org\n\n- Sign up for local emergency alerts at ListosCalifornia.org/Alerts to get alerts sent to your phone.\n- Pay attention to authorities and local news. Be ready to evacuate all people and animals to higher ground if ordered. Have a Go Bag ready with important documents and personal items you want to have if you must leave home fast.",
+          "rawContent": "# STORM SEASON SAFETY\n\n## STAY SAFE IN MUDSLIDES & DEBRIS FLOWS\n\n#### Hey Californians! As cooler months bring new, interrelated challenges to our state, like\n\n#### mudslides and debris flows, Listos California is taking action to protect our communities.\n\n#### While the California Governor’s Office of Emergency Services (Cal OES) and first responders\n\n#### across our state prepare for this climate-driven extreme weather, there are a few simple steps\n\n#### YOU can take today to keep yourself, your loved ones and neighbors safe.\n\n**Severe storms and heavy rains increase the risk of floods and can lead to mudslides or debris**\n\n#### flows. These conditions can threaten your life.\n\n### KNOW WHERE MUDSLIDES OR DEBRIS FLOWS HAPPEN\n\n- **Mudslides:** When water rapidly accumulates in the ground, a slope can fail to hold. Lots of dirt, rocks and plants slide quickly down the hill in a river of mud. Watch for mudslides in areas with: -Steep slopes and runoff -Prior mudslides and floods -Construction -Burn scars from wildfires -Tilting telephone poles, trees or fences\n- **Debris flows:** Fast-moving mass of material that moves downhill by sliding, flowing and/or falling. Materials include slurries of water, rock, soil, vegetation, and even boulders and trees. Debris flows generally occur during periods of intense rainfall or rapid snowmelt. They usually start on hillsides or mountains. -Rain in the mountains can start a debris flow, even if it's not raining – or only sprinkling – where you live. Monitor incoming storms and pay attention when officials issue a flash flood watch or warning for your area. -You may be more at risk if:\n- You live near hills, slopes, streams, creeks, arroyos or rivers\n- Your area had a wildfire in the past few years\n- Recent rains have already soaked the ground near you\n-Even small debris flows can be dangerous.\n\n### ListosCalifornia.org\n\n## STAY SAFE IN MUDSLIDES & DEBRIS FLOWS\n\n### PREPARE FOR A MUDSLIDE OR DEBRIS FLOW\n\n- Sign up for local emergency alerts at **ListosCalifornia.org/Alerts** to get alerts sent to your phone.\n- Pay attention to authorities and local news. Be ready to evacuate all people and animals to higher ground if ordered. Have a Go Bag ready with important documents and personal items you want to have if you must leave home fast.\n- Learn several routes to safety if roads become blocked by mud or water.\n- Be aware of normal water flow for streams, creeks and rivers near you.\n- Get sandbags to protect your doors and foundations.\n- Clear debris from drains and gutters near your home.\n- Plant ground cover on bare slopes near your home to help hold the soil in place.\n### STAY SAFE DURING A MUDSLIDE OR DEBRIS FLOW\n\n- Stay alert. Listen for sounds that might mean a mudslide/debris flow is coming, such as trees cracking or big rocks knocking together. A low rumble may become a roar as a mudslide or debris flow gets closer.\n- Move to the nearest high ground if you live near an area prone to mudslides or debris flows.\n- Do not walk through moving water. As little as 6 inches of water can make you fall. Often, you can’t tell how deep it is or what the water is hiding.\n- Do not attempt to drive through a flood, debris flow, or into flooded areas. It takes only 12 inches of water to float most cars, and 2 feet of rushing water can carry away any vehicle—cars, SUVs and trucks.\n### RECOVER FROM A MUDSLIDE OR DEBRIS FLOW\n\n- After a mudslide or debris flow, stay away from the site. More mudslides, debris or flooding may follow the first one.\n- If you had to evacuate your home, even for a potential mudslide, do not return until officials say it is safe.\n- Document any damage with pictures before beginning cleanup or repairs.\n- Contact your insurance provider to report any damage to your home and ask about recommended next steps.\n### ListosCalifornia.org\n",
+          "score": 0.70911986,
+          "id": "718bc0-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "fa19282f-4a7b-4af4-9706-eec610ef2ca3"
+    },
+    "tavily sign up for emergency alerts and notifications {\"searchDepth\":\"basic\",\"maxResults\":5,\"includeDomains\":[\"ocgov.com\",\"readyoc.org\"],\"includeRawContent\":\"markdown\"}": {
+      "query": "sign up for emergency alerts and notifications",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Orange County CEO’s Office | Orange County CEO’s Office",
+          "url": "https://ceo.ocgov.com",
+          "content": "# Popular Links\nImage\n\nalert-oc-stay-informed.png\n\nImage\n\n## Sign Up for Emergency Alerts\n\nBody\n\nVisit AlertOC.com or text the word AlertOC to 888777 to sign up for Orange County emergency alerts!\n\nAlert OC\n\nImage\n\nhomeless-housing-orange-county.png\n\nImage\n\n## Homeless Services\n\nBody\n\nLearn about the Continuum of Care (CoC) Program, the Point in Time Count and Survey and Shelter Programs.\n\nHomelessness\n\nImage\n\nBoard-Mtgs.jpg\n\nImage\n\n## Your Board of Supervisors\n\nBody",
+          "rawContent": "## Popular Links\n\nImage\n\nalert-oc-stay-informed.png\n\nImage\n\n## Sign Up for Emergency Alerts\n\nBody\n\nVisit AlertOC.com or text the word AlertOC to 888777 to sign up for Orange County emergency alerts!\n\n![Alert OC](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2024-03/alert-oc-stay-informed.png?h=1bd29ea3&itok=_P-oSfuJ)\n\nImage\n\nhomeless-housing-orange-county.png\n\nImage\n\n## Homeless Services\n\nBody\n\nLearn about the Continuum of Care (CoC) Program, the Point in Time Count and Survey and Shelter Programs.\n\n![Homelessness](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2024-03/homeless-housing-orange-county.png?h=d1cb525d&itok=xtQHq4gU)\n\nImage\n\nBoard-Mtgs.jpg\n\nImage\n\n## Your Board of Supervisors\n\nBody\n\nThe Board of Supervisors oversees the management of Orange County government. Board meetings are held at the Hall of Administration in Santa Ana.\n\n![Board of Supervisors](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2024-03/Board-Mtgs.jpg?h=1bd29ea3&itok=je7rsPy7)\n\nTabbed content section\n\n## Quick Links\n\nImage\n\nAccessOC-button-homepage CEO.jpeg\n\nImage\n\n## AccessOC\n\nBody Have a question? Need answers?\n\n![Arrow signs that say \"Questions\" and \"Answers\"](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2021-07/AccessOC-button-homepage%20CEO.jpeg?h=19f9437f&itok=zGM-cp3c)\n\nImage\n\nthumbnailOCDataTool.gif\n\nImage\n\n## OpenOC\n\n![Point graph with various colors](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2021-07/thumbnailOCDataTool.gif?h=9005e3b7&itok=G9H9kMlJ)\n\nImage\n\nCEO\\_hpbut\\_3.png\n\nImage\n\n## Board Video\n\n![Camera pointed at board members during a meeting](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2021-07/CEO_hpbut_3.png?h=19f9437f&itok=Mx3P7V_V)\n\nImage\n\nside\\_btn\\_2.jpeg\n\nImage\n\n## SubscribeOC\n\n![Pen pressed against a sheet of paper](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2021-07/side_btn_2.jpeg?h=c109501b&itok=U-5S9QZW)\n\nImage\n\nrecords request.png\n\nImage\n\n## Public Records Act Requests\n\nBody\n\n![Public Records Act Requests](https://ceo.oc.gov/sites/ceo/files/styles/landscape_360/public/2022-01/records%20request.png?h=5fa4da38&itok=jE029cpJ)",
+          "score": 0.68825895,
+          "id": "176b72-00",
+          "images": []
+        },
+        {
+          "title": "Prevention & Preparation | Orange County",
+          "url": "https://www.ocgov.com/about-county/emergency/prevention-preparation",
+          "content": "# Prevention Preparation\n## AlertOC\n## Featured Services\n\nAlertOC is a mass notification system to keep residents and businesses informed of emergencies. By registering with AlertOC, time-sensitive messages may be sent to your home, cell or business phone. Text messages may also be sent to cell phones, e-mail accounts and hearing impaired receiving devices. Please visit AlertOC.com for more information. [...] \n## Create a Plan\ncreate a planYour family may not be together in the event of an emergency, so plan now how you will contact one another and review what you will do in different situations. Make a family communications plan that includes an evacuation plan and coordinates with your school, work and community. Practice this plan with your entire family. Visit ReadyOC.com/make-a-plan for the basics on creating a plan for before, during, and after an emergency. [...] \n## Share This\n* Share this page to Facebook\n* Share this page to Twitter\n* Share this page to Linkedin\n* Copy this page as a Link\nPrevious\n\nImage \n\nPen signing paper\n\n## SubscribeOC\n\nImage \n\nAccessOC Questions Answers\n\n## AccessOC\n\nImage \n\nOrange County 211.  Get Connected.  Get Answers.\n\n## Need Help?\n\nImage \n\n24/7 Orange County Fraud Hotline 714.834.3608\n\n## Report Fraud\n\nNext\n\nContent block block-customjs\n\nBody   Links in this section relate to Body",
+          "rawContent": "Select a language:\n\n[![Orange County Government Logo -- OC Home](/themes/custom/countyoc/images/logo.png)](https://www.ocgov.com \"Orange County Government\")\n\n[![Orange County Logo -- Home](/sites/ocgov/files/ocseal_0.png)](https://www.ocgov.com/ \"Orange County\")\n\n[![Search](/themes/custom/countyoc/images/icons/ico-search.svg)](#)\n\nContent block block-countyoc-breadcrumbs\n\nContent block block-countyoc-pagetitle\n\n# Prevention Preparation\n\nContent block block-countyoc-content\n\nContent block block-1033279443-1794766127\n\nBody \n\nMost Californians feel secure in their emergency preparedness – until the emergency happens. More than seven out of 10 Californians are not prepared for an emergency.\n\n## Featured Services\n\n## AlertOC\n\nAlertOC is a mass notification system to keep residents and businesses informed of emergencies. By registering with AlertOC, time-sensitive messages may be sent to your home, cell or business phone. Text messages may also be sent to cell phones, e-mail accounts and hearing impaired receiving devices. Please visit [AlertOC.com](http://www.AlertOC.com) for more information.\n\n## Make a Kit\n\n![emergency kit](/sites/default/files/import/data/files/images/portal/brand/Emergency_Kit_1.jpg)County employees, city officials and emergency professionals will be on the scene after an emergency, but they cannot reach everyone right away. Therefore, the best way to make you and your family safer is to be prepared before an emergency happens. Make an emergency supply kit of the most important items you may need in the event of an emergency. Visit [ReadyOC.com](http://www.readyoc.com) for more information.\n\n## Create a Plan\n\n![create a plan](/sites/default/files/import/data/files/images/portal/brand/Make_a_Plan_1.jpg)Your family may not be together in the event of an emergency, so plan now how you will contact one another and review what you will do in different situations. Make a family communications plan that includes an evacuation plan and coordinates with your school, work and community. Practice this plan with your entire family. Visit [ReadyOC.com/make-a-plan](https://www.readyoc.com/make-a-plan) for the basics on creating a plan for before, during, and after an emergency.\n\n Links in this section relate to Body\n\nContent block block-sociallinksblock\n\n## Share This\n\n* [Share this page to Facebook](https://www.facebook.com/sharer/sharer.php?kid_directed_site=0&u=https://www.ocgov.com/about-county/emergency/prevention-preparation&display=popup&ref=plugin&src=share_button \"https://www.facebook.com/sharer/sharer.php?kid_directed_site=0&u=https://www.ocgov.com/about-county/emergency/prevention-preparation&display=popup&ref=plugin&src=share_button\")\n* [Share this page to Twitter](https://twitter.com/share?text=Prevention & Preparation&url=https://www.ocgov.com/about-county/emergency/prevention-preparation&hashtags= \"https://twitter.com/share?text=Prevention & Preparation&url=https://www.ocgov.com/about-county/emergency/prevention-preparation&hashtags=\")\n* [Share this page to Linkedin](https://www.linkedin.com/sharing/share-offsite/?url=https://www.ocgov.com/about-county/emergency/prevention-preparation \"https://www.linkedin.com/sharing/share-offsite/?url=https://www.ocgov.com/about-county/emergency/prevention-preparation\")\n* [Copy this page as a Link](https://www.ocgov.com/about-county/emergency/prevention-preparation \"https://www.ocgov.com/about-county/emergency/prevention-preparation\")\n\nPrevious\n\nImage \n\n![Pen signing paper](/sites/ocgov/files/styles/promo_card/public/2020-05/16164.jpg?h=bf8e9673&itok=nDfbUtSP)\n\n## [SubscribeOC](http://service.govdelivery.com/service/multi_subscribe.html?code=CAORANGE \"http://service.govdelivery.com/service/multi_subscribe.html?code=CAORANGE\")\n\nImage \n\n![AccessOC Questions Answers](/sites/ocgov/files/styles/promo_card/public/2020-05/44140.jpg?h=0d64fbc4&itok=fFyJrUZO)\n\n## [AccessOC](https://clients.comcate.com/newrequest.php?id=36 \"https://clients.comcate.com/newrequest.php?id=36\")\n\nImage \n\n!",
+          "score": 0.685318,
+          "id": "833a1a-01",
+          "images": []
+        },
+        {
+          "title": "GKN Aerospace HazMat incident | Orange County",
+          "url": "https://www.ocgov.com/gkn-aerospace-hazmat-incident",
+          "content": "# GKN Aerospace HazMat incident\n## Individual Assistance Unit\nBody \n\nAdditional Information  \nFor background on small business assistance efforts, see the press release: Small businesses impacted by the Garden Grove chemical incident encouraged to submit SBA assistance.\n\n Links in this section relate to Body\n\n## Additional Resources\n\nImage \n\nImage \n\nAlert OC\n\nalert-oc-stay-informed.png\n\n## Sign Up for Emergency Alerts\n\nBody  Visit AlertOC.com or text the word AlertOC to 888777 to sign up for Orange...\n\nImage \n\nImage \n\nReadyOC logo [...] \n\nReadyOC (1920x1080).png\n\n## ReadyOC\n\nBody  For more information on how to prepare yourself, your loved ones, and your...  Links in this section relate to Body\n\nImage \n\nImage \n\nOC Navigator\n\noc-navigator.png\n\n## OC Navigator\n\nBody  The OC Navigator is part of the Orange County Behavioral Health System...\n\nOC Navigator\n\nImage \n\nImage \n\nOC Links\n\noc-links.png\n\n## OC Links\n\nBody  Find child and adult mental health services, alcohol and drug programs...\n\nOC Links\n\nImage \n\nImage [...] \n## View Incident-Related Updates\n* County of Orange: Shelter Locations in Orange County | Time:2000\n* County of Orange: Shelter Locations in Orange County | Time:1700\nLinks in this section relate to Body\n\n##\n\nBody",
+          "rawContent": "Select a language:\n\n[![Orange County Government Logo -- OC Home](/themes/custom/countyoc/images/logo.png)](https://www.ocgov.com \"Orange County Government\")\n\n[![Orange County Logo -- Home](/sites/ocgov/files/ocseal_0.png)](https://www.ocgov.com/ \"Orange County\")\n\n[![Search](/themes/custom/countyoc/images/icons/ico-search.svg)](#)\n\nContent block block-countyoc-breadcrumbs\n\nContent block block-countyoc-pagetitle\n\n# GKN Aerospace HazMat incident\n\nContent block block-countyoc-content\n\nContent block block-1969167754-1794369707\n\nBody \n\nUpdated as of Friday, June 12, 2026 at 10:56 am.\n\n## What You Need to Know\n\nBody \n\nOrange County has transitioned its emergency response operations back to normal business. As part of this change, all questions or concerns related to reimbursement, personal / individual claims or similar matters should now be directed to the owner / operator GKN Aerospace- [**http://gkngg.com/**](http://gkngg.com/ \"http://gkngg.com/\"). For information related to small business claims, please see the **Business & Disaster Recovery Resources** section of the website below.\n\nBeginning May 29, 2026, the Orange County Health Care Agency (HCA), serving as the County's Certified Unified Program Agency (CUPA), will lead multi-agency site cleanup and waste removal activities related to the incident, working closely with GKN Aerospace (where the incident occurred).\n\nDuring the cleanup process, air monitoring will be conducted at the GKN Aerospace fence line and in the community under the oversight of South Coast Air Quality Management District (AQMD). The U.S. Environmental Protection Agency (EPA) will provide technical advisory support to South Coast AQMD and the HCA throughout the cleanup phase. Updates regarding the site cleanup and waste removal will be posted on [**www.occupainfo.com**](http://www.occupainfo.com/ \"(opens in a new window)\").\n\nThis page will continue to provide information and recovery resources for residents, businesses and community members impacted by the incident as it becomes available.\n\n Links in this section relate to Body\n\nLink group section\n\ncloud \n\n## [Air Quality Monitoring](https://experience.arcgis.com/experience/6a6a058a177440fdac6be881d41d4c2c/page/Air-Quality \"https://experience.arcgis.com/experience/6a6a058a177440fdac6be881d41d4c2c/page/Air-Quality\")\n\nBody \n\nAir monitoring will remain ongoing out of an abundance of caution.\n\n## Business & Disaster Recovery Resources\n\nbusiness \n\n## [Small Business Administration to Open Business Recovery Center in Garden Grove](https://ggcity.org/news/small-business-administration-open-business-recovery-center-garden-grove \"https://ggcity.org/news/small-business-administration-open-business-recovery-center-garden-grove\")\n\nBody \n\nThe Business Recovery Center will provide personalized assistance to business owners and help guide...\n\nnew\\_releases \n\n## [News Release: SBA Offers Relief to California Small Businesses and Private Nonprofits Affected by the Garden Grove Hazmat Incident](https://www.sba.gov/article/2026/06/11/sba-offers-relief-california-small-businesses-private-nonprofits-affected-garden-grove-hazmat \"https://www.sba.gov/article/2026/06/11/sba-offers-relief-california-small-businesses-private-nonprofits-affected-garden-grove-hazmat\")\n\nBody \n\nLow-interest disaster loans now available\n\ninfo \n\n## [Individual Assistance Unit](https://ocgov.com/sites/ocgov/files/2026-05/SBA%20One%20Pager%20V.1.pdf \"https://ocgov.com/sites/ocgov/files/2026-05/SBA%20One%20Pager%20V.1.pdf\")\n\nBody \n\nSBA provides low interest loans for Individuals and Businesses impacted by a disaster event.\n\nContent block block-1539188934-1794369707\n\nBody \n\n**Additional Information**  \nFor background on small business assistance efforts, see the press release: [Small businesses impacted by the Garden Grove chemical incident encouraged to submit SBA assistance](https://workforce.ocgov.com/press/small-businesses-impacted-garden-grove-chemical-incident-encouraged-submit-sba-assistance).\n\n Links",
+          "score": 0.66508436,
+          "id": "dba361-02",
+          "images": []
+        },
+        {
+          "title": "Emergency | Orange County",
+          "url": "https://www.ocgov.com/about-county/emergency",
+          "content": "Select a language:\n\nOrange County Government Logo -- OC Home\n\nOrange County Logo -- Home\n\nSearch\n\nContent block block-countyoc-breadcrumbs\n\nContent block block-countyoc-pagetitle\n\n# Emergency\n\nContent block block-countyoc-content\n\nContent block block-957028842-1793519524\n\nBody \n\nSelect a topic from the left-hand column for information about how to prepare for, react to, and recover from emergency situations. [...] \n\n## Register Alternate Phone Numbers with AlertOC\n## Featured Services\n\nStay informed with AlertOC, the County's mass notification system. By registering with AlertOC, time-sensitive messages may be sent to your home, cell or business phone. Text messages may also be sent to cell phones and e-mail accounts. [...] \n## Share This\n* Share this page to Facebook\n* Share this page to Twitter\n* Share this page to Linkedin\n* Copy this page as a Link\nPrevious\n\nImage \n\nPen signing paper\n\n## SubscribeOC\n\nImage \n\nAccessOC Questions Answers\n\n## AccessOC\n\nImage \n\nOrange County 211.  Get Connected.  Get Answers.\n\n## Need Help?\n\nImage \n\n24/7 Orange County Fraud Hotline 714.834.3608\n\n## Report Fraud\n\nNext\n\nContent block block-customjs\n\nBody   Links in this section relate to Body",
+          "rawContent": "Select a language:\n\n[![Orange County Government Logo -- OC Home](/themes/custom/countyoc/images/logo.png)](https://www.ocgov.com \"Orange County Government\")\n\n[![Orange County Logo -- Home](/sites/ocgov/files/ocseal_0.png)](https://www.ocgov.com/ \"Orange County\")\n\n[![Search](/themes/custom/countyoc/images/icons/ico-search.svg)](#)\n\nContent block block-countyoc-breadcrumbs\n\nContent block block-countyoc-pagetitle\n\n# Emergency\n\nContent block block-countyoc-content\n\nContent block block-957028842-1793519524\n\nBody \n\nSelect a topic from the left-hand column for information about how to prepare for, react to, and recover from emergency situations.\n\n## Featured Services\n\n## Register Alternate Phone Numbers with AlertOC\n\nStay informed with [AlertOC](https://member.everbridge.net/453003085613900/login), the County's mass notification system. By registering with AlertOC, time-sensitive messages may be sent to your home, cell or business phone. Text messages may also be sent to cell phones and e-mail accounts.\n\n## Promise to Prepare for an Emergency\n\nFires, floods, earthquakes and tsunamis are just a few of the hazards that should motivate us to prepare our homes, families and businesses. The [ReadyOC](https://www.readyoc.com/promise-to-prepare) campaign has launched a \"Promise to Prepare\" challenge for people who live, work or go to school in Orange County.\n\n Links in this section relate to Body\n\nContent block block-sociallinksblock\n\n## Share This\n\n* [Share this page to Facebook](https://www.facebook.com/sharer/sharer.php?kid_directed_site=0&u=https://www.ocgov.com/about-county/emergency&display=popup&ref=plugin&src=share_button \"https://www.facebook.com/sharer/sharer.php?kid_directed_site=0&u=https://www.ocgov.com/about-county/emergency&display=popup&ref=plugin&src=share_button\")\n* [Share this page to Twitter](https://twitter.com/share?text=Emergency&url=https://www.ocgov.com/about-county/emergency&hashtags= \"https://twitter.com/share?text=Emergency&url=https://www.ocgov.com/about-county/emergency&hashtags=\")\n* [Share this page to Linkedin](https://www.linkedin.com/sharing/share-offsite/?url=https://www.ocgov.com/about-county/emergency \"https://www.linkedin.com/sharing/share-offsite/?url=https://www.ocgov.com/about-county/emergency\")\n* [Copy this page as a Link](https://www.ocgov.com/about-county/emergency \"https://www.ocgov.com/about-county/emergency\")\n\nPrevious\n\nImage \n\n![Pen signing paper](/sites/ocgov/files/styles/promo_card/public/2020-05/16164.jpg?h=bf8e9673&itok=nDfbUtSP)\n\n## [SubscribeOC](http://service.govdelivery.com/service/multi_subscribe.html?code=CAORANGE \"http://service.govdelivery.com/service/multi_subscribe.html?code=CAORANGE\")\n\nImage \n\n![AccessOC Questions Answers](/sites/ocgov/files/styles/promo_card/public/2020-05/44140.jpg?h=0d64fbc4&itok=fFyJrUZO)\n\n## [AccessOC](https://clients.comcate.com/newrequest.php?id=36 \"https://clients.comcate.com/newrequest.php?id=36\")\n\nImage \n\n![Orange County 211.  Get Connected.  Get Answers.](/sites/ocgov/files/styles/promo_card/public/2020-05/41237.jpg?h=c109501b&itok=qcA1A3jm)\n\n## [Need Help?](http://www.211oc.org/ \"http://www.211oc.org/\")\n\nImage \n\n![24/7 Orange County Fraud Hotline 714.834.3608](/sites/ocgov/files/styles/promo_card/public/2020-05/46263.jpg?h=c109501b&itok=XmK_BlVn)\n\n## [Report Fraud](/how-do-i/report/fraud-waste-abuse \"/how-do-i/report/fraud-waste-abuse\")\n\nNext\n\nContent block block-customjs\n\nBody   Links in this section relate to Body\n\n ",
+          "score": 0.61797386,
+          "id": "e8c8b1-03",
+          "images": []
+        },
+        {
+          "title": "Orange County Launches Dedicated El Niño Emergency-Response Website | Orange County",
+          "url": "https://www.ocgov.com/press/orange-county-launches-dedicated-el-nino-emergency-response-website",
+          "content": "Promotional image with text reading \"Stay Alert. Be Safe. El Niño Preparedness.\" With a URL link to www.ocgov.com/el-nino. [...] Santa Ana, Calif. (October 9, 2026) – The County of Orange today launched an El Niño emergency-response website that provides timely news, links to County resources and city sites, and important information on how to best prepare for storm-related weather impacts. The new website serves as a focal point for the community’s residents and businesses to receive the latest developments in the County’s response to El Niño weather conditions. The website address is www.ocgov.com/el-nino. [...] In anticipation of a significantly wetter-than-average winter, residents and businesses are encouraged to prepare now by creating an emergency plan and portable emergency kit as well as signing up for emergency alerts at AlertOC.\n\nResidents and businesses are encouraged to stay informed of the most current information by monitoring:  \n✓ @ OCGovCA on X (formerly Twitter)  \n✓ @ OCGov on Facebook  \n✓ @ OCGov on lnstagram  \n✓ Local media  \n✓ #ocelnino on social media\n\n\\###",
+          "rawContent": "![Promotional image with text reading \"Stay Alert. Be Safe. El Niño Preparedness.\" With a URL link to www.ocgov.com/el-nino.](https://www.ocgov.com/sites/ocgov/files/styles/uncropped_450/public/2026-10/el-nino-preparedness-website-promotion-graphic-1920x1080.png?itok=bkMOuMcB)\n\n**Santa Ana, Calif.** (October 9, 2026) – The County of Orange today launched an El Niño emergency-response website that provides timely news, links to County resources and city sites, and important information on how to best prepare for storm-related weather impacts. The new website serves as a focal point for the community’s residents and businesses to receive the latest developments in the County’s response to El Niño weather conditions. The website address is [www.ocgov.com/el-nino](http://www.ocgov.com/el-nino).\n\nOC Public Works (OCPW) also has created a webpage sharing information on how residents can prepare their homes and businesses for potential floods, as well as how to travel safely in wet weather. The webpage outlines measures that OCPW is taking to prepare critical community infrastructure for El Niño storm impacts. The webpage address is [pwom.oc.gov/el-nino](https://pwom.oc.gov/el-nino).\n\nEl Niño is a natural climate pattern that is expected to bring Southern California repeated rounds of heavy rain, strong winds, mountain snow, flooding, landslides, debris flows, large waves and coastal flooding, especially when storms hit during very high tides. These impacts can lead to road closures, power outages, damage to infrastructure and evacuations, all of which will be communicated on the new County website.\n\nOn September 17, the County of Orange proclaimed a local emergency in response to the ongoing coastal impacts related to Hurricane Marie. Subsequently, Governor Newsom proclaimed an El Niño-specific state of emergency on September 21, mobilizing state resources ahead of potential winter storms and other impacts.\n\nIn anticipation of a significantly wetter-than-average winter, residents and businesses are encouraged to prepare now by creating an [emergency plan](https://www.readyoc.com/make-a-plan) and portable [emergency kit](https://www.readyoc.com/getakit) as well as signing up for emergency alerts at [AlertOC](https://member.everbridge.net/453003085613900/login).\n\nResidents and businesses are encouraged to stay informed of the most current information by monitoring:  \n✓ @ OCGovCA on X (formerly Twitter)  \n✓ @ OCGov on Facebook  \n✓ @ OCGov on lnstagram  \n✓ Local media  \n✓ #ocelnino on social media\n\n\\###\n\nLinks in this section relate to Body",
+          "score": 0.61641645,
+          "id": "93415e-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "1f932978-8f30-4e51-94bd-de14c1a3a1b7"
+    },
     "tavily high winds Orange County power shutoff road closure evacuation {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
       "query": "high winds Orange County power shutoff road closure evacuation",
       "responseTime": 0.01,
@@ -5152,7 +5504,7 @@
           "rawContent": "   \n\nNews Headlines\n\n* [**Graphical Hazardous Weather Outlook**](https://www.weather.gov/erh/ghwo?wfo=sgx)\n* [**This Day in History**](https://www.weather.gov/sgx/Today_Weather_History)\n* [**This Day in History - archive for any day**](https://www.weather.gov/sgx/history_form)\n\n### Hazardous Weather Conditions\n\n* [Wind Advisory in effect from December 12, 07:00 AM PST until December 14, 12:00 PM PST](showsigwx.php?warnzone=CAZ554&warncounty=CAC059&firewxzone=CAZ554&local_place1=2 Miles E Tustin CA&product1=Wind+Advisory&lat=33.7234&lon=-117.77)\n\n**Current conditions at**\n\n## FW0058 Santa Ana Fire (F0058)\n\n **Lat:**  33.74333° N **Lon:**  117.86783° W **Elev:**  108.14 ft.\n\nNA\n\nNA\n\n|  |  |\n| --- | --- |\n| **Humidity** | NA |\n| **Wind Speed** | NA NA MPH |\n| **Barometer** | 29.95 in (1014.22 mb) |\n| **Dewpoint** | NA |\n| **Visibility** | NA |\n| **Last update** | NA |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ554)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=F0058&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=33.7234&lon=-117.77&unit=0&lg=english&FcstType=graphical)\n\n**Detailed forecast for**\n\n## Orange County Inland\n\n**Today**\n\nMostly sunny. Highs 67 to 71. Areas of winds east to 10 mph becoming west with gusts to 25 mph this afternoon.\n\n**Tonight**\n\nClear. Lows 48 to 52. Areas of winds northeast 25 to 35 mph. Gusts to 55 mph...becoming 60 mph overnight.\n\n**Sunday**\n\nSunny. Highs around 71 towards the coast to 66 to 70 farther inland. Areas of winds northeast 30 to 40 mph with gusts to 60 mph...becoming 15 to 25 mph with gusts to 45 mph in the afternoon.\n\n**Sunday Night**\n\nClear. Lows 44 to 50. Areas of winds northeast 10 to 15 mph. Gusts to 25 mph in the evening.\n\n**Monday**\n\nSunny. Highs 71 to 75. Areas of winds northeast to 10 mph in the morning becoming light.\n\n**Monday Night**\n\nClear. Lows 50 to 54.\n\n**Tuesday**\n\nSunny. Highs 73 to 77.\n\n**Tuesday Night**\n\nMostly clear. Lows 51 to 55.\n\n**Wednesday**\n\nMostly sunny. Highs 73 to 77.\n\n**Wednesday Night**\n\nMostly clear. Lows 51 to 54.\n\n**Thursday**\n\nMostly sunny. Highs 71 to 75.\n\n**Thursday Night**\n\nMostly clear. Lows 49 to 53.\n\n**Friday**\n\nMostly sunny. Highs 72 to 75.\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for Orange County Inland](MapClick.php?zoneid=CAZ554)\n\n* [Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n* [Printable Forecast](MapClick.php?zoneid=CAZ554&FcstType=text&TextType=2)\n* [Text Only Forecast](MapClick.php?zoneid=CAZ554&FcstType=text&TextType=1)\n\n* [Tabular Forecast](MapClick.php?lat=33.7234&lon=-117.77&unit=0&lg=english&FcstType=digital)\n\n* [Hourly Weather Forecast](MapClick.php?lat=33.7234&lon=-117.77&unit=0&lg=english&FcstType=graphical)\n\n* [Rainfall](https://www.weather.gov/sgx/Hydro)\n* [Visible Satellite Image (daytime)](https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G18&sector=psw&band=GEOCOLOR&length=24)\n\n* [Local Climate Data](http://www.weather.gov/climate/index.php?wfo=sgx)\n* [Product Quick Select](http://www.wrh.noaa.gov/sgx/quick.php)\n\n* [How to use this page](https://www.weather.gov/sgx/tfp_decode)\n* [User Defined Area](http://www.nws.noaa.gov/wtf/udaf/area/?site=sgx)\n\nBasemap Options\n\nClick map to change the forecast location\n\nLoading map...\n\nForecast Area\n\n[Disclaimer](https://www.weather.gov/disclaimer#esri)\n\nTiles ©[ESRI](https://www.esri.com/)\n\n[Last Update](//www.weather.gov/glossary/index.php?word=Last+update):\n\n1212 AM PST Sat Dec 12 2026\n\n[Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthw\n\n[trimmed in recording]",
           "score": 0.20481864,
           "publishedDate": "Wed, 09 Dec 2026 16:00:00 GMT",
-          "id": "30a690-00",
+          "id": "2152e3-00",
           "images": []
         },
         {
@@ -5162,7 +5514,7 @@
           "rawContent": "   \n\nNews Headlines\n\n* [**Graphical Hazardous Weather Outlook**](https://www.weather.gov/erh/ghwo?wfo=sgx)\n* [**This Day in History**](https://www.weather.gov/sgx/Today_Weather_History)\n* [**This Day in History - archive for any day**](https://www.weather.gov/sgx/history_form)\n\n**Current conditions at**\n\n## John Wayne-Orange County Airport (KSNA)\n\n **Lat:**  33.6798° N **Lon:**  117.8674° W **Elev:**  39.0 ft.\n\nPartly Cloudy\n\n64°F\n\n18°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 55% |\n| **Wind Speed** | N 0 MPH |\n| **Barometer** | 29.97 in (1014.9 mb) |\n| **Dewpoint** | 48°F (9°C) |\n| **Visibility** | 10.00 mi |\n| **Last update** | 12 Dec 10:35 AM PST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ552)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=KSNA&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=33.6196&lon=-117.866&unit=0&lg=english&FcstType=graphical)\n\n**Detailed forecast for**\n\n## Orange County Coastal\n\n**Today**\n\nMostly sunny. Highs around 70. Areas of winds east to 10 mph this morning becoming light.\n\n**Tonight**\n\nClear. Lows 47 to 52. Areas of winds northeast 15 to 25 mph. Gusts to 35 mph...becoming 40 mph overnight.\n\n**Sunday**\n\nSunny. Highs around 70. Areas of winds northeast 15 to 25 mph. Gusts to 40 mph...becoming 30 mph in the afternoon.\n\n**Sunday Night**\n\nClear. Lows 43 to 50. Areas of winds northeast 10 mph.\n\n**Monday**\n\nSunny. Highs 71 to 74. Light winds.\n\n**Monday Night**\n\nClear. Lows 49 to 54.\n\n**Tuesday**\n\nMostly sunny. Highs 72 to 76.\n\n**Tuesday Night**\n\nMostly clear. Lows 51 to 55.\n\n**Wednesday**\n\nMostly sunny in the morning...becoming partly cloudy. Highs 72 to 76.\n\n**Wednesday Night**\n\nMostly clear. Lows 51 to 55.\n\n**Thursday**\n\nMostly sunny. Highs 70 to 74.\n\n**Thursday Night**\n\nMostly clear. Lows 48 to 53.\n\n**Friday**\n\nMostly sunny. Highs 71 to 74.\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for Orange County Coastal](MapClick.php?zoneid=CAZ552)\n\n* [Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n* [Printable Forecast](MapClick.php?zoneid=CAZ552&FcstType=text&TextType=2)\n* [Text Only Forecast](MapClick.php?zoneid=CAZ552&FcstType=text&TextType=1)\n\n* [Tabular Forecast](MapClick.php?lat=33.6196&lon=-117.866&unit=0&lg=english&FcstType=digital)\n\n* [Hourly Weather Forecast](MapClick.php?lat=33.6196&lon=-117.866&unit=0&lg=english&FcstType=graphical)\n\n* [Rainfall](https://www.weather.gov/sgx/Hydro)\n* [Visible Satellite Image (daytime)](https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G18&sector=psw&band=GEOCOLOR&length=24)\n\n* [Local Climate Data](http://www.weather.gov/climate/index.php?wfo=sgx)\n* [Product Quick Select](http://www.wrh.noaa.gov/sgx/quick.php)\n\n* [How to use this page](https://www.weather.gov/sgx/tfp_decode)\n* [User Defined Area](http://www.nws.noaa.gov/wtf/udaf/area/?site=sgx)\n\nBasemap Options\n\nClick map to change the forecast location\n\nLoading map...\n\nForecast Area\n\n[Disclaimer](https://www.weather.gov/disclaimer#esri)\n\nTiles ©[ESRI](https://www.esri.com/)\n\n[Last Update](//www.weather.gov/glossary/index.php?word=Last+update):\n\n1212 AM PST Sat Dec 12 2026\n\n[Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthwest.php?element=Wx)\n\n  ",
           "score": 0.20146739037615943,
           "publishedDate": "Fri, 11 Dec 2026 23:00:00 GMT",
-          "id": "c98592-01",
+          "id": "9c08de-01",
           "images": []
         },
         {
@@ -5172,7 +5524,7 @@
           "rawContent": null,
           "score": 0.15158295142211037,
           "publishedDate": null,
-          "id": "686dae-02",
+          "id": "40f8fc-02",
           "images": []
         },
         {
@@ -5182,7 +5534,7 @@
           "rawContent": "![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-donation-meter.png)\n![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter-mobile-1080x360-1.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-desktop-and-mobile-scaled.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-mobile-1080x360-1.png)\n![Voice of OC](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2020/02/VoiceofOC.png?fit=3010%2C1024&ssl=1)\n\n[Voice of OC](https://voiceofoc.org/)\n\nOrange County's Nonprofit Newsroom\n\n# Szabo: Climate Change Is Real. So Is Our Mistake of Building Too Close to the Orange County Coast\n\n![](https://secure.gravatar.com/avatar/?s=80&d=mm&r=g)\n\n### Share this:\n\nOpinion\n\nThis is a community opinion piece. The views are the author’s, not Voice of OC’s. We’re interested in hearing different perspectives and voices. Want to weigh in on this or another issue? Email [opinions@voiceofoc.org](mailto:opinions@voiceofoc.org).\n\nPress release\n\nThe following is a press release from an organization unaffiliated with Voice of OC. The views expressed here are not those of Voice of OC.\n\nWe post press releases as submitted, without editing. To submit one, email [pressreleases@voiceofoc.org](mailto:pressreleases@voiceofoc.org).\n\nGet Orange County’s news in your inbox with our free [Morning Report newsletter](/subscribe/), Monday through Saturday. And [add Voice of OC as a preferred source on Google](https://www.google.com/preferences/source?q=voiceofoc.org) to see more of our reporting in search.\n\n![Voice of OC Collegiate News Service logo](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2021/02/VOCCNS.png?resize=140%2C140&ssl=1)\n\nThis story is part of the Voice of OC [Collegiate News Service](/category/news/collegiate-news-service/), a partnership with Chapman University that trains student journalists to cover public policy across Orange County. Have a student project or a response to this work? Email [admin@voiceofoc.org](mailto:admin@voiceofoc.org).\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/12/John-Szabo-scaled.jpeg?fit=780%2C1040&ssl=1)\n\nMy recent [column on climate change](https://voiceofoc.org/2026/10/szabo-orange-countys-climate-wake-up-call/) in Orange County generated many comments challenging whether we should have ever built so close to the coast and tried to alter and tame the ocean.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Facebook.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Instagram.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/09/BlueSky-newsletter-ad.png?resize=771%2C434&ssl=1)\n\nWe can accept climate science, recognize the urgent need to combat climate change, and still acknowledge the uncomfortable truth that places we built along the Orange County coastline should never have been developed.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/10/NewsMatch-2026-Inline.png?resize=771%2C135&ssl=1)\n\nConsider Balboa Island in Newport Beach. Originally a low-lying mudflat and marshland, it was transformed through dredging and land reclamation into a residential island manufacturing valuable real estate where nature had never intended permanent neighborhoods. Today, we spend millions protecting that artificial landscape from the very waters it once occupied.\n\nThe nearby Newport Beach Peninsula presents a similar problem. Much of it sits barely above sea level, on a narrow strip of sand between the Pacific Ocean and Newp\n\n[trimmed in recording]",
           "score": 0.1374066017040481,
           "publishedDate": "Tue, 08 Dec 2026 14:43:20 GMT",
-          "id": "142024-03",
+          "id": "17e3f4-03",
           "images": []
         },
         {
@@ -5192,12 +5544,12 @@
           "rawContent": "![National Oceanic and Atmospheric Administration](/build/images/header/noaa.d87e0251.png)\n![National Weather Service](/build/images/header/nws.4e6585d8.png)\n![United States Department of Commerce](/build/images/header/doc.b38ba91a.png)\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### [Melbourne, FL](https://www.weather.gov/mlb)\n\n![](images/track_land_zone.png)\n\n## Orlando Executive Airport (KORL)\n\n![](/images/wtf/large/few.png)\n\nA Few Clouds\n\n75°F\n\n24°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 48% |\n| **Wind Speed** | E 10 mph |\n| **Barometer** | 30.20 in (1022.9 mb) |\n| **Dewpoint** | 54°F (12°C) |\n| **Visibility** | 10.00 mi |\n| **Last update** | 12 Dec 2:53 pm EST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/mlb \"Melbourne, FL\")[More Local Wx](http://forecast.weather.gov/obslocal.php?warnzone=FLZ045&local_place=2%20Miles%20S%20Orlando%20Executive%20Airport%20FL&zoneid=EST&offset=18000)[3 Day History](http://forecast.weather.gov/data/obhistory/KORL.html)[Hourly Weather Forecast](MapClick.php?lat=28.5148&lon=-81.3238&unit=0&lg=english&FcstType=graphical)\n\n## Orange County\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for Orange County](MapClick.php?zoneid=FLZ045)\n\n![](/images/wtf/maplegend_forecast-area.png)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n![Link to Local Radar Data](https://radar.weather.gov/ridge/standard/KMLB_0.gif \"Link to Local Radar Data\")\n![Link to Satellite Data](https://cdn.star.nesdis.noaa.gov/GOES16/ABI/CONUS/GEOCOLOR/625x375.jpg \"Link to Satellite Data\")\n\n#### Hourly Weather Forecast\n\n![](newimages/medium/hourlyweather.png)\n\n#### National Digital Forecast Database\n\n![National Digital Forecast Database Maximum Temperature Forecast](//graphical.weather.gov/images/thumbnail/latest_MaxMinT_southeast_thumbnail.png \"National Digital Forecast Database Maximum Temperature Forecast\")\n\n[High Temperature](//graphical.weather.gov/sectors/southeast.php?element=MaxT)\n\n![National Digital Forecast Database Weather Element Forecast](//graphical.weather.gov/images/thumbnail/latest_Wx_southeast_thumbnail.png \"National Digital Forecast Database Weather Element Forecast\")\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/southeast.php?element=Wx)\n\n![usa.gov](/css/images/usa_gov.png)",
           "score": 0.10028297435206822,
           "publishedDate": null,
-          "id": "462a7b-04",
+          "id": "ce2246-04",
           "images": []
         }
       ],
       "answer": null,
-      "requestId": "9a650716-a013-4a9f-9eca-693591a1d80e"
+      "requestId": "27838270-6887-40cb-a0ea-c39ac1fff177"
     },
     "tavily Silverado Canyon Orange County road closure evacuation power shutoff wildfire flooding {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
       "query": "Silverado Canyon Orange County road closure evacuation power shutoff wildfire flooding",
@@ -5211,7 +5563,7 @@
           "rawContent": "[](https://eservices-policelog.fairfield.ca.gov/cdn-cgi/content?id=OnRlNpYG7uXuv8.5tYG6WZLUkKZdk.krg_Z9PRLY43Y-1797106070.5248296-1.2.1.1-tMMMRtmNwr2Qx_cDLaTEPlHHj88eptLuGWFBdXty.8C6URrW3ZvQxlWd_i4MPM7t)\n\n# Past Seven Days Incident Calls\n\n#### Filter by Day:\n\n- [x]  Sunday  - [x]  Monday  - [x]  Tuesday  - [x]  Wednesday  - [x]  Thursday  - [x]  Friday  - [x]  Saturday\n\n### Police Incidents Data\n\nClick any columns title to sort \n\n| Date | Number | Category | Description | Location |\n| --- | --- | --- | --- | --- |\n| 12/5/2026 12:13:00 AM Saturday | 202612050001 | ALARM | AUDIBLE ALARM | 800 WASHINGTON ST |\n| 12/5/2026 12:14:05 AM Saturday | 202612050002 | TRAFFIC STOP | Traffic Stop | 0 TEXAS ST |\n| 12/5/2026 12:22:01 AM Saturday | 202612050003 | TRAFFIC STOP | Traffic Stop | 0 W TEXAS ST |\n| 12/5/2026 12:24:36 AM Saturday | 202612050004 | OTHER | FOLLOW UP | 1300 TRAVIS BL |\n| 12/5/2026 12:34:09 AM Saturday | 202612050005 | DISTURBANCE | 415 DISTURBING THE PEACE | 1300 GATEWAY BL |\n| 12/5/2026 12:52:45 AM Saturday | 202612050009 | TRAFFIC STOP | Traffic Stop | 0 E TRAVIS BL |\n| 12/5/2026 1:07:00 AM Saturday | 202612050011 | SUSPICIOUS VEHICLE | OCCUPIED SUSPICOUS VEHICLE | 0 MCKINLEY ST |\n| 12/5/2026 1:10:09 AM Saturday | 202612050012 | TRAFFIC STOP | Traffic Stop | 0 WB AIR BASE PKWY |\n| 12/5/2026 1:15:16 AM Saturday | 202612050013 | DISTURBANCE | 415 DISTURBING THE PEACE | 3000 N TEXAS ST |\n| 12/5/2026 1:20:28 AM Saturday | 202612050014 | ALARM | AUDIBLE ALARM | 2900 GULF DR |\n| 12/5/2026 1:25:15 AM Saturday | 202612050015 | TRAFFIC STOP | Traffic Stop | 4900 VANDEN RD |\n| 12/5/2026 1:30:14 AM Saturday | 202612050016 | TRAFFIC STOP | Traffic Stop | 1900 GRANDE CR |\n| 12/5/2026 1:45:09 AM Saturday | 202612050018 | TRAFFIC STOP | Traffic Stop | 0 N TEXAS ST |\n| 12/5/2026 1:45:42 AM Saturday | 202612050019 | BURGLARY | 459V BURGLARY - VEHICLE | 2200 N TEXAS ST |\n| 12/5/2026 1:49:02 AM Saturday | 202612050020 | OTHER | FOLLOW UP | 1000 WEBSTER ST |\n| 12/5/2026 2:08:04 AM Saturday | 202612050021 | OTHER | CITIZEN ASSIST FLAG DOWN | 2200 N TEXAS ST |\n| 12/5/2026 2:13:42 AM Saturday | 202612050022 | TRAFFIC STOP | Traffic Stop | 0 W TEXAS ST |\n| 12/5/2026 2:18:21 AM Saturday | 202612050023 | SUSPICIOUS VEHICLE | OCCUPIED SUSPICOUS VEHICLE | 1000 OLIVER RD |\n| 12/5/2026 2:20:51 AM Saturday | 202612050024 | DISTURBANCE | 415 DISTURBING THE PEACE | 0 LAKE TRL |\n| 12/5/2026 2:25:21 AM Saturday | 202612050025 | TRAFFIC STOP | Traffic Stop | 0 N TEXAS ST |\n| 12/5/2026 2:30:58 AM Saturday | 202612050026 | TRAFFIC STOP | Traffic Stop | 0 N TEXAS ST |\n| 12/5/2026 2:40:35 AM Saturday | 202612050028 | TRAFFIC STOP | Traffic Stop | 0 AIR BASE PKWY |\n| 12/5/2026 2:42:37 AM Saturday | 202612050029 | OTHER | BE ON THE LOOK OUT | 0 WB I80 |\n| 12/5/2026 3:05:30 AM Saturday | 202612050031 | SECURITY CHECK | SECURITY CHECK | 1500 HAWAII ST |\n| 12/5/2026 3:08:00 AM Saturday | 202612050032 | TRAFFIC STOP | Traffic Stop | 800 E TRAVIS BL |\n| 12/5/2026 3:12:08 AM Saturday | 202612050033 | TRAFFIC STOP | Traffic Stop | 0 WOOLNER AV |\n| 12/5/2026 3:23:24 AM Saturday | 202612050034 | ALARM | AUDIBLE ALARM | 2000 WALTERS RD |\n| 12/5/2026 3:59:01 AM Saturday | 202612050035 | VANDALISM | 594 VANDALISM IN PROGRESS | 2500 ORCHID ST |\n| 12/5/2026 4:02:28 AM Saturday | 202612050036 | ALARM | AUDIBLE ALARM | 300 PITTMAN RD |\n| 12/5/2026 4:03:38 AM Saturday | 202612050037 | THEFT | 487L GRAND THEFT - LATE | 1700 W TEXAS ST |\n| 12/5/2026 4:11:05 AM Saturday | 202612050038 | ALARM | AUDIBLE ALARM | 1200 EMPIRE ST |\n| 12/5/2026 4:26:12 AM Saturday | 202612050039 | ALARM | VIDEO ALARM | 2200 N TEXAS ST |\n| 12/5/2026 4:30:12 AM Saturday | 202612050040 | ALARM | AUDIBLE ALARM | 3300 N TEXAS ST |\n| 12/5/2026 4:43:13 AM Saturday | 202612050041 | 911 CALLS | 911 CELL PHONE HANG UP | 2400 LARAMIE CR |\n| 12/5/2026 5:30:33 AM Saturday | 202612050043 | OTHER | CITIZEN ASSIST FLAG DOWN | 400 TEXAS ST |\n| 12/5/2026 6:19:07 AM Saturday | 202612050044 | BURGLARY | 459CL BURGLARY - \n\n[trimmed in recording]",
           "score": 0.042882238,
           "publishedDate": null,
-          "id": "bfbc53-00",
+          "id": "7b9437-00",
           "images": []
         },
         {
@@ -5221,7 +5573,7 @@
           "rawContent": "[Skip to Main Content](https://www.ca.gov/#main-content)\n\nOfficial California website\n\nCalifornia government websites use .ca.gov   \nA .ca.gov website is part of California’s government. \n\n[Español](https://www.ca.gov/#googtrans(en|es))[한국어](https://www.ca.gov/#googtrans(en|ko))[Tagalog](https://www.ca.gov/#googtrans(en|tl))[Tiếng Việt](https://www.ca.gov/#googtrans(en|vi))[繁體中文](https://www.ca.gov/#googtrans(en|zh-TW))[Translate](https://www.ca.gov/translate/)\n\n[![Image 1: CA.gov official logo](https://www.ca.gov/images/CAgov-logo.svg?v7F3A)](https://www.ca.gov/)\n\nMenu\n\n[![Image 2: CA.gov official logo](https://www.ca.gov/images/CAgov-logo.svg?v7F3A)](https://www.ca.gov/)\n\nCustom Google Search Submit\n\nClose\n\n*   [Services](https://www.ca.gov/services/)\n*   [Departments](https://www.ca.gov/departments/)\n*   [About California](https://www.ca.gov/about-california/)\n*   [Get help](https://www.ca.gov/support/)\n\n# Find government services and information\n\nSearch for a service\n\nSubmit\n\n Beta \n### Try our new service finder!\n\nFinding the right service can be tough. Get a list of services tailored to your needs.\n\n[Get started with link related to card title](https://www.ca.gov/servicefinder/)\n\n![Image 3: Serene winter landscape in Yosemite national park, with a snowy river flowing through a forested area, rocks along the riverbank, and a majestic mountain](https://www.ca.gov/images/banner-winter.svg)\n\n## Popular services\n\n### [Real ID/license](https://www.ca.gov/departments/220/services/1194/)\n\n### [Birth certificates](https://www.ca.gov/departments/176/services/52/)\n\n### [Check your refund](https://www.ca.gov/departments/236/services/33/)\n\n### [Traffic tickets](https://www.ca.gov/departments/193/services/15/)\n\n### [Business license](https://www.ca.gov/departments/287/services/25/)\n\n### [Seller’s permit](https://www.ca.gov/departments/287/services/26/)\n\n## Popular topics\n\n### [DMV/Auto](https://www.ca.gov/topics/dmv-auto/)\n\n### [Personal records](https://www.ca.gov/topics/personal-records/)\n\n### [Businesses](https://www.ca.gov/topics/businesses/)\n\n### [Jobs and unemployment](https://www.ca.gov/topics/jobs/)\n\n### [Social services](https://www.ca.gov/topics/assistance/)\n\n### [Taxes](https://www.ca.gov/topics/taxes/)\n\n[View all topics](https://www.ca.gov/topics/)\n\n## California highlights\n\n![Image 4: A light skinned white man and woman look at photography displays at an exhibit at the SF MOMA.](https://www.ca.gov/images/highlight-1.webp)\n\n### [Places to visit](https://www.visitcalifornia.com/places-to-visit/)\n\nDiscover places to visit and learn about California's various regions and lively cities.\n\n![Image 5: Waves flow out from an enclave surrounded by rock formations at Julia Pfeiffer Beach in the daytime.](https://www.ca.gov/images/highlight-2.webp)\n\n### [State parks](https://www.parks.ca.gov/Find-a-Park)\n\nVisit California's state parks. They offer diverse, natural, cultural, and recreational resources.\n\n![Image 6: A green tent surrounded by redwood trees is pitched at a campsite in Big Basin Redwoods State Park.](https://www.ca.gov/images/highlight-3.webp)\n\n### [Camping reservations](https://www.reservecalifornia.com/)\n\nBook your next camping adventure. You can choose from 15,000 campsites across 279 parks.\n\n[Learn more about California](https://www.ca.gov/about-california/)\n\n## California by the numbers\n\n39\n\nmillion\n\nCalifornia is home to nearly 40 million residents. One in four Californians is born overseas.\n\n15%\n\nof the US GDP\n\nCalifornia contributes almost 15% to the US GDP. It is the world's fourth-largest economy.\n\n9\n\nnational parks\n\nWith the most national parks in the US, California also boasts 87 state parks and 63 state beaches.\n\n## In the spotlight\n\n* * *\n\n### [California dismantles massive illicit cannabis operation capable of producing $3 billion in illegal cannabis annually](https://www.gov.ca.gov/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annual\n\n[trimmed in recording]",
           "score": 0.03278030427999283,
           "publishedDate": "Sat, 12 Dec 2026 15:03:08 GMT",
-          "id": "40b93a-01",
+          "id": "b4a1c4-01",
           "images": []
         },
         {
@@ -5231,7 +5583,7 @@
           "rawContent": "City of Los Angeles\n\n[Services City Services](https://myla311.lacity.org/)[Directory City Directory](https://lacity.gov/directory)\n\n[Skip to main content](https://www.ladwp.com/events/2026-12-10/power-service-planning-design-process#main-content)\n\n[![Image 1: LADWP Logo links to Homepage](https://www.ladwp.com/sites/default/files/2023-05/LADWP%20Logo.svg)](https://www.ladwp.com/)\n\nSearch \n\n*   [Account](https://www.ladwp.com/events/2026-12-10/power-service-planning-design-process)\n\nBack\n\n    *   [Account](https://www.ladwp.com/account)\n        *   [My Account](https://maintenance.ladwp.com/)\n        *   [Pay My Bill](https://www.e-billexpress.com/ebpp/LADWP/Login)\n        *   [Start or Add Service](https://www.ladwp.com/account/start-or-add-service)\n        *   [Stop Service](https://www.ladwp.com/account/stop-service)\n        *   [Understanding Your Rates](https://www.ladwp.com/account/understanding-your-rates \"Information on Residential and Commercial Water and Electric Rates\")\n        *   [Customer Service](https://www.ladwp.com/account/customer-service)\n        *   [Report a Problem](https://www.ladwp.com/account/report-problem)\n\n*   [Services](https://www.ladwp.com/events/2026-12-10/power-service-planning-design-process)\n\nBack\n\n    *   [Residential Services](https://www.ladwp.com/residential-services)\n        *   [Programs and Rebates](https://www.ladwp.com/residential-services/programs-and-rebates-residential)\n        *   [Assistance Programs](https://www.ladwp.com/residential-services/assistance-programs)\n        *   [Rates](https://www.ladwp.com/account/understanding-your-rates)\n        *   [Electric Safety](https://www.ladwp.com/residential-services/electric-safety)\n\n    *   [Commercial Services](https://www.ladwp.com/commercial-services)\n        *   [Programs and Rebates](https://www.ladwp.com/commercial-services/programs-and-rebates-commercial)\n        *   [Rates](https://www.ladwp.com/account/understanding-your-rates)\n        *   [Small Business Support](https://www.ladwp.com/commercial-services/smallmicro-business-support)\n\n    *   [Construction Services](https://www.ladwp.com/construction-services)\n        *   [HOME LA](https://www.ladwp.com/construction-services/home-la)\n        *   [Water Services](https://www.ladwp.com/construction-services/water-services)\n        *   [Electric Services](https://www.ladwp.com/construction-services/construction-and-renovation-electric-service-requests)\n\n    *   [Doing Business with LADWP](https://www.ladwp.com/doing-business-ladwp)\n        *   [Vendors and Bidders](https://www.ladwp.com/doing-business-ladwp/vendors-and-bidders)\n        *   [Filming Locations](https://www.ladwp.com/doing-business-ladwp/filming-locations)\n        *   [Fiber Optics](https://www.ladwp.com/doing-business-ladwp/fiber-optics)\n        *   [Investor Relations](https://www.ladwp.com/doing-business-ladwp/investor-relations)\n\n*   [About Us](https://www.ladwp.com/events/2026-12-10/power-service-planning-design-process)\n\nBack\n\n    *   [Who We Are](https://www.ladwp.com/who-we-are)\n        *   [Board of Commissioners](https://www.ladwp.com/who-we-are/board-commissioners)\n        *   [Executive Management](https://www.ladwp.com/who-we-are/executive-management)\n        *   [Our History](https://www.ladwp.com/who-we-are/our-history)\n        *   [Water System](https://www.ladwp.com/who-we-are/water-system)\n        *   [Power System](https://www.ladwp.com/who-we-are/power-system)\n        *   [Eastern Sierra](https://www.ladwp.com/who-we-are/ladwp-eastern-sierra)\n        *   [Careers](https://www.ladwp.com/who-we-are/careers)\n        *   [All Programs and Rebates](https://www.ladwp.com/who-we-are/all-programs-and-rebates)\n\n    *   [Strategic Initiatives](https://www.ladwp.com/strategic-initiatives)\n        *   [Clean Energy Future](https://www.ladwp.com/strategic-initiatives/clean-energy-future)\n        *   [Electric Transportation](https://www.ladwp.com/strategic-initiatives/electric-transportation)\n        *   [E\n\n[trimmed in recording]",
           "score": 0.029662825915438534,
           "publishedDate": null,
-          "id": "c8cd08-02",
+          "id": "54d132-02",
           "images": []
         },
         {
@@ -5241,7 +5593,7 @@
           "rawContent": "[Skip to Main Content](https://roads.dot.ca.gov/?roadnumber=395#main-content)\n\n[![Image 1: Caltrans Logo](https://roads.dot.ca.gov/images/caltranslogo.png)](http://dot.ca.gov/)\n\n# Road Information\n\n**Know before you go**:[National Weather Service](http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdspd) -[Caltrans Social Media](https://dot.ca.gov/programs/public-affairs/social-media) -[QuickMap Real-time Travel Information](https://quickmap.dot.ca.gov/)\n\n## Check Current Highway Conditions\n\nEnter Highway Number(s)    \n_You can also call 1-800-427-7623 for current highway conditions._[Mobile](https://roads.dot.ca.gov/roadscell.php)\n\n_This highway information is the latest reported as of Saturday, December 12th, 2026 at 12:07 PM._\n\n### US 395\n\n**[IN THE SOUTHERN CALIFORNIA AREA]**  \n No traffic restrictions are reported for this area.\n\n**[IN THE CENTRAL CALIFORNIA AREA]**  \n 1-way controlled traffic at various locations from Cactus Flats Rd to North Halwee Rd /in Olancha/ (Inyo Co) 24 hrs a day 7 days a week - Due to emergency work\n\n**[IN THE NORTHERN CALIFORNIA AREA]**  \n No traffic restrictions are reported for this area.\n\n* * *\n\n*   [Back to Top](https://roads.dot.ca.gov/?roadnumber=395#)\n*   [Conditions of Use](https://dot.ca.gov/conditions-of-use)\n*   [Privacy Policy](https://dot.ca.gov/privacy-policy)\n*   [Accessibility](https://dot.ca.gov/accessibility)\n*   [Contact Us](https://dot.ca.gov/contact-us)\n\n Copyright © 2019 State of California",
           "score": 0.02775416523556853,
           "publishedDate": null,
-          "id": "43436b-03",
+          "id": "b10f7c-03",
           "images": []
         },
         {
@@ -5251,12 +5603,12 @@
           "rawContent": "City of Los Angeles\n\n[Services City Services](https://myla311.lacity.org/)[Directory City Directory](https://lacity.gov/directory)\n\n[Aller au contenu principal](https://www.ladwp.com/fr/events/2026-12-10/power-service-planning-design-process#main-content)\n\n[![Image 1: LADWP Logo links to Homepage](https://www.ladwp.com/sites/default/files/2023-05/LADWP%20Logo.svg)](https://www.ladwp.com/)\n\nRechercher \n\n*   [Compte](https://www.ladwp.com/fr/events/2026-12-10/power-service-planning-design-process)\n\nPrécédent\n\n    *   [Compte](https://www.ladwp.com/fr/account)\n        *   [Mon compte](https://maintenance.ladwp.com/)\n        *   [Payer ma facture](https://www.e-billexpress.com/ebpp/LADWP/Login)\n        *   [Démarrer ou ajouter un service](https://www.ladwp.com/fr/account/start-or-add-service)\n        *   [Arrêter le service](https://www.ladwp.com/fr/account/stop-service)\n        *   [Comprendre vos taux](https://www.ladwp.com/fr/node/786 \"Informations sur les tarifs de l'eau et de l'électricité pour les particuliers et les entreprises\")\n        *   [Service clientèle](https://www.ladwp.com/fr/account/customer-service)\n        *   [Signaler un problème](https://www.ladwp.com/fr/node/1236)\n\n*   [Services](https://www.ladwp.com/fr/events/2026-12-10/power-service-planning-design-process)\n\nPrécédent\n\n    *   [Services résidentiels](https://www.ladwp.com/fr/residential-services)\n        *   [Programmes et remises](https://www.ladwp.com/fr/residential-services/programs-and-rebates-residential)\n        *   [Programmes d'assistance](https://www.ladwp.com/fr/residential-services/assistance-programs)\n        *   [Tarifs](https://www.ladwp.com/fr/node/786)\n        *   [Sécurité électrique](https://www.ladwp.com/fr/residential-services/electric-safety)\n\n    *   [Services commerciaux](https://www.ladwp.com/fr/commercial-services)\n        *   [Programmes et remises](https://www.ladwp.com/fr/commercial-services/programs-and-rebates-commercial)\n        *   [Soutien aux petites entreprises](https://www.ladwp.com/fr/commercial-services/smallmicro-business-support)\n        *   [Tarifs](https://www.ladwp.com/fr/node/786)\n\n    *   [Services de construction](https://www.ladwp.com/fr/construction-services)\n        *   [HOME LA](https://www.ladwp.com/fr/construction-services/home-la)\n        *   [Services de l'eau](https://www.ladwp.com/fr/construction-services/water-services)\n        *   [Services électriques](https://www.ladwp.com/fr/construction-services/construction-and-renovation-electric-service-requests)\n\n    *   [Faire des affaires avec LADWP](https://www.ladwp.com/fr/doing-business-ladwp)\n        *   [Fournisseurs et soumissionnaires](https://www.ladwp.com/fr/doing-business-ladwp/vendors-and-bidders)\n        *   [Lieux de tournage](https://www.ladwp.com/fr/doing-business-ladwp/filming-locations)\n        *   [Fibre optique](https://www.ladwp.com/fr/doing-business-ladwp/fiber-optics)\n        *   [Relations avec les investisseurs](https://www.ladwp.com/fr/doing-business-ladwp/investor-relations)\n\n*   [À propos de nous](https://www.ladwp.com/fr/events/2026-12-10/power-service-planning-design-process)\n\nPrécédent\n\n    *   [Qui sommes-nous ?](https://www.ladwp.com/fr/who-we-are)\n        *   [Conseil des commissaires](https://www.ladwp.com/fr/who-we-are/board-commissioners)\n        *   [Direction générale](https://www.ladwp.com/fr/node/761)\n        *   [Notre histoire](https://www.ladwp.com/fr/who-we-are/our-history)\n        *   [Système d'eau](https://www.ladwp.com/fr/who-we-are/water-system)\n        *   [Système d'alimentation](https://www.ladwp.com/fr/who-we-are/power-system)\n        *   [Sierra orientale](https://www.ladwp.com/fr/who-we-are/ladwp-eastern-sierra)\n        *   [Carrières](https://www.ladwp.com/fr/who-we-are/careers)\n        *   [Tous les programmes et remises](https://www.ladwp.com/fr/who-we-are/all-programs-and-rebates)\n\n    *   [Initiatives stratégiques](https://www.ladwp.com/fr/strategic-initiatives)\n        *   [Diriger avec équité]\n\n[trimmed in recording]",
           "score": 0.02366183083633651,
           "publishedDate": null,
-          "id": "2c9f33-04",
+          "id": "6e858b-04",
           "images": []
         }
       ],
       "answer": null,
-      "requestId": "5f41bb1c-5b4b-45ab-b7a5-f74d4718bfea"
+      "requestId": "d87e0c6c-6f78-430e-8c4f-902e3ec14140"
     }
   },
   "command": "npm run check -- trips/oc-canyon.json --depart \"now+1h\""

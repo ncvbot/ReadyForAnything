@@ -130,7 +130,12 @@ test("a finding without an https source, or already over, is dropped and listed 
 
   const rec2 = await load("oc-canyon");
   // TEST EDIT: the advisory ended an hour before the recording time.
-  edit<AlertsBody>(rec2, "alerts/active?zone=CAZ554", (b) => b.features.forEach((f) => (f.properties.ends = f.properties.expires = hoursAfter(rec2, -1))));
+  edit<AlertsBody>(rec2, "alerts/active?zone=CAZ554", (b) =>
+    b.features.forEach((f) => {
+      f.properties.onset = f.properties.effective = hoursAfter(rec2, -6);
+      f.properties.ends = f.properties.expires = hoursAfter(rec2, -1);
+    }),
+  );
   const r2 = await replay(rec2, "oc-canyon");
   assert.equal(r2.dropped[0]?.reason, "already over");
 });

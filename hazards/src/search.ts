@@ -11,11 +11,11 @@ export const MAX_AGE_HOURS = 6;
 export type SourceType = "official" | "reported";
 
 /** PRD §9.4: government and agency sites are "official"; news and everything else is "reported". */
-export function sourceType(url: string): SourceType {
+export function sourceType(url: string, extraOfficial: string[] = []): SourceType {
   const host = new URL(url).hostname.toLowerCase();
   const official =
     /\.(gov|mil)$/.test(host) ||
-    REGION.officialDomains.some((d) => (d.startsWith("*.") ? host.endsWith(d.slice(1)) : host === d || host.endsWith(`.${d}`)));
+    [...REGION.officialDomains, ...extraOfficial].some((d) => (d.startsWith("*.") ? host.endsWith(d.slice(1)) : host === d || host.endsWith(`.${d}`)));
   return official ? "official" : "reported";
 }
 
@@ -66,12 +66,28 @@ export function searchQueries(placeName: string, county: string | null, hazardTy
   return [general, ...byHazard];
 }
 
+/**
+ * The search options, with a different freshness when a monitor runs on its own cadence, and the
+ * destination's own government site added when the destination profile identified one.
+ */
+export function searchOptions(maxAgeHours = MAX_AGE_HOURS, extraDomains: string[] = []): TavilySearchOptions {
+  const extra = extraDomains.filter((d) => !SEARCH_OPTIONS.includeDomains!.includes(d));
+  if (maxAgeHours === MAX_AGE_HOURS && extra.length === 0) return SEARCH_OPTIONS;
+  return { ...SEARCH_OPTIONS, maxAgeHours, includeDomains: [...SEARCH_OPTIONS.includeDomains!, ...extra] };
+}
+
 /** Search (recordable). Returns null when there is no API key and nothing to replay. */
-export async function searchPlace(query: string, apiKey: string | undefined): Promise<TavilySearchResponse | null> {
+export async function searchPlace(
+  query: string,
+  apiKey: string | undefined,
+  maxAgeHours = MAX_AGE_HOURS,
+  extraDomains: string[] = [],
+): Promise<TavilySearchResponse | null> {
   if (!apiKey && !isReplaying()) return null;
+  const options = searchOptions(maxAgeHours, extraDomains);
   return recorded(
-    `tavily ${query} ${JSON.stringify(SEARCH_OPTIONS)}`,
-    () => tavily({ apiKey: apiKey! }).search(query, SEARCH_OPTIONS),
+    `tavily ${query} ${JSON.stringify(options)}`,
+    () => tavily({ apiKey: apiKey! }).search(query, options),
     (response) => ({
       ...response,
       results: response.results.map((r) =>

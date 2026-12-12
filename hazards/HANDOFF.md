@@ -73,11 +73,28 @@ On 2026-12-12 the real searches found no hazard news yet for the new wind event 
 
 ---
 
+## 4b. Tavily capabilities used
+
+| Capability | Where | What it does for the product |
+|---|---|---|
+| **Search** | `src/search.ts`, `src/entity.ts` | Local reports for the destination (queries driven by the hazards found); finding the destination's government site |
+| **Extract** | `src/entity.ts` | Reads candidate government pages to confirm which site is the city's own |
+| **Entity** (pattern from the tavily-entity skill) | `src/entity.ts` -> `destination_profile` | Which local government is responsible for the destination (PRD §8 "follow instructions from local officials"), with its website, emergency page and alert sign-up. Identify first, with two agreeing identifiers: (1) a domain of its own that carries the city's name and does not say "county" (directories like citydirectory.us, zipcode.org, laalmanac.com, tavily.com/knowledge are out), and (2) confirmation from what the site says about itself: a .gov / .ca.us domain (only governments can hold one) whose page names the city, or a domain that calls itself a city (`lagunabeachcity.net`, `cityofventura.ca.gov`), or a page title like "Yucca Valley, CA". A page that merely mentions the city is not enough (Mission San Buenaventura's site names the "City of San Buenaventura"). Two qualifying domains at the same rank are a collision: unresolved, candidates listed, nothing picked. weather.gov's double names ("San Buenaventura (Ventura)") are tried one by one. Then fill only from pages read on its own domain (no news posts, archives or PDFs); an empty field stays empty and is listed in `unknown`. Unincorporated places (Silverado) fall back to the county's known sites. The identified domain joins that trip's local search as an official source (fixes the "city sites not listed" gap). |
+| **Monitor** (pattern from the tavily-monitor skill) | `src/monitor.ts`, `npm run monitor` | PRD §7.4 "check again closer to when you leave": a saved trip check rerun unchanged on a cadence (default every 3 h, `max_age_hours` = cadence), reporting only changes: new / changed advisories, advisories an official source stops listing (not if that source failed this run), new search pages (a missing page is not an alert), status changes. Folder `monitors/{Name}/` with `monitor.md`, `monitor.json`, `snapshot.json` (gitignored). No scheduler is started. |
+| List, Research | not yet | Next: SoCal overview of reported events (PRD §7.1); a deep brief when a take_action hazard is on the trip. |
+
+In the recordings (2026-12-12): Laguna Beach -> City of Laguna Beach, lagunabeachcity.net (Emergency Management page, Nixle sign-up); Santa Monica Pier -> City of Santa Monica, santamonica.gov (SM Alerts); Zuma Beach -> City of Malibu, malibucity.org (Notify Me); Palm Springs -> palmspringsca.gov; Ventura Pier -> City of Ventura, cityofventura.ca.gov (Ready, Set, Go; Emergency Alert); La Jolla Shores -> City of San Diego, sandiego.gov; Yucca Valley -> yucca-valley.org; Silverado (unincorporated) -> County of Orange, no emergency page found (left empty).
+
+```
+npm run monitor -- trips/malibu-canyon.json --depart "tomorrow 07:30" --every 3h --name "Malibu canyon drive Sunday"
+npm run monitor -- "monitors/Malibu canyon drive Sunday"      # later: prints only what changed
+```
+
 ## 5. Input and output
 
 **Input** (`src/types.ts`) = the routing step's trip details: `trip_id`, `depart_at`, `stops[0] {name, lat, lon, arrive_at?}` (`leave_at` ignored), `path[{lat, lon, eta, road|null}]`. Optional: `origin` (only for the test router), `stops[0].search_query` (override the searches).
 
-**Output** `out/{trip_id}.json` (`CheckResult`): `trip_id, checked_at, depart_at, arrive_at, destination, destination_window, recheck_suggested, coverage, path_source, points[], findings[], sources[], local_reports, report_check, dropped[], nearby_radius_miles, trip_response, trip`.
+**Output** `out/{trip_id}.json` (`CheckResult`): `trip_id, checked_at, depart_at, arrive_at, destination, destination_window, recheck_suggested, coverage, path_source, points[], findings[], sources[], destination_profile, local_reports, report_check, dropped[], nearby_radius_miles, trip_response, trip`.
 
 **`trip_response` is the front end's `TripResponse`**, ready to send (`src/contract.ts`): from/to, route line, distance and duration, `status` from on-route advisories only, an English `summary` in the PRD's wording ("Your route looks clear." / "2 advisories along your route: ..."), `sources_checked`, and `advisories[]` with `route_order` in driving order, `definition_tier`, `location_label`, Point `geometry` for fires and quakes, `sources[].retrieved_at`. The destination counts as on route (API.md). Not filled yet: translated text (`translated: false`) and alert polygons.
 
@@ -124,7 +141,7 @@ Real recordings (2026-12-12 ~12:30 PST, Santa Ana wind event):
 
 TEST EDIT recordings, made by `npm run fixtures:reports` (real oc-coast + made-up pages from `test/report-pages.ts`, real Claude answers): `oc-coast-reports-test-edit`, `oc-coast-verifier-test-edit`.
 
-Tests (`npm test`, 37, offline, ~1 s): `test/contract.test.ts` (front-end schema, status, driving order, nearby radius), `test/rules.test.ts` (every deterministic rule), `test/scenarios.test.ts` (real recordings + in-memory TEST EDITs for king tide, coastal flood warning, forecast gusts and alert precedence, fires on route and nearby, quakes, test/cancelled alerts, insecure or expired findings, outside the region, the 48 h window), `test/reports.test.ts` (§4).
+Tests (`npm test`, 49, offline, ~1 s): `test/entity.test.ts` (destination profiles), `test/monitor.test.ts` (change rules), `test/contract.test.ts` (front-end schema, status, driving order, nearby radius), `test/rules.test.ts` (every deterministic rule), `test/scenarios.test.ts` (real recordings + in-memory TEST EDITs for king tide, coastal flood warning, forecast gusts and alert precedence, fires on route and nearby, quakes, test/cancelled alerts, insecure or expired findings, outside the region, the 48 h window), `test/reports.test.ts` (§4).
 
 New recording: `npm run check -- trips/x.json --depart "..." --record fixtures/x.json --note "what was happening"`. Made-up cases are TEST EDITs in tests or generated by a script from a real recording, never hand edits to a fixture.
 
@@ -133,7 +150,7 @@ New recording: `npm run check -- trips/x.json --depart "..." --record fixtures/x
 ## 7. Known issues
 
 1. **Local news lags official alerts.** On the morning an alert is issued there is often no article yet; the official sources carry the trip. Check again later and local reports fill in.
-2. **City sites** (~190 SoCal cities) are not listed as search domains; `*.ca.us`, counties, state agencies and regional news are.
+2. **City sites:** the destination's own city site is found per trip (§4b) and searched; other cities along the route are not.
 3. **Alerts are those active or announced now**; a trip 30 hours out won't see tomorrow's new alert (`recheck_suggested`).
 4. **Alerts are fetched per forecast zone**; matching also uses county and fire zones.
 5. **Coastal detection uses zone names**; a coastal zone can reach a few km inland.
@@ -143,7 +160,7 @@ New recording: `npm run check -- trips/x.json --depart "..." --record fixtures/x
 
 ## 8. Next steps
 
-1. **More Tavily capabilities** (owner wants as many as fit): Monitor (recheck a trip on a cadence and report what changed, PRD §7.4 nudge), Entity (destination profile: official city site and emergency pages, fixes issue 2), List (SoCal overview of reported events, PRD §7.1), Research (deep brief when a take_action finding is on the trip).
+1. **More Tavily capabilities** (owner wants as many as fit): List (SoCal overview of reported events, PRD §7.1), Research (deep brief when a take_action finding is on the trip). Monitor and Entity are done (§4b).
 2. **Claude summaries** for cards (PRD §10, plain one-sentence, translated with `lang`), verified the same way.
 3. Air quality (AirNow, free key), road closures (Caltrans), PSPS feeds.
 4. Firebase: wrap `runCheck()`; plug in the routing output.

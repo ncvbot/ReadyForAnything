@@ -1,6 +1,9 @@
-// Made-up search pages for testing the local-reports pipeline (Claude extract -> rules -> Claude verify).
-// Every page is marked TEST EDIT in its title and text. They are added to a copy of the real oc-coast
-// recording by scripts/make-reports-fixture.ts; the Claude answers to them are real and recorded.
+// MADE-UP search pages for testing the local-reports pipeline (Claude extract -> rules -> Claude verify).
+// None of this is real. The pages read like real ones on purpose: a page that says "this is fake" is rightly
+// rejected by the verifier, which would test nothing. They are marked where Claude doesn't look: every URL
+// contains /test-edit/, the recordings that use them are named *-test-edit.json with a note saying so, and
+// this file is the only source. scripts/make-reports-fixture.ts adds them to a copy of the real oc-coast
+// recording; the Claude answers to them are real and recorded.
 import type { Recording } from "../src/recorder.js";
 
 export const TEST_PAGE_URLS = {
@@ -11,15 +14,15 @@ export const TEST_PAGE_URLS = {
 };
 
 export function injectTestPages(rec: Recording) {
-  const key = Object.keys(rec.responses).find((k) => k.startsWith("tavily "));
+  const key = Object.keys(rec.responses).find((k) => isLocalReportsSearch(k));
   if (!key) throw new Error("recording has no search response to add pages to");
   const published = new Date(Date.parse(rec.recorded_at) - 2 * 3_600_000).toUTCString();
   const page = (url: string, title: string, text: string, score: number) => ({
     id: url,
     url,
-    title: `TEST EDIT: ${title}`,
-    content: `TEST EDIT (made-up page for testing). ${text.slice(0, 300)}`,
-    rawContent: `# TEST EDIT: ${title}\n\nThis page is made up for testing and is not real.\n\n${text}`,
+    title,
+    content: text.slice(0, 300),
+    rawContent: `# ${title}\n\n${text}`,
     score,
     publishedDate: published,
   });
@@ -50,3 +53,16 @@ export function injectTestPages(rec: Recording) {
     ),
   );
 }
+
+/** The local-reports searches (src/search.ts) look back a week; the destination-profile searches don't. */
+export function isLocalReportsSearch(key: string): boolean {
+  return key.startsWith("tavily ") && key.includes('"timeRange":"week"');
+}
+
+/** Bad items added to Claude's recorded extraction (made-up), so the rules and the verifier have something to catch. */
+export const TAMPERED = {
+  fabricated: "Mandatory evacuation of all of Laguna Beach", // quote is not on the page -> rules
+  overstated: "Evacuation order for all of Laguna Beach", // real quote, claim overstated -> verifier
+  outOfScope: "Crash slows traffic on Pacific Coast Highway", // a crash, not a hazard -> verifier
+  elsewhere: "Flooding closes Camino del Rio North", // not on this trip -> rules
+};

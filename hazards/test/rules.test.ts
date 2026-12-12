@@ -17,6 +17,7 @@ import {
   type TripPlaces,
 } from "../src/reports/rules.js";
 import { sourceType } from "../src/search.js";
+import { cityNames, ownDomain, rootDomain } from "../src/entity.js";
 import { radiusKm } from "../src/sources/calfire.js";
 import { hazardType } from "../src/sources/nws-alerts.js";
 import { feltRadiusKm } from "../src/sources/usgs-quakes.js";
@@ -140,4 +141,20 @@ test("hazard sizes: fire radius grows with acreage, felt radius with magnitude",
   assert.ok(radiusKm(null) >= 1.5);
   assert.ok(Math.abs(feltRadiusKm(4) - 30) < 5);
   assert.ok(feltRadiusKm(9) <= 300);
+});
+
+test("destination profile: a city's own domain carries its name; directories don't", () => {
+  assert.equal(rootDomain("www.lagunabeachcity.net"), "lagunabeachcity.net");
+  assert.equal(rootDomain("ci.malibu.ca.us"), "malibu.ca.us");
+  assert.deepEqual(cityNames("San Buenaventura (Ventura)"), ["San Buenaventura", "Ventura"]);
+  assert.deepEqual(cityNames("Laguna Beach"), ["Laguna Beach"]);
+  assert.equal(ownDomain("cityofventura.ca.gov", "Ventura"), true);
+  assert.equal(ownDomain("venturacounty.gov", "Ventura"), false, "the county, not the city");
+  assert.equal(ownDomain("sanbuenaventuramission.org", "San Buenaventura"), true, "own-domain alone is not enough; see the second identifier");
+  for (const [d, c] of [["lagunabeachcity.net", "Laguna Beach"], ["santamonica.gov", "Santa Monica"], ["yucca-valley.org", "Yucca Valley"], ["malibu.ca.us", "Malibu"], ["lacity.org", "Los Angeles"]]) {
+    assert.equal(ownDomain(d!, c!), true, d);
+  }
+  for (const [d, c] of [["citydirectory.us", "Laguna Beach"], ["zipcode.org", "Silverado"], ["laalmanac.com", "Santa Monica"], ["tavily.com", "Malibu"], ["wikipedia.org", "Malibu"]]) {
+    assert.equal(ownDomain(d!, c!), false, d);
+  }
 });

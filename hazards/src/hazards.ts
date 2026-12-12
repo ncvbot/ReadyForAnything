@@ -6,14 +6,15 @@
 // 4. Keep the findings that touch the trip while the traveler is there: on the route, at the destination,
 //    or within 10 miles (PRD §7.4). Everything else is dropped.
 // 5. Search local reports for the destination (unstructured text for the next step).
-import type { TavilySearchResponse } from "@tavily/core";
+import type { TavilySearchOptions, TavilySearchResponse } from "@tavily/core";
 
 import { haversineKm } from "./geo.js";
 import { errorText, mapLimit } from "./http.js";
 import { lookupPoint, zoneName, type PointInfo } from "./nws.js";
 import { inRegion, REGION } from "./region.js";
 import { fillPathFromOsrm, UNNAMED_ROAD } from "./route.js";
-import { searchPlace, searchQueries, sourceType, SEARCH_OPTIONS, type SourceType } from "./search.js";
+import { searchOptions, searchPlace, searchQueries, sourceType, type SourceType } from "./search.js";
+import { destinationProfile, type ProfileResult } from "./entity.js";
 import { isReplaying } from "./recorder.js";
 import { analyzeReports, type ReportsResult } from "./reports/index.js";
 import { roadAliases, type TripPlaces } from "./reports/rules.js";
@@ -54,6 +55,8 @@ export interface CheckInput {
   anthropicKey?: string;
   /** How far "near your route" reaches, 10-15 miles (front-end contract); default 10 (PRD §22). */
   nearbyRadiusMiles?: number;
+  /** Tavily freshness: accept cached pages fetched within this many hours (a monitor passes its cadence). */
+  searchMaxAgeHours?: number;
 }
 
 export interface PointOut {
@@ -89,7 +92,7 @@ export interface FindingOut extends Omit<Finding, "starts" | "ends"> {
 export interface SearchOut {
   place: string;
   queries: string[];
-  options: typeof SEARCH_OPTIONS;
+  options: TavilySearchOptions;
   results: (TavilySearchResponse["results"][number] & { source_type: SourceType })[];
 }
 
@@ -107,6 +110,8 @@ export interface CheckResult {
   /** Only what touches this trip while the traveler is there, in order of start time. */
   findings: FindingOut[];
   sources: { name: string; status: "ok" | "skipped" | "error"; message: string | null; notes: string[]; data: unknown }[];
+  /** The local government responsible for the destination and its official pages (Tavily entity pattern). */
+  destination_profile: ProfileResult;
   /** Raw search results for the destination. */
   local_reports: SearchOut | { skipped: string } | { error: string };
   /** How the search results were read (Claude), checked (rules) and verified (Claude). Every drop is listed. */
@@ -196,9 +201,18 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
 
   // 5. Local reports: search, then Claude reads, rules check, Claude verifies.
   const county = REGION.counties[destSpot.zones?.county ?? ""] ?? null;
-  const queries = dest.search_query ? [dest.search_query] : searchQueries(dest.name, county, kept.map((f) => f.type));
+  const queries = dest.search_queries?.length
+    ? dest.search_queries
+    : dest.search_query
+      ? [dest.search_query]
+      : searchQueries(dest.name, county, kept.map((f) => f.type));
+  // The local government responsible for the destination (Tavily entity pattern); its site joins the search.
+  const profile: ProfileResult = destSpot.covered
+    ? await destinationProfile(destSpot.zones?.city ?? null, county, input.tavilyKey)
+    : { skipped: `destination is outside ${REGION.name}` };
+  const cityDomains = "status" in profile && profile.status === "filled" && profile.identified_by ? [profile.identified_by.domain] : [];
   const localReports = destSpot.covered
-    ? await searchDestination(queries, dest.name, input.tavilyKey)
+    ? await searchDestination(queries, dest.name, input.tavilyKey, input.searchMaxAgeHours, cityDomains)
     : { skipped: `destination is outside ${REGION.name}` };
   const tripStart = new Date(Math.min(depart.getTime(), destFrom.getTime()));
   const reportCheck: ReportsResult =
@@ -252,6 +266,7 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
           ? { name: source.name, status: "skipped" as const, message: result.skipped, notes: [], data: null }
           : { name: source.name, status: "ok" as const, message: null, notes: result?.notes ?? [], data: result?.data ?? null },
     ),
+    destination_profile: profile,
     local_reports: localReports,
     report_check: reportCheck,
     dropped,
@@ -462,16 +477,18 @@ async function searchDestination(
   queries: string[],
   place: string,
   apiKey: string | undefined,
+  maxAgeHours?: number,
+  extraOfficial: string[] = [],
 ): Promise<SearchOut | { skipped: string } | { error: string }> {
   try {
-    const responses = await Promise.all(queries.map((q) => searchPlace(q, apiKey)));
+    const responses = await Promise.all(queries.map((q) => searchPlace(q, apiKey, maxAgeHours, extraOfficial)));
     if (responses.some((r) => !r)) return { skipped: "TAVILY_API_KEY is not set. Add it to hazards/.env (see .env.example)." };
     const byUrl = new Map<string, SearchOut["results"][number]>();
     for (const r of responses.flatMap((x) => x!.results)) {
       const prev = byUrl.get(r.url);
-      if (!prev || r.score > prev.score) byUrl.set(r.url, { ...r, source_type: sourceType(r.url) });
+      if (!prev || r.score > prev.score) byUrl.set(r.url, { ...r, source_type: sourceType(r.url, extraOfficial) });
     }
-    return { place, queries, options: SEARCH_OPTIONS, results: [...byUrl.values()].sort((a, b) => b.score - a.score) };
+    return { place, queries, options: searchOptions(maxAgeHours, extraOfficial), results: [...byUrl.values()].sort((a, b) => b.score - a.score) };
   } catch (e) {
     return { error: errorText(e) };
   }

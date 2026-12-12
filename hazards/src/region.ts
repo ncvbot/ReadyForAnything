@@ -22,6 +22,22 @@ export const REGION = {
   } as Record<string, string>,
 
   /**
+   * Each county government's own site(s), main one first (used for the destination profile when the place
+   * has no city government of its own, e.g. unincorporated areas).
+   */
+  countySites: {
+    "Los Angeles": ["lacounty.gov"],
+    Orange: ["ocgov.com", "readyoc.org"],
+    Riverside: ["rivco.org", "rivcoready.org"],
+    "San Bernardino": ["sbcounty.gov"],
+    "San Diego": ["sandiegocounty.gov", "sdcountyemergency.com"],
+    Ventura: ["ventura.org", "vcemergency.com"],
+    "Santa Barbara": ["countyofsb.org", "readysbc.org"],
+    Imperial: ["imperialcounty.org"],
+    Kern: ["kerncounty.com"],
+  } as Record<string, string[]>,
+
+  /**
    * Official sources for the local search ("*." matches any subdomain). Kept to agencies that cover
    * this region, so results from other states stay out. City sites are not listed one by one; cities
    * on *.ca.us are included, and county emergency sites and regional news cover city-level events.

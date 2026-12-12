@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-12T20:10:23.377Z",
+  "recorded_at": "2026-12-12T20:29:07.184Z",
   "note": "Real data, recorded 2026-12-12. Palm Springs to Yucca Valley: Wind Advisory in the pass, Freeze Warning in the Morongo Basin.",
   "responses": {
     "GET https://router.project-osrm.org/route/v1/driving/-116.5453,33.8303;-116.4322,34.1142?overview=full&geometries=geojson&steps=true": {
@@ -2481,7 +2481,7 @@
         }
       ]
     },
-    "GET https://api.weather.gov/points/33.8303,-116.5453": {
+    "GET https://api.weather.gov/points/33.8577,-116.5455": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ061",
         "county": "https://api.weather.gov/zones/county/CAC065",
@@ -2489,7 +2489,7 @@
         "timeZone": "America/Los_Angeles",
         "gridId": "SGX",
         "gridX": 87,
-        "gridY": 59,
+        "gridY": 60,
         "relativeLocation": {
           "properties": {
             "city": "Palm Springs"
@@ -2513,7 +2513,7 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.8577,-116.5455": {
+    "GET https://api.weather.gov/points/33.8303,-116.5453": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ061",
         "county": "https://api.weather.gov/zones/county/CAC065",
@@ -2521,23 +2521,7 @@
         "timeZone": "America/Los_Angeles",
         "gridId": "SGX",
         "gridX": 87,
-        "gridY": 60,
-        "relativeLocation": {
-          "properties": {
-            "city": "Palm Springs"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/33.9021,-116.5453": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
-        "county": "https://api.weather.gov/zones/county/CAC065",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 88,
-        "gridY": 62,
+        "gridY": 59,
         "relativeLocation": {
           "properties": {
             "city": "Palm Springs"
@@ -2561,22 +2545,6 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.9454,-116.5452": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
-        "county": "https://api.weather.gov/zones/county/CAC065",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 88,
-        "gridY": 64,
-        "relativeLocation": {
-          "properties": {
-            "city": "Desert Hot Springs"
-          }
-        }
-      }
-    },
     "GET https://api.weather.gov/points/33.9175,-116.5453": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
@@ -2593,6 +2561,22 @@
         }
       }
     },
+    "GET https://api.weather.gov/points/33.9021,-116.5453": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
+        "county": "https://api.weather.gov/zones/county/CAC065",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 88,
+        "gridY": 62,
+        "relativeLocation": {
+          "properties": {
+            "city": "Palm Springs"
+          }
+        }
+      }
+    },
     "GET https://api.weather.gov/points/33.9317,-116.5452": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
@@ -2602,22 +2586,6 @@
         "gridId": "SGX",
         "gridX": 88,
         "gridY": 63,
-        "relativeLocation": {
-          "properties": {
-            "city": "Desert Hot Springs"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/33.9890,-116.5478": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
-        "county": "https://api.weather.gov/zones/county/CAC065",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 88,
-        "gridY": 66,
         "relativeLocation": {
           "properties": {
             "city": "Desert Hot Springs"
@@ -2641,6 +2609,38 @@
         }
       }
     },
+    "GET https://api.weather.gov/points/33.9454,-116.5452": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
+        "county": "https://api.weather.gov/zones/county/CAC065",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 88,
+        "gridY": 64,
+        "relativeLocation": {
+          "properties": {
+            "city": "Desert Hot Springs"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/33.9964,-116.5618": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
+        "county": "https://api.weather.gov/zones/county/CAC065",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 88,
+        "gridY": 66,
+        "relativeLocation": {
+          "properties": {
+            "city": "Desert Hot Springs"
+          }
+        }
+      }
+    },
     "GET https://api.weather.gov/points/33.9753,-116.5449": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
@@ -2650,6 +2650,54 @@
         "gridId": "SGX",
         "gridX": 88,
         "gridY": 65,
+        "relativeLocation": {
+          "properties": {
+            "city": "Desert Hot Springs"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/33.9890,-116.5478": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
+        "county": "https://api.weather.gov/zones/county/CAC065",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 88,
+        "gridY": 66,
+        "relativeLocation": {
+          "properties": {
+            "city": "Desert Hot Springs"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/34.0496,-116.5778": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
+        "county": "https://api.weather.gov/zones/county/CAC071",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "VEF",
+        "gridX": 56,
+        "gridY": 13,
+        "relativeLocation": {
+          "properties": {
+            "city": "Morongo Valley"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/34.0046,-116.5763": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
+        "county": "https://api.weather.gov/zones/county/CAC065",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 87,
+        "gridY": 67,
         "relativeLocation": {
           "properties": {
             "city": "Desert Hot Springs"
@@ -2673,47 +2721,15 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.9964,-116.5618": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
-        "county": "https://api.weather.gov/zones/county/CAC065",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 88,
-        "gridY": 66,
-        "relativeLocation": {
-          "properties": {
-            "city": "Desert Hot Springs"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/34.0046,-116.5763": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ065",
-        "county": "https://api.weather.gov/zones/county/CAC065",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ265",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 87,
-        "gridY": 67,
-        "relativeLocation": {
-          "properties": {
-            "city": "Desert Hot Springs"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/34.0496,-116.5778": {
+    "GET https://api.weather.gov/points/34.0852,-116.5271": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
         "county": "https://api.weather.gov/zones/county/CAC071",
         "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
         "timeZone": "America/Los_Angeles",
         "gridId": "VEF",
-        "gridX": 56,
-        "gridY": 13,
+        "gridX": 59,
+        "gridY": 14,
         "relativeLocation": {
           "properties": {
             "city": "Morongo Valley"
@@ -2753,7 +2769,7 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/34.1005,-116.4988": {
+    "GET https://api.weather.gov/points/34.1078,-116.4840": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
         "county": "https://api.weather.gov/zones/county/CAC071",
@@ -2764,7 +2780,7 @@
         "gridY": 15,
         "relativeLocation": {
           "properties": {
-            "city": "Morongo Valley"
+            "city": "Yucca Valley"
           }
         }
       }
@@ -2785,39 +2801,7 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/34.0852,-116.5271": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
-        "county": "https://api.weather.gov/zones/county/CAC071",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "VEF",
-        "gridX": 59,
-        "gridY": 14,
-        "relativeLocation": {
-          "properties": {
-            "city": "Morongo Valley"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/34.1175,-116.4534": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
-        "county": "https://api.weather.gov/zones/county/CAC071",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "VEF",
-        "gridX": 61,
-        "gridY": 15,
-        "relativeLocation": {
-          "properties": {
-            "city": "Yucca Valley"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/34.1078,-116.4840": {
+    "GET https://api.weather.gov/points/34.1005,-116.4988": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
         "county": "https://api.weather.gov/zones/county/CAC071",
@@ -2825,6 +2809,22 @@
         "timeZone": "America/Los_Angeles",
         "gridId": "VEF",
         "gridX": 60,
+        "gridY": 15,
+        "relativeLocation": {
+          "properties": {
+            "city": "Morongo Valley"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/34.1206,-116.4376": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
+        "county": "https://api.weather.gov/zones/county/CAC071",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "VEF",
+        "gridX": 62,
         "gridY": 15,
         "relativeLocation": {
           "properties": {
@@ -2849,30 +2849,14 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/34.1142,-116.4322": {
+    "GET https://api.weather.gov/points/34.1175,-116.4534": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
         "county": "https://api.weather.gov/zones/county/CAC071",
         "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
         "timeZone": "America/Los_Angeles",
         "gridId": "VEF",
-        "gridX": 62,
-        "gridY": 15,
-        "relativeLocation": {
-          "properties": {
-            "city": "Yucca Valley"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/34.1206,-116.4376": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
-        "county": "https://api.weather.gov/zones/county/CAC071",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "VEF",
-        "gridX": 62,
+        "gridX": 61,
         "gridY": 15,
         "relativeLocation": {
           "properties": {
@@ -2882,6 +2866,22 @@
       }
     },
     "GET https://api.weather.gov/points/34.1142,-116.4316": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
+        "county": "https://api.weather.gov/zones/county/CAC071",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ228",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "VEF",
+        "gridX": 62,
+        "gridY": 15,
+        "relativeLocation": {
+          "properties": {
+            "city": "Yucca Valley"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/34.1142,-116.4322": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ525",
         "county": "https://api.weather.gov/zones/county/CAC071",
@@ -2913,6 +2913,11 @@
         }
       }
     },
+    "GET https://api.weather.gov/zones/forecast/CAZ061": {
+      "properties": {
+        "name": "Coachella Valley"
+      }
+    },
     "GET https://api.weather.gov/zones/forecast/CAZ525": {
       "properties": {
         "name": "Morongo Basin"
@@ -2921,11 +2926,6 @@
     "GET https://api.weather.gov/zones/forecast/CAZ065": {
       "properties": {
         "name": "San Gorgonio Pass Near Banning"
-      }
-    },
-    "GET https://api.weather.gov/zones/forecast/CAZ061": {
-      "properties": {
-        "name": "Coachella Valley"
       }
     },
     "nws gridpoint series SGX/87,59": {
@@ -3948,6 +3948,506 @@
         }
       ]
     },
+    "nws gridpoint series SGX/88,63": {
+      "windGust": [
+        {
+          "start": "2026-12-12T18:00:00.000Z",
+          "end": "2026-12-12T21:00:00.000Z",
+          "value": 27.618698208
+        },
+        {
+          "start": "2026-12-12T21:00:00.000Z",
+          "end": "2026-12-12T22:00:00.000Z",
+          "value": 28.7694773
+        },
+        {
+          "start": "2026-12-12T22:00:00.000Z",
+          "end": "2026-12-13T01:00:00.000Z",
+          "value": 29.920256392000002
+        },
+        {
+          "start": "2026-12-13T01:00:00.000Z",
+          "end": "2026-12-13T02:00:00.000Z",
+          "value": 32.221814576
+        },
+        {
+          "start": "2026-12-13T02:00:00.000Z",
+          "end": "2026-12-13T03:00:00.000Z",
+          "value": 33.372593668
+        },
+        {
+          "start": "2026-12-13T03:00:00.000Z",
+          "end": "2026-12-13T04:00:00.000Z",
+          "value": 29.920256392000002
+        },
+        {
+          "start": "2026-12-13T04:00:00.000Z",
+          "end": "2026-12-13T05:00:00.000Z",
+          "value": 18.412465472
+        },
+        {
+          "start": "2026-12-13T05:00:00.000Z",
+          "end": "2026-12-13T06:00:00.000Z",
+          "value": 1.150779092
+        },
+        {
+          "start": "2026-12-13T06:00:00.000Z",
+          "end": "2026-12-13T07:00:00.000Z",
+          "value": 10.357011828
+        },
+        {
+          "start": "2026-12-13T07:00:00.000Z",
+          "end": "2026-12-13T08:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-13T08:00:00.000Z",
+          "end": "2026-12-13T09:00:00.000Z",
+          "value": 6.904674552
+        },
+        {
+          "start": "2026-12-13T09:00:00.000Z",
+          "end": "2026-12-13T10:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-13T10:00:00.000Z",
+          "end": "2026-12-13T11:00:00.000Z",
+          "value": 6.904674552
+        },
+        {
+          "start": "2026-12-13T11:00:00.000Z",
+          "end": "2026-12-13T12:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-13T12:00:00.000Z",
+          "end": "2026-12-13T13:00:00.000Z",
+          "value": 14.960128196000001
+        },
+        {
+          "start": "2026-12-13T13:00:00.000Z",
+          "end": "2026-12-13T14:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-13T14:00:00.000Z",
+          "end": "2026-12-13T15:00:00.000Z",
+          "value": 14.960128196000001
+        },
+        {
+          "start": "2026-12-13T15:00:00.000Z",
+          "end": "2026-12-13T16:00:00.000Z",
+          "value": 13.809349104
+        },
+        {
+          "start": "2026-12-13T16:00:00.000Z",
+          "end": "2026-12-13T17:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-13T17:00:00.000Z",
+          "end": "2026-12-13T18:00:00.000Z",
+          "value": 17.26168638
+        },
+        {
+          "start": "2026-12-13T18:00:00.000Z",
+          "end": "2026-12-13T19:00:00.000Z",
+          "value": 18.412465472
+        },
+        {
+          "start": "2026-12-13T19:00:00.000Z",
+          "end": "2026-12-13T20:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-13T20:00:00.000Z",
+          "end": "2026-12-13T21:00:00.000Z",
+          "value": 17.26168638
+        },
+        {
+          "start": "2026-12-13T21:00:00.000Z",
+          "end": "2026-12-13T22:00:00.000Z",
+          "value": 19.563244564
+        },
+        {
+          "start": "2026-12-13T22:00:00.000Z",
+          "end": "2026-12-13T23:00:00.000Z",
+          "value": 23.01558184
+        },
+        {
+          "start": "2026-12-13T23:00:00.000Z",
+          "end": "2026-12-14T01:00:00.000Z",
+          "value": 17.26168638
+        },
+        {
+          "start": "2026-12-14T01:00:00.000Z",
+          "end": "2026-12-14T02:00:00.000Z",
+          "value": 13.809349104
+        },
+        {
+          "start": "2026-12-14T02:00:00.000Z",
+          "end": "2026-12-14T03:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-14T03:00:00.000Z",
+          "end": "2026-12-14T04:00:00.000Z",
+          "value": 10.357011828
+        },
+        {
+          "start": "2026-12-14T04:00:00.000Z",
+          "end": "2026-12-14T05:00:00.000Z",
+          "value": 14.960128196000001
+        },
+        {
+          "start": "2026-12-14T05:00:00.000Z",
+          "end": "2026-12-14T06:00:00.000Z",
+          "value": 10.357011828
+        },
+        {
+          "start": "2026-12-14T06:00:00.000Z",
+          "end": "2026-12-14T07:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-14T07:00:00.000Z",
+          "end": "2026-12-14T08:00:00.000Z",
+          "value": 8.055453644
+        },
+        {
+          "start": "2026-12-14T08:00:00.000Z",
+          "end": "2026-12-14T09:00:00.000Z",
+          "value": 9.206232736
+        },
+        {
+          "start": "2026-12-14T09:00:00.000Z",
+          "end": "2026-12-14T10:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-14T10:00:00.000Z",
+          "end": "2026-12-14T11:00:00.000Z",
+          "value": 12.658570012
+        },
+        {
+          "start": "2026-12-14T11:00:00.000Z",
+          "end": "2026-12-14T12:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-14T13:00:00.000Z",
+          "value": 12.658570012
+        },
+        {
+          "start": "2026-12-14T13:00:00.000Z",
+          "end": "2026-12-14T18:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-14T18:00:00.000Z",
+          "end": "2026-12-14T19:00:00.000Z",
+          "value": 10.357011828
+        },
+        {
+          "start": "2026-12-14T19:00:00.000Z",
+          "end": "2026-12-14T20:00:00.000Z",
+          "value": 16.110907288
+        },
+        {
+          "start": "2026-12-14T20:00:00.000Z",
+          "end": "2026-12-14T22:00:00.000Z",
+          "value": 17.26168638
+        },
+        {
+          "start": "2026-12-14T22:00:00.000Z",
+          "end": "2026-12-14T23:00:00.000Z",
+          "value": 14.960128196000001
+        },
+        {
+          "start": "2026-12-14T23:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 12.658570012
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T01:00:00.000Z",
+          "value": 11.50779092
+        },
+        {
+          "start": "2026-12-15T01:00:00.000Z",
+          "end": "2026-12-15T02:00:00.000Z",
+          "value": 12.658570012
+        },
+        {
+          "start": "2026-12-15T02:00:00.000Z",
+          "end": "2026-12-15T03:00:00.000Z",
+          "value": 13.809349104
+        }
+      ],
+      "temperature": [
+        {
+          "start": "2026-12-12T19:00:00.000Z",
+          "end": "2026-12-12T22:00:00.000Z",
+          "value": 66
+        },
+        {
+          "start": "2026-12-12T22:00:00.000Z",
+          "end": "2026-12-12T23:00:00.000Z",
+          "value": 67
+        },
+        {
+          "start": "2026-12-12T23:00:00.000Z",
+          "end": "2026-12-13T00:00:00.000Z",
+          "value": 66
+        },
+        {
+          "start": "2026-12-13T00:00:00.000Z",
+          "end": "2026-12-13T01:00:00.000Z",
+          "value": 64
+        },
+        {
+          "start": "2026-12-13T01:00:00.000Z",
+          "end": "2026-12-13T02:00:00.000Z",
+          "value": 63
+        },
+        {
+          "start": "2026-12-13T02:00:00.000Z",
+          "end": "2026-12-13T03:00:00.000Z",
+          "value": 59
+        },
+        {
+          "start": "2026-12-13T03:00:00.000Z",
+          "end": "2026-12-13T05:00:00.000Z",
+          "value": 58
+        },
+        {
+          "start": "2026-12-13T05:00:00.000Z",
+          "end": "2026-12-13T06:00:00.000Z",
+          "value": 56
+        },
+        {
+          "start": "2026-12-13T06:00:00.000Z",
+          "end": "2026-12-13T07:00:00.000Z",
+          "value": 55
+        },
+        {
+          "start": "2026-12-13T07:00:00.000Z",
+          "end": "2026-12-13T08:00:00.000Z",
+          "value": 54
+        },
+        {
+          "start": "2026-12-13T08:00:00.000Z",
+          "end": "2026-12-13T09:00:00.000Z",
+          "value": 53
+        },
+        {
+          "start": "2026-12-13T09:00:00.000Z",
+          "end": "2026-12-13T10:00:00.000Z",
+          "value": 52
+        },
+        {
+          "start": "2026-12-13T10:00:00.000Z",
+          "end": "2026-12-13T11:00:00.000Z",
+          "value": 51
+        },
+        {
+          "start": "2026-12-13T11:00:00.000Z",
+          "end": "2026-12-13T12:00:00.000Z",
+          "value": 49
+        },
+        {
+          "start": "2026-12-13T12:00:00.000Z",
+          "end": "2026-12-13T14:00:00.000Z",
+          "value": 48
+        },
+        {
+          "start": "2026-12-13T14:00:00.000Z",
+          "end": "2026-12-13T16:00:00.000Z",
+          "value": 46
+        },
+        {
+          "start": "2026-12-13T16:00:00.000Z",
+          "end": "2026-12-13T17:00:00.000Z",
+          "value": 49
+        },
+        {
+          "start": "2026-12-13T17:00:00.000Z",
+          "end": "2026-12-13T18:00:00.000Z",
+          "value": 53
+        },
+        {
+          "start": "2026-12-13T18:00:00.000Z",
+          "end": "2026-12-13T19:00:00.000Z",
+          "value": 57
+        },
+        {
+          "start": "2026-12-13T19:00:00.000Z",
+          "end": "2026-12-13T20:00:00.000Z",
+          "value": 59
+        },
+        {
+          "start": "2026-12-13T20:00:00.000Z",
+          "end": "2026-12-13T21:00:00.000Z",
+          "value": 61
+        },
+        {
+          "start": "2026-12-13T21:00:00.000Z",
+          "end": "2026-12-14T00:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-14T00:00:00.000Z",
+          "end": "2026-12-14T01:00:00.000Z",
+          "value": 60
+        },
+        {
+          "start": "2026-12-14T01:00:00.000Z",
+          "end": "2026-12-14T02:00:00.000Z",
+          "value": 58
+        },
+        {
+          "start": "2026-12-14T02:00:00.000Z",
+          "end": "2026-12-14T03:00:00.000Z",
+          "value": 56
+        },
+        {
+          "start": "2026-12-14T03:00:00.000Z",
+          "end": "2026-12-14T04:00:00.000Z",
+          "value": 54
+        },
+        {
+          "start": "2026-12-14T04:00:00.000Z",
+          "end": "2026-12-14T06:00:00.000Z",
+          "value": 53
+        },
+        {
+          "start": "2026-12-14T06:00:00.000Z",
+          "end": "2026-12-14T08:00:00.000Z",
+          "value": 52
+        },
+        {
+          "start": "2026-12-14T08:00:00.000Z",
+          "end": "2026-12-14T15:00:00.000Z",
+          "value": 51
+        },
+        {
+          "start": "2026-12-14T15:00:00.000Z",
+          "end": "2026-12-14T16:00:00.000Z",
+          "value": 52
+        },
+        {
+          "start": "2026-12-14T16:00:00.000Z",
+          "end": "2026-12-14T17:00:00.000Z",
+          "value": 57
+        },
+        {
+          "start": "2026-12-14T17:00:00.000Z",
+          "end": "2026-12-14T18:00:00.000Z",
+          "value": 62
+        },
+        {
+          "start": "2026-12-14T18:00:00.000Z",
+          "end": "2026-12-14T19:00:00.000Z",
+          "value": 67
+        },
+        {
+          "start": "2026-12-14T19:00:00.000Z",
+          "end": "2026-12-14T20:00:00.000Z",
+          "value": 70
+        },
+        {
+          "start": "2026-12-14T20:00:00.000Z",
+          "end": "2026-12-14T23:00:00.000Z",
+          "value": 72
+        },
+        {
+          "start": "2026-12-14T23:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 71
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T01:00:00.000Z",
+          "value": 69
+        },
+        {
+          "start": "2026-12-15T01:00:00.000Z",
+          "end": "2026-12-15T02:00:00.000Z",
+          "value": 67
+        },
+        {
+          "start": "2026-12-15T02:00:00.000Z",
+          "end": "2026-12-15T03:00:00.000Z",
+          "value": 64
+        }
+      ],
+      "quantitativePrecipitation": [
+        {
+          "start": "2026-12-12T18:00:00.000Z",
+          "end": "2026-12-13T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T00:00:00.000Z",
+          "end": "2026-12-13T06:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T06:00:00.000Z",
+          "end": "2026-12-13T12:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T12:00:00.000Z",
+          "end": "2026-12-13T18:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-13T18:00:00.000Z",
+          "end": "2026-12-14T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T00:00:00.000Z",
+          "end": "2026-12-14T06:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T06:00:00.000Z",
+          "end": "2026-12-14T12:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T12:00:00.000Z",
+          "end": "2026-12-14T18:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-14T18:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T06:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "snowfallAmount": [
+        {
+          "start": "2026-12-12T02:00:00.000Z",
+          "end": "2026-12-15T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "start": "2026-12-15T00:00:00.000Z",
+          "end": "2026-12-15T06:00:00.000Z",
+          "value": 0
+        }
+      ]
+    },
     "nws gridpoint series SGX/87,68": {
       "windGust": [
         {
@@ -4411,707 +4911,6 @@
           "start": "2026-12-15T02:00:00.000Z",
           "end": "2026-12-15T03:00:00.000Z",
           "value": 56
-        }
-      ],
-      "quantitativePrecipitation": [
-        {
-          "start": "2026-12-12T18:00:00.000Z",
-          "end": "2026-12-13T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T00:00:00.000Z",
-          "end": "2026-12-13T06:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T06:00:00.000Z",
-          "end": "2026-12-13T12:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T18:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-13T18:00:00.000Z",
-          "end": "2026-12-14T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T00:00:00.000Z",
-          "end": "2026-12-14T06:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T06:00:00.000Z",
-          "end": "2026-12-14T12:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T12:00:00.000Z",
-          "end": "2026-12-14T18:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-14T18:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T06:00:00.000Z",
-          "value": 0
-        }
-      ],
-      "snowfallAmount": [
-        {
-          "start": "2026-12-12T02:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 0
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T06:00:00.000Z",
-          "value": 0
-        }
-      ]
-    },
-    "GET https://api.weather.gov/alerts/active?zone=CAZ061": {
-      "@context": {
-        "@version": "1.1"
-      },
-      "type": "FeatureCollection",
-      "features": [],
-      "title": "Current watches, warnings, and advisories for Coachella Valley (CAZ061) CA",
-      "updated": "2026-12-12T20:10:12+00:00"
-    },
-    "GET https://api.weather.gov/alerts/active?zone=CAZ525": {
-      "@context": [
-        "https://geojson.org/geojson-ld/geojson-context.jsonld",
-        {
-          "@version": "1.1",
-          "wx": "https://api.weather.gov/ontology#",
-          "@vocab": "https://api.weather.gov/ontology#"
-        }
-      ],
-      "type": "FeatureCollection",
-      "features": [
-        {
-          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5c75be4b24a0a8433fb651ab74aec16258249b4.002.1",
-          "type": "Feature",
-          "geometry": null,
-          "properties": {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5c75be4b24a0a8433fb651ab74aec16258249b4.002.1",
-            "@type": "wx:Alert",
-            "id": "urn:oid:2.49.0.1.840.0.d5c75be4b24a0a8433fb651ab74aec16258249b4.002.1",
-            "areaDesc": "Morongo Basin",
-            "geocode": {
-              "SAME": [
-                "006071"
-              ],
-              "UGC": [
-                "CAZ525"
-              ]
-            },
-            "affectedZones": [
-              "https://api.weather.gov/zones/forecast/CAZ525"
-            ],
-            "references": [],
-            "sent": "2026-12-12T11:35:00-08:00",
-            "effective": "2026-12-12T11:35:00-08:00",
-            "onset": "2026-12-12T22:00:00-08:00",
-            "expires": "2026-12-12T16:00:00-08:00",
-            "ends": "2026-12-13T10:00:00-08:00",
-            "status": "Actual",
-            "messageType": "Alert",
-            "category": "Met",
-            "severity": "Severe",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "event": "Freeze Warning",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "senderName": "NWS Las Vegas NV",
-            "headline": "Freeze Warning issued December 12 at 11:35AM PST until December 13 at 10:00AM PST by NWS Las Vegas NV",
-            "description": "* WHAT...Sub-freezing temperatures as low as 31 expected.\n\n* WHERE...Morongo Basin.\n\n* WHEN...From 10 PM this evening to 10 AM PST Sunday.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.",
-            "instruction": "Take steps now to protect tender plants from the cold.",
-            "response": "Execute",
-            "note": null,
-            "parameters": {
-              "AWIPSidentifier": [
-                "NPWVEF"
-              ],
-              "WMOidentifier": [
-                "WWUS75 KVEF 121935"
-              ],
-              "NWSheadline": [
-                "FREEZE WARNING IN EFFECT FROM 10 PM THIS EVENING TO 10 AM PST SUNDAY"
-              ],
-              "BLOCKCHANNEL": [
-                "EAS",
-                "NWEM",
-                "CMAS"
-              ],
-              "VTEC": [
-                "/O.NEW.KVEF.FZ.W.0004.261213T0600Z-261213T1800Z/"
-              ],
-              "eventEndingTime": [
-                "2026-12-13T10:00:00-08:00"
-              ]
-            },
-            "scope": "Public",
-            "code": "IPAWSv1.0",
-            "language": "en-US",
-            "web": "http://www.weather.gov",
-            "eventCode": {
-              "SAME": [
-                "NWS"
-              ],
-              "NationalWeatherService": [
-                "FZW"
-              ]
-            }
-          }
-        }
-      ],
-      "title": "Current watches, warnings, and advisories for Morongo Basin (CAZ525) CA",
-      "updated": "2026-12-12T20:10:12+00:00"
-    },
-    "GET https://api.weather.gov/alerts/active?zone=CAZ065": {
-      "@context": [
-        "https://geojson.org/geojson-ld/geojson-context.jsonld",
-        {
-          "@version": "1.1",
-          "wx": "https://api.weather.gov/ontology#",
-          "@vocab": "https://api.weather.gov/ontology#"
-        }
-      ],
-      "type": "FeatureCollection",
-      "features": [
-        {
-          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.007.1",
-          "type": "Feature",
-          "geometry": null,
-          "properties": {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.007.1",
-            "@type": "wx:Alert",
-            "id": "urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.007.1",
-            "areaDesc": "San Gorgonio Pass Near Banning",
-            "geocode": {
-              "SAME": [
-                "006065"
-              ],
-              "UGC": [
-                "CAZ065"
-              ]
-            },
-            "affectedZones": [
-              "https://api.weather.gov/zones/forecast/CAZ065"
-            ],
-            "references": [
-              {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.007.1",
-                "identifier": "urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.007.1",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "sent": "2026-12-12T00:18:00-08:00"
-              }
-            ],
-            "sent": "2026-12-12T05:14:00-08:00",
-            "effective": "2026-12-12T05:14:00-08:00",
-            "onset": "2026-12-12T16:00:00-08:00",
-            "expires": "2026-12-12T16:00:00-08:00",
-            "ends": "2026-12-14T12:00:00-08:00",
-            "status": "Actual",
-            "messageType": "Update",
-            "category": "Met",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "event": "Wind Advisory",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "senderName": "NWS San Diego CA",
-            "headline": "Wind Advisory issued December 12 at 5:14AM PST until December 14 at 12:00PM PST by NWS San Diego CA",
-            "description": "* WHAT...Northeast winds 20 to 30 mph with gusts 40 to 50 mph\nexpected through the pass and into the Inland Empire.\n\n* WHERE...San Gorgonio Pass near Banning.\n\n* WHEN...From 4 PM this afternoon to noon PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Use\ncaution if driving high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds are expected tonight into\nSunday morning.",
-            "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
-            "response": "Execute",
-            "note": null,
-            "parameters": {
-              "AWIPSidentifier": [
-                "NPWSGX"
-              ],
-              "WMOidentifier": [
-                "WWUS76 KSGX 121314"
-              ],
-              "NWSheadline": [
-                "WIND ADVISORY REMAINS IN EFFECT FROM 4 PM THIS AFTERNOON TO NOON PST MONDAY"
-              ],
-              "BLOCKCHANNEL": [
-                "EAS",
-                "NWEM",
-                "CMAS"
-              ],
-              "VTEC": [
-                "/O.CON.KSGX.WI.Y.0030.261213T0000Z-261214T2000Z/"
-              ],
-              "eventEndingTime": [
-                "2026-12-14T12:00:00-08:00"
-              ],
-              "expiredReferences": [
-                "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d5bd8aaa5a4c7abdd0e2fc81b120ebd621afd02e.007.1,2026-12-11T11:06:00-08:00"
-              ]
-            },
-            "scope": "Public",
-            "code": "IPAWSv1.0",
-            "language": "en-US",
-            "web": "http://www.weather.gov",
-            "eventCode": {
-              "SAME": [
-                "NWS"
-              ],
-              "NationalWeatherService": [
-                "WIY"
-              ]
-            }
-          }
-        }
-      ],
-      "title": "Current watches, warnings, and advisories for San Gorgonio Pass Near Banning (CAZ065) CA",
-      "updated": "2026-12-12T20:10:12+00:00"
-    },
-    "nws gridpoint series SGX/88,63": {
-      "windGust": [
-        {
-          "start": "2026-12-12T18:00:00.000Z",
-          "end": "2026-12-12T21:00:00.000Z",
-          "value": 27.618698208
-        },
-        {
-          "start": "2026-12-12T21:00:00.000Z",
-          "end": "2026-12-12T22:00:00.000Z",
-          "value": 28.7694773
-        },
-        {
-          "start": "2026-12-12T22:00:00.000Z",
-          "end": "2026-12-13T01:00:00.000Z",
-          "value": 29.920256392000002
-        },
-        {
-          "start": "2026-12-13T01:00:00.000Z",
-          "end": "2026-12-13T02:00:00.000Z",
-          "value": 32.221814576
-        },
-        {
-          "start": "2026-12-13T02:00:00.000Z",
-          "end": "2026-12-13T03:00:00.000Z",
-          "value": 33.372593668
-        },
-        {
-          "start": "2026-12-13T03:00:00.000Z",
-          "end": "2026-12-13T04:00:00.000Z",
-          "value": 29.920256392000002
-        },
-        {
-          "start": "2026-12-13T04:00:00.000Z",
-          "end": "2026-12-13T05:00:00.000Z",
-          "value": 18.412465472
-        },
-        {
-          "start": "2026-12-13T05:00:00.000Z",
-          "end": "2026-12-13T06:00:00.000Z",
-          "value": 1.150779092
-        },
-        {
-          "start": "2026-12-13T06:00:00.000Z",
-          "end": "2026-12-13T07:00:00.000Z",
-          "value": 10.357011828
-        },
-        {
-          "start": "2026-12-13T07:00:00.000Z",
-          "end": "2026-12-13T08:00:00.000Z",
-          "value": 11.50779092
-        },
-        {
-          "start": "2026-12-13T08:00:00.000Z",
-          "end": "2026-12-13T09:00:00.000Z",
-          "value": 6.904674552
-        },
-        {
-          "start": "2026-12-13T09:00:00.000Z",
-          "end": "2026-12-13T10:00:00.000Z",
-          "value": 9.206232736
-        },
-        {
-          "start": "2026-12-13T10:00:00.000Z",
-          "end": "2026-12-13T11:00:00.000Z",
-          "value": 6.904674552
-        },
-        {
-          "start": "2026-12-13T11:00:00.000Z",
-          "end": "2026-12-13T12:00:00.000Z",
-          "value": 9.206232736
-        },
-        {
-          "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T13:00:00.000Z",
-          "value": 14.960128196000001
-        },
-        {
-          "start": "2026-12-13T13:00:00.000Z",
-          "end": "2026-12-13T14:00:00.000Z",
-          "value": 11.50779092
-        },
-        {
-          "start": "2026-12-13T14:00:00.000Z",
-          "end": "2026-12-13T15:00:00.000Z",
-          "value": 14.960128196000001
-        },
-        {
-          "start": "2026-12-13T15:00:00.000Z",
-          "end": "2026-12-13T16:00:00.000Z",
-          "value": 13.809349104
-        },
-        {
-          "start": "2026-12-13T16:00:00.000Z",
-          "end": "2026-12-13T17:00:00.000Z",
-          "value": 16.110907288
-        },
-        {
-          "start": "2026-12-13T17:00:00.000Z",
-          "end": "2026-12-13T18:00:00.000Z",
-          "value": 17.26168638
-        },
-        {
-          "start": "2026-12-13T18:00:00.000Z",
-          "end": "2026-12-13T19:00:00.000Z",
-          "value": 18.412465472
-        },
-        {
-          "start": "2026-12-13T19:00:00.000Z",
-          "end": "2026-12-13T20:00:00.000Z",
-          "value": 16.110907288
-        },
-        {
-          "start": "2026-12-13T20:00:00.000Z",
-          "end": "2026-12-13T21:00:00.000Z",
-          "value": 17.26168638
-        },
-        {
-          "start": "2026-12-13T21:00:00.000Z",
-          "end": "2026-12-13T22:00:00.000Z",
-          "value": 19.563244564
-        },
-        {
-          "start": "2026-12-13T22:00:00.000Z",
-          "end": "2026-12-13T23:00:00.000Z",
-          "value": 23.01558184
-        },
-        {
-          "start": "2026-12-13T23:00:00.000Z",
-          "end": "2026-12-14T01:00:00.000Z",
-          "value": 17.26168638
-        },
-        {
-          "start": "2026-12-14T01:00:00.000Z",
-          "end": "2026-12-14T02:00:00.000Z",
-          "value": 13.809349104
-        },
-        {
-          "start": "2026-12-14T02:00:00.000Z",
-          "end": "2026-12-14T03:00:00.000Z",
-          "value": 16.110907288
-        },
-        {
-          "start": "2026-12-14T03:00:00.000Z",
-          "end": "2026-12-14T04:00:00.000Z",
-          "value": 10.357011828
-        },
-        {
-          "start": "2026-12-14T04:00:00.000Z",
-          "end": "2026-12-14T05:00:00.000Z",
-          "value": 14.960128196000001
-        },
-        {
-          "start": "2026-12-14T05:00:00.000Z",
-          "end": "2026-12-14T06:00:00.000Z",
-          "value": 10.357011828
-        },
-        {
-          "start": "2026-12-14T06:00:00.000Z",
-          "end": "2026-12-14T07:00:00.000Z",
-          "value": 9.206232736
-        },
-        {
-          "start": "2026-12-14T07:00:00.000Z",
-          "end": "2026-12-14T08:00:00.000Z",
-          "value": 8.055453644
-        },
-        {
-          "start": "2026-12-14T08:00:00.000Z",
-          "end": "2026-12-14T09:00:00.000Z",
-          "value": 9.206232736
-        },
-        {
-          "start": "2026-12-14T09:00:00.000Z",
-          "end": "2026-12-14T10:00:00.000Z",
-          "value": 11.50779092
-        },
-        {
-          "start": "2026-12-14T10:00:00.000Z",
-          "end": "2026-12-14T11:00:00.000Z",
-          "value": 12.658570012
-        },
-        {
-          "start": "2026-12-14T11:00:00.000Z",
-          "end": "2026-12-14T12:00:00.000Z",
-          "value": 11.50779092
-        },
-        {
-          "start": "2026-12-14T12:00:00.000Z",
-          "end": "2026-12-14T13:00:00.000Z",
-          "value": 12.658570012
-        },
-        {
-          "start": "2026-12-14T13:00:00.000Z",
-          "end": "2026-12-14T18:00:00.000Z",
-          "value": 16.110907288
-        },
-        {
-          "start": "2026-12-14T18:00:00.000Z",
-          "end": "2026-12-14T19:00:00.000Z",
-          "value": 10.357011828
-        },
-        {
-          "start": "2026-12-14T19:00:00.000Z",
-          "end": "2026-12-14T20:00:00.000Z",
-          "value": 16.110907288
-        },
-        {
-          "start": "2026-12-14T20:00:00.000Z",
-          "end": "2026-12-14T22:00:00.000Z",
-          "value": 17.26168638
-        },
-        {
-          "start": "2026-12-14T22:00:00.000Z",
-          "end": "2026-12-14T23:00:00.000Z",
-          "value": 14.960128196000001
-        },
-        {
-          "start": "2026-12-14T23:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 12.658570012
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T01:00:00.000Z",
-          "value": 11.50779092
-        },
-        {
-          "start": "2026-12-15T01:00:00.000Z",
-          "end": "2026-12-15T02:00:00.000Z",
-          "value": 12.658570012
-        },
-        {
-          "start": "2026-12-15T02:00:00.000Z",
-          "end": "2026-12-15T03:00:00.000Z",
-          "value": 13.809349104
-        }
-      ],
-      "temperature": [
-        {
-          "start": "2026-12-12T19:00:00.000Z",
-          "end": "2026-12-12T22:00:00.000Z",
-          "value": 66
-        },
-        {
-          "start": "2026-12-12T22:00:00.000Z",
-          "end": "2026-12-12T23:00:00.000Z",
-          "value": 67
-        },
-        {
-          "start": "2026-12-12T23:00:00.000Z",
-          "end": "2026-12-13T00:00:00.000Z",
-          "value": 66
-        },
-        {
-          "start": "2026-12-13T00:00:00.000Z",
-          "end": "2026-12-13T01:00:00.000Z",
-          "value": 64
-        },
-        {
-          "start": "2026-12-13T01:00:00.000Z",
-          "end": "2026-12-13T02:00:00.000Z",
-          "value": 63
-        },
-        {
-          "start": "2026-12-13T02:00:00.000Z",
-          "end": "2026-12-13T03:00:00.000Z",
-          "value": 59
-        },
-        {
-          "start": "2026-12-13T03:00:00.000Z",
-          "end": "2026-12-13T05:00:00.000Z",
-          "value": 58
-        },
-        {
-          "start": "2026-12-13T05:00:00.000Z",
-          "end": "2026-12-13T06:00:00.000Z",
-          "value": 56
-        },
-        {
-          "start": "2026-12-13T06:00:00.000Z",
-          "end": "2026-12-13T07:00:00.000Z",
-          "value": 55
-        },
-        {
-          "start": "2026-12-13T07:00:00.000Z",
-          "end": "2026-12-13T08:00:00.000Z",
-          "value": 54
-        },
-        {
-          "start": "2026-12-13T08:00:00.000Z",
-          "end": "2026-12-13T09:00:00.000Z",
-          "value": 53
-        },
-        {
-          "start": "2026-12-13T09:00:00.000Z",
-          "end": "2026-12-13T10:00:00.000Z",
-          "value": 52
-        },
-        {
-          "start": "2026-12-13T10:00:00.000Z",
-          "end": "2026-12-13T11:00:00.000Z",
-          "value": 51
-        },
-        {
-          "start": "2026-12-13T11:00:00.000Z",
-          "end": "2026-12-13T12:00:00.000Z",
-          "value": 49
-        },
-        {
-          "start": "2026-12-13T12:00:00.000Z",
-          "end": "2026-12-13T14:00:00.000Z",
-          "value": 48
-        },
-        {
-          "start": "2026-12-13T14:00:00.000Z",
-          "end": "2026-12-13T16:00:00.000Z",
-          "value": 46
-        },
-        {
-          "start": "2026-12-13T16:00:00.000Z",
-          "end": "2026-12-13T17:00:00.000Z",
-          "value": 49
-        },
-        {
-          "start": "2026-12-13T17:00:00.000Z",
-          "end": "2026-12-13T18:00:00.000Z",
-          "value": 53
-        },
-        {
-          "start": "2026-12-13T18:00:00.000Z",
-          "end": "2026-12-13T19:00:00.000Z",
-          "value": 57
-        },
-        {
-          "start": "2026-12-13T19:00:00.000Z",
-          "end": "2026-12-13T20:00:00.000Z",
-          "value": 59
-        },
-        {
-          "start": "2026-12-13T20:00:00.000Z",
-          "end": "2026-12-13T21:00:00.000Z",
-          "value": 61
-        },
-        {
-          "start": "2026-12-13T21:00:00.000Z",
-          "end": "2026-12-14T00:00:00.000Z",
-          "value": 62
-        },
-        {
-          "start": "2026-12-14T00:00:00.000Z",
-          "end": "2026-12-14T01:00:00.000Z",
-          "value": 60
-        },
-        {
-          "start": "2026-12-14T01:00:00.000Z",
-          "end": "2026-12-14T02:00:00.000Z",
-          "value": 58
-        },
-        {
-          "start": "2026-12-14T02:00:00.000Z",
-          "end": "2026-12-14T03:00:00.000Z",
-          "value": 56
-        },
-        {
-          "start": "2026-12-14T03:00:00.000Z",
-          "end": "2026-12-14T04:00:00.000Z",
-          "value": 54
-        },
-        {
-          "start": "2026-12-14T04:00:00.000Z",
-          "end": "2026-12-14T06:00:00.000Z",
-          "value": 53
-        },
-        {
-          "start": "2026-12-14T06:00:00.000Z",
-          "end": "2026-12-14T08:00:00.000Z",
-          "value": 52
-        },
-        {
-          "start": "2026-12-14T08:00:00.000Z",
-          "end": "2026-12-14T15:00:00.000Z",
-          "value": 51
-        },
-        {
-          "start": "2026-12-14T15:00:00.000Z",
-          "end": "2026-12-14T16:00:00.000Z",
-          "value": 52
-        },
-        {
-          "start": "2026-12-14T16:00:00.000Z",
-          "end": "2026-12-14T17:00:00.000Z",
-          "value": 57
-        },
-        {
-          "start": "2026-12-14T17:00:00.000Z",
-          "end": "2026-12-14T18:00:00.000Z",
-          "value": 62
-        },
-        {
-          "start": "2026-12-14T18:00:00.000Z",
-          "end": "2026-12-14T19:00:00.000Z",
-          "value": 67
-        },
-        {
-          "start": "2026-12-14T19:00:00.000Z",
-          "end": "2026-12-14T20:00:00.000Z",
-          "value": 70
-        },
-        {
-          "start": "2026-12-14T20:00:00.000Z",
-          "end": "2026-12-14T23:00:00.000Z",
-          "value": 72
-        },
-        {
-          "start": "2026-12-14T23:00:00.000Z",
-          "end": "2026-12-15T00:00:00.000Z",
-          "value": 71
-        },
-        {
-          "start": "2026-12-15T00:00:00.000Z",
-          "end": "2026-12-15T01:00:00.000Z",
-          "value": 69
-        },
-        {
-          "start": "2026-12-15T01:00:00.000Z",
-          "end": "2026-12-15T02:00:00.000Z",
-          "value": 67
-        },
-        {
-          "start": "2026-12-15T02:00:00.000Z",
-          "end": "2026-12-15T03:00:00.000Z",
-          "value": 64
         }
       ],
       "quantitativePrecipitation": [
@@ -5680,6 +5479,25 @@
           }
         },
         {
+          "id": "us7000u5wg",
+          "geometry": {
+            "coordinates": [
+              148.7497,
+              -59.016,
+              10
+            ]
+          },
+          "properties": {
+            "mag": 4.5,
+            "place": "west of Macquarie Island",
+            "time": 1797094068492,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wg",
+            "title": "M 4.5 - west of Macquarie Island",
+            "alert": null,
+            "tsunami": 0
+          }
+        },
+        {
           "id": "us7000u5vs",
           "geometry": {
             "coordinates": [
@@ -6042,89 +5860,540 @@
         }
       ]
     },
+    "GET https://api.weather.gov/alerts/active?zone=CAZ061": {
+      "@context": {
+        "@version": "1.1"
+      },
+      "type": "FeatureCollection",
+      "features": [],
+      "title": "Current watches, warnings, and advisories for Coachella Valley (CAZ061) CA",
+      "updated": "2026-12-12T20:28:01+00:00"
+    },
+    "GET https://api.weather.gov/alerts/active?zone=CAZ065": {
+      "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+          "@version": "1.1",
+          "wx": "https://api.weather.gov/ontology#",
+          "@vocab": "https://api.weather.gov/ontology#"
+        }
+      ],
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.007.1",
+          "type": "Feature",
+          "geometry": null,
+          "properties": {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.007.1",
+            "@type": "wx:Alert",
+            "id": "urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.007.1",
+            "areaDesc": "San Gorgonio Pass Near Banning",
+            "geocode": {
+              "SAME": [
+                "006065"
+              ],
+              "UGC": [
+                "CAZ065"
+              ]
+            },
+            "affectedZones": [
+              "https://api.weather.gov/zones/forecast/CAZ065"
+            ],
+            "references": [
+              {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.007.1",
+                "identifier": "urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.007.1",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "sent": "2026-12-12T05:14:00-08:00"
+              },
+              {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.007.1",
+                "identifier": "urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.007.1",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "sent": "2026-12-12T00:18:00-08:00"
+              }
+            ],
+            "sent": "2026-12-12T12:20:00-08:00",
+            "effective": "2026-12-12T12:20:00-08:00",
+            "onset": "2026-12-12T16:00:00-08:00",
+            "expires": "2026-12-12T22:30:00-08:00",
+            "ends": "2026-12-14T12:00:00-08:00",
+            "status": "Actual",
+            "messageType": "Update",
+            "category": "Met",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "event": "Wind Advisory",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "senderName": "NWS San Diego CA",
+            "headline": "Wind Advisory issued December 12 at 12:20PM PST until December 14 at 12:00PM PST by NWS San Diego CA",
+            "description": "* WHAT...Northeast winds 20 to 30 mph with gusts 40 to 50 mph\nexpected through the pass and into the Inland Empire.\n\n* WHERE...San Gorgonio Pass near Banning.\n\n* WHEN...From 4 PM this afternoon to noon PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Use\ncaution if driving high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds are expected tonight into\nSunday morning.",
+            "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
+            "response": "Execute",
+            "note": null,
+            "parameters": {
+              "AWIPSidentifier": [
+                "NPWSGX"
+              ],
+              "WMOidentifier": [
+                "WWUS76 KSGX 122020"
+              ],
+              "NWSheadline": [
+                "WIND ADVISORY REMAINS IN EFFECT FROM 4 PM THIS AFTERNOON TO NOON PST MONDAY"
+              ],
+              "BLOCKCHANNEL": [
+                "EAS",
+                "NWEM",
+                "CMAS"
+              ],
+              "VTEC": [
+                "/O.CON.KSGX.WI.Y.0030.261213T0000Z-261214T2000Z/"
+              ],
+              "eventEndingTime": [
+                "2026-12-14T12:00:00-08:00"
+              ],
+              "expiredReferences": [
+                "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d5bd8aaa5a4c7abdd0e2fc81b120ebd621afd02e.007.1,2026-12-11T11:06:00-08:00"
+              ]
+            },
+            "scope": "Public",
+            "code": "IPAWSv1.0",
+            "language": "en-US",
+            "web": "http://www.weather.gov",
+            "eventCode": {
+              "SAME": [
+                "NWS"
+              ],
+              "NationalWeatherService": [
+                "WIY"
+              ]
+            }
+          }
+        }
+      ],
+      "title": "Current watches, warnings, and advisories for San Gorgonio Pass Near Banning (CAZ065) CA",
+      "updated": "2026-12-12T20:28:01+00:00"
+    },
+    "GET https://api.weather.gov/alerts/active?zone=CAZ525": {
+      "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+          "@version": "1.1",
+          "wx": "https://api.weather.gov/ontology#",
+          "@vocab": "https://api.weather.gov/ontology#"
+        }
+      ],
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5c75be4b24a0a8433fb651ab74aec16258249b4.002.1",
+          "type": "Feature",
+          "geometry": null,
+          "properties": {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5c75be4b24a0a8433fb651ab74aec16258249b4.002.1",
+            "@type": "wx:Alert",
+            "id": "urn:oid:2.49.0.1.840.0.d5c75be4b24a0a8433fb651ab74aec16258249b4.002.1",
+            "areaDesc": "Morongo Basin",
+            "geocode": {
+              "SAME": [
+                "006071"
+              ],
+              "UGC": [
+                "CAZ525"
+              ]
+            },
+            "affectedZones": [
+              "https://api.weather.gov/zones/forecast/CAZ525"
+            ],
+            "references": [],
+            "sent": "2026-12-12T11:35:00-08:00",
+            "effective": "2026-12-12T11:35:00-08:00",
+            "onset": "2026-12-12T22:00:00-08:00",
+            "expires": "2026-12-12T16:00:00-08:00",
+            "ends": "2026-12-13T10:00:00-08:00",
+            "status": "Actual",
+            "messageType": "Alert",
+            "category": "Met",
+            "severity": "Severe",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "event": "Freeze Warning",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "senderName": "NWS Las Vegas NV",
+            "headline": "Freeze Warning issued December 12 at 11:35AM PST until December 13 at 10:00AM PST by NWS Las Vegas NV",
+            "description": "* WHAT...Sub-freezing temperatures as low as 31 expected.\n\n* WHERE...Morongo Basin.\n\n* WHEN...From 10 PM this evening to 10 AM PST Sunday.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.",
+            "instruction": "Take steps now to protect tender plants from the cold.",
+            "response": "Execute",
+            "note": null,
+            "parameters": {
+              "AWIPSidentifier": [
+                "NPWVEF"
+              ],
+              "WMOidentifier": [
+                "WWUS75 KVEF 121935"
+              ],
+              "NWSheadline": [
+                "FREEZE WARNING IN EFFECT FROM 10 PM THIS EVENING TO 10 AM PST SUNDAY"
+              ],
+              "BLOCKCHANNEL": [
+                "EAS",
+                "NWEM",
+                "CMAS"
+              ],
+              "VTEC": [
+                "/O.NEW.KVEF.FZ.W.0004.261213T0600Z-261213T1800Z/"
+              ],
+              "eventEndingTime": [
+                "2026-12-13T10:00:00-08:00"
+              ]
+            },
+            "scope": "Public",
+            "code": "IPAWSv1.0",
+            "language": "en-US",
+            "web": "http://www.weather.gov",
+            "eventCode": {
+              "SAME": [
+                "NWS"
+              ],
+              "NationalWeatherService": [
+                "FZW"
+              ]
+            }
+          }
+        }
+      ],
+      "title": "Current watches, warnings, and advisories for Morongo Basin (CAZ525) CA",
+      "updated": "2026-12-12T20:28:01+00:00"
+    },
     "GET https://incidents.fire.ca.gov/umbraco/api/IncidentApi/List?inactive=false": [],
-    "tavily Yucca Valley San Bernardino County road closure evacuation power shutoff wildfire flooding {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
-      "query": "Yucca Valley San Bernardino County road closure evacuation power shutoff wildfire flooding",
-      "responseTime": 5.88,
+    "tavily City of Yucca Valley San Bernardino County California official website {\"searchDepth\":\"basic\",\"maxResults\":8}": {
+      "query": "City of Yucca Valley San Bernardino County California official website",
+      "responseTime": 0.01,
       "images": [],
       "results": [
         {
-          "title": "National Weather Service",
-          "url": "https://forecast.weather.gov/product.php?site=LBF&issuedby=SGX&product=NPW&format=CI&version=5&glossary=1",
-          "content": "Issued by NWS San Diego, CA\n```\n* WHAT...Northeast winds 20 to 30 mph with gusts to 60 mph.\n\n* WHERE...Orange County Inland Areas, San Bernardino County\n  Mountains, San Bernardino and Riverside County Valleys-The Inland\n  Empire, San Gorgonio Pass near Banning, and Santa Ana Mountains and\n  Foothills.\n\n* WHEN...Until 4 PM PST Wednesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\n  limbs could be blown down and a few power outages may result.\n\nPRECAUTIONARY/PREPAREDNESS ACTIONS...\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\n&&\n\n$$",
-          "rawContent": "![National Oceanic and Atmospheric Administration](https://forecast.weather.gov/build/images/header/noaa.d87e0251.png) ![National Weather Service](https://forecast.weather.gov/build/images/header/nws.4e6585d8.png) ![United States Department of Commerce](https://forecast.weather.gov/build/images/header/doc.b38ba91a.png)\n\nNon-Precipitation Warnings / Watches / Advisories  \nIssued by NWS San Diego, CA\n\n```\n726\nWWUS76 KSGX 080516\nNPWSGX\n\nURGENT - WEATHER MESSAGE\nNational Weather Service San Diego \n```\n\nIssued by NWS San Diego, CA\n\n```\n726\nWWUS76 KSGX 080516\nNPWSGX\n\nURGENT - WEATHER MESSAGE\nNational Weather Service San Diego CA\n916 PM PST Mon Dec 7 2026\n\nCAZ048-055-057-065-554-081200-\n/O.CON.KSGX.WI.Y.0029.000000T0000Z-261210T0000Z/\nSan Bernardino and Riverside County Valleys-The Inland Empire-San\nBernardino County Mountains-Santa Ana Mountains and Foothills-San\nGorgonio Pass near Banning-Orange County Inland Areas-\nIncluding the cities of Orange, Garden Grove, Ontario, Irvine,\nFullerton, Crestline, Mission Viejo, Running Springs, Fontana,\nRiverside, Corona, San Bernardino, Anaheim, Moreno Valley,\nWrightwood, Rancho Cucamonga, Big Bear Lake, Lake Arrowhead, Big Bear\nCity, and Santa Ana\n916 PM PST Mon Dec 7 2026\n\n...WIND ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST WEDNESDAY...\n\n* WHAT...Northeast winds 20 to 30 mph with gusts to 60 mph.\n\n* WHERE...Orange County Inland Areas, San Bernardino County\n  Mountains, San Bernardino and Riverside County Valleys-The Inland\n  Empire, San Gorgonio Pass near Banning, and Santa Ana Mountains and\n  Foothills.\n\n* WHEN...Until 4 PM PST Wednesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\n  limbs could be blown down and a few power outages may result.\n\nPRECAUTIONARY/PREPAREDNESS ACTIONS...\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\n&&\n\n$$\n\nCAZ056-058-081200-\n/O.CON.KSGX.WI.Y.0029.000000T0000Z-261210T0000Z/\nRiverside County Mountains-San Diego County Mountains-\nIncluding the cities of Pine Valley, Idyllwild-Pine Cove, and\nJulian\n916 PM PST Mon Dec 7 2026\n\n...WIND ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST WEDNESDAY...\n\n* WHAT...Northeast winds 20 to 30 mph with gusts to 55 mph.\n\n* WHERE...Riverside County Mountains and San Diego County Mountains.\n\n* WHEN...Until 4 PM PST Wednesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\n  limbs could be blown down and a few power outages may result.\n\nPRECAUTIONARY/PREPAREDNESS ACTIONS...\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\n&&\n\n$$\n\n17\n\n\n```",
-          "score": 0.25776508,
-          "publishedDate": "Tue, 08 Dec 2026 13:00:00 GMT",
-          "id": "1e8cf6-00",
+          "title": "Yucca Valley CA - Town hall, mayor, stats, schools, attractions, and more",
+          "url": "https://www.citydirectory.us/town-yucca-valley.html",
+          "content": "# Town of Yucca Valley, California\n## Information on Yucca Valley, San Bernardino County\nLocation markerYucca Valley is a town in San Bernardino County, California, with a population of 21,738 residents. Yucca Valley Town Hall is located at 57090 Twentynine Palms Highway, Yucca Valley CA 92284 and can be reached at (760) 369-7207. Mayor: Robert Lombardo. ZIP codes: 92284, 92286. Official website: yucca-valley.org/.\n\n👉 You can report any outdated contact information here [...] \n\n## Yucca Valley Town HALL, San Bernardino County\nYucca Valley Town Hall's addressYucca Valley Yucca Valley Municipal Building  \n57090 Twentynine Palms Highway  \nYucca Valley CA 92284  \nUnited States\n\nPhone number of Yucca Valley Town Hall+1 760-369-7207\n\nYucca Valley, CA emailNot available\n\nYucca Valley official websiteyucca-valley.org/\n\nMayor of Yucca ValleyRobert Lombardo\n\nSan Bernardino County, California: Vital Records Yucca Valley vital records [...] \n## Yucca Valley administrative division\n| Country | United States |\n|---|---|\n| State | California |\n| County | San Bernardino - other counties in California |",
+          "rawContent": null,
+          "score": 0.7776378,
+          "id": "8a7f20-00",
           "images": []
         },
         {
-          "title": "Wind Advisory issued December 8 at 4:57AM PST until December 9 at 4:00PM PST by NWS San Diego CA - KESQ",
-          "url": "https://kesq.com/weather/alerts-weather/2026/12/08/wind-advisory-issued-december-8-at-457am-pst-until-december-9-at-400pm-pst-by-nws-san-diego-ca",
-          "content": "# Wind Advisory issued December 8 at 4:57AM PST until December 9 at 4:00PM PST by NWS San Diego CA\n\\ WHAT…Northeast winds 25 to 35 mph with gusts to 45 mph. Isolated  \ngusts to 65 mph.\n\n\\ WHERE…Orange County Inland Areas, San Bernardino County  \nMountains, San Bernardino and Riverside County Valleys-The Inland  \nEmpire, San Gorgonio Pass near Banning, and Santa Ana Mountains and  \nFoothills.\n\n\\ WHEN…Until 4 PM PST Wednesday.\n\n\\ IMPACTS…Gusty winds will blow around unsecured objects. Tree  \nlimbs could be blown down and a few power outages may result.  \nWinds this strong can make driving difficult, especially for high  \nprofile vehicles. Use extra caution.",
-          "rawContent": "# Wind Advisory issued December 8 at 4:57AM PST until December 9 at 4:00PM PST by NWS San Diego CA\n\n\\* WHAT…Northeast winds 25 to 35 mph with gusts to 45 mph. Isolated  \ngusts to 65 mph.\n\n\\* WHERE…Orange County Inland Areas, San Bernardino County  \nMountains, San Bernardino and Riverside County Valleys-The Inland  \nEmpire, San Gorgonio Pass near Banning, and Santa Ana Mountains and  \nFoothills.\n\n\\* WHEN…Until 4 PM PST Wednesday.\n\n\\* IMPACTS…Gusty winds will blow around unsecured objects. Tree  \nlimbs could be blown down and a few power outages may result.  \nWinds this strong can make driving difficult, especially for high  \nprofile vehicles. Use extra caution.",
-          "score": 0.24520240545419397,
-          "publishedDate": "Tue, 08 Dec 2026 12:57:00 GMT",
-          "id": "a927ea-01",
+          "title": "Yucca Valley, San Bernardino, California, United States - City, Town and Village of the world",
+          "url": "https://en.db-city.com/United-States--California--San-Bernardino--Yucca-Valley",
+          "content": "# Information\nFind all the information of Yucca Valley or click on the section of your choice in the left menu.\n| Country | United States |\n|---|---|\n| State | California |\n| County | San Bernardino | [...] \n\n# Yucca Valley Administration\n| Yucca Valley Code (FIPS) | 0687056 |\n|---|---|\n| Yucca Valley Post code | 92284 |\n| Yucca Valley Mayor | Dawn Rowe | [...] \n\n# Yucca Valley Contact info\nWant to contact the Administration of Yucca Valley? Here are all the details of Yucca Valley available below.\n\nYucca Valley Postal address57090 Twentynine Palms Highway\n\nYucca Valley CA 92284\n\nUnited States\n\nYucca Valley Phone number()760) 369-7207International: +1 760-369-7207\n\nYucca Valley Email addressNot available\n\nYucca Valley Websitewww.yucca-valley.org \n\nOther informationCities and Towns in the United States : Yucca Valley",
+          "rawContent": null,
+          "score": 0.7474317,
+          "id": "223531-01",
           "images": []
         },
         {
-          "title": "Large Hesperia sinkhole continues to grow, raising safety concerns among residents - ABC7 Los Angeles",
-          "url": "https://abc7.com/story/large-hesperia-sinkhole-continues-grow-raising-safety-concerns-among-residents/20119082",
-          "content": "# Large Hesperia sinkhole continues to grow, raising safety concerns among residents\n## Top Stories\nHowever, the significant storm system that impacted the region on Dec. 1, 2026, overwhelmed and washed away many of the interim protective measures, further highlighting the need for a permanent repair solution.\n\nSince the initial washout, the city has budgeted for the necessary repairs and completed the competitive bidding process for the roadway restoration project.\n\nThe roadway construction contract is scheduled for City Council consideration on Dec. 15, 2026, with a recommended award amount not to exceed $637,000.\n\nIn addition, because the affected area includes a County of San Bernardino Flood Control District channel, the city is coordinating closely with the county to secure funding and complete repairs to the adjacent stormwater infrastructure. [...] \n## Related Topics\n- HESPERIA\n- SAN BERNARDINO COUNTY\n- SINKHOLE\n- ROAD SAFETY\n- SAFETY\n- ROAD REPAIR\n- ROAD CLOSURE\n- RAIN\n- STORM",
-          "rawContent": "[![](https://cdn.abcotvs.net/abcotv/assets/news/global/images/feature-header/kabc-lg.svg)![](https://cdn.abcotvs.net/abcotv/assets/news/global/images/feature-header/kabc-sm.svg)](https://abc7.com/)\n\n[24/7 Live](https://abc7.com/watch/live/)[Los Angeles](https://abc7.com/los-angeles/)[Orange County](https://abc7.com/orange-county/)[Inland Empire](https://abc7.com/inland-empire/)[Ventura County](https://abc7.com/ventura-county/)[California](https://abc7.com/california/)\n\n[](#)\n\n[](https://abc7.com/weather/)\n\n[]()\n\n# Large Hesperia sinkhole continues to grow, raising safety concerns among residents\n\nResidents say the sinkhole has become a dangerous playground for area children.\n\n![Large Hesperia sinkhole continues to grow, raising safety concerns](https://cdn.abcotvs.com/dip/images/20123351_120526-kabc-hesperia-sinkhole-tn-img.jpg)\n\nA large sinkhole in Hesperia continues to expand nearly a year after it first appeared, prompting safety concerns from nearby residents.\n\n![Mónica De Anda Image](https://cdn.abcotvs.com/dip/images/15441634_monicadeanda_160x200.jpg)\n\nBy[Mónica De Anda](https://abc7.com/about/newsteam/monica-de-anda) ![KABC logo](https://cdn.abcotvs.net/abcotv/static/common/origins/origin-kabc.png)\n\nSunday, December 6, 2026 3:25AM\n\nShare\n\nFollow ABC7 on Google\n\nHESPERIA, Calif. (KABC) -- A large sinkhole at the corner of Cedar Street and Bandicoot Trail in Hesperia continues to expand nearly a year after it first appeared, prompting safety concerns from nearby residents.\n\n“It’s the size of the Grand Canyon to me,” said resident Joel Gooden.\n\nGooden said the sinkhole first formed after a rainstorm in December 2025 and has grown significantly since then.\n\n“That thing can cave in any time,” Gooden said. “It bothers the whole neighborhood; it really do.”\n\nAccording to Gooden, the sinkhole was “less than half” its current size when it first appeared. He described the area as a growing danger zone, citing uneven pavement, rocks, unstable ground and visible gas lines.\n\nThe situation worsened following this week’s powerful storm, when the sidewalk buckled, causing the sinkhole to become even larger. Concerns have also grown over children who have been playing around the area.\n\n“My biggest concern is that somebody’s going to get hurt,” Gooden said.\n\nIn a statement, the City of Hesperia said, “This intersection has been closed since Dec. 25, 2025, when an approximately 1,000-year storm event caused significant flood damage and washed out the roadway. \n\nIn 2026, in preparation for El Niño storms, the city installed riprap and other temporary stabilization measures to buttress the area and prevent further erosion, while permanent roadway and flood control improvements were being designed and funded. \n\n## Top Stories\n\n[![](https://cdn.abcotvs.com/dip/images/20123244_120526-kabc-lightning-mcqueen-pursuit-tn-img.jpg?w=992)  \n\\\n**Police chase with stolen 'Lightning McQueen' ends in crash into Costa Mesa apartment**](https://abc7.com/story/police-chase-stolen-lightning-mcqueen-dodge-charger-ends-crash-costa-mesa-apartment/20123207/)\n\n[![](https://cdn.abcotvs.com/dip/images/20123899_120526-kabc-lapd-struck-ped-tn-img.jpg?w=992)  \n\\\n**Newly released video shows moment woman was hit and killed by LAPD cruiser in Van Nuys**](https://abc7.com/story/newly-released-video-shows-moment-pedestrian-was-hit-killed-los-angeles-police-sergeant-van-nuys/20123861/)\n\n[![](https://cdn.abcotvs.com/dip/images/20126163_87bfa2b0-725c-453e-a22b-e77279f3d534.jpg?w=992)  \n\\\n**LAFD firefighter arrested for alleged kidnapping to commit rape, held on $2 million bail, police say**](https://abc7.com/post/lafd-member-placed-leave-arrest-los-angeles-police-fire-department-says/20126160/)\n\nHowever, the significant storm system that impacted the region on Dec. 1, 2026, overwhelmed and washed away many of the interim protective measures, further highlighting the need for a permanent repair solution.\n\nSince the initial washout, the city has budgeted for the necessary repa\n\n[trimmed in recording]",
-          "score": 0.23482596459228294,
-          "publishedDate": "Sun, 06 Dec 2026 03:21:39 GMT",
-          "id": "5e81ec-02",
+          "title": "Yucca Valley, California",
+          "url": "https://simple.wikipedia.org/wiki/Yucca_Valley,_California",
+          "content": "# Yucca Valley, California\n- • Total: 21,738\n- • Density: 545.8/sq mi (210.7/km2)\n- Time zone: UTC-8 (Pacific Time Zone)\n- • Summer (DST): UTC-7 (PDT)\n- ZIP codes: 92284–92286\n- Area codes: 442/760\n- FIPS code: 06-87056\n- GNIS feature IDs: 2413524\n- Website: yucca-valley.org\nYucca Valley is a town in San Bernardino County, California. 21,738 people lived here at the 2020 census. It is bordered to the south by the Joshua Tree National Park and to the west by the San Bernardino Mountains.",
+          "rawContent": null,
+          "score": 0.72026986,
+          "id": "c6a7bc-02",
           "images": []
         },
         {
-          "title": "Margaret-Ann Schott Comments - Traffic, evacuation and seismic issues",
-          "url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=273990",
-          "content": "# DOCKETED\n## Traffic, evacuation and seismic issues\n02) I am writing as a nearby resident to urge the California Energy Commission to reject the proposed 200-megawatt Seahawk Battery Energy Storage System at 90 Minto Road. Placing a massive lithium-ion battery facility in a flood-prone, seismically active rural pocket with severely limited road access puts surrounding neighborhoodsâ€”including Diamond Estates, Amador, and Schapiro Knollsâ€”in an untenable position during an emergency. Evacuation Bottlenecks and Trapped Neighborhoods. On the afternoon of Friday, December 4th, I was attempting to go to a Dr.'s appointment at the PAMF medical offices at 550 South Green Valley Road. I say \"attempting\" because PG&E (or one of [...] their subcontractors) had the road all but closed at Minto Road. There were cars backed up to Mesa Verde. Looking down Minto, there appeared to be two bucket trucks working on the transmission lines. Total gridlock. Our local road network simply cannot handle a simultaneous emergency response and mass evacuation. 90 Minto Road and the surrounding residential corridors sit inside Santa Cruz Countyâ€™s Evacuation Planning Zone PAJ-E020, where Minto Road dead-ends into a rural pocket bordered by College Lake and agricultural land. If a thermal runaway fire or toxic smoke event occurs, residents have no secondary outlet; everyone is funneled onto Green Valley Road, a two-lane [...] rural artery that already suffers from severe congestion and single-lane construction delays from PG&Eâ€™s substation upgrades. In a worst-case scenarioâ€”especially during winter rains when College Lake floods and low-lying routes like Paulsen Road become impassableâ€”residents would be forced into gridlock on Green Valley Road at the exact same moment heavy fire apparatus are trying to reach the site. Even the designated local shelter at the Santa Cruz County Fairgrounds sits immediately east of College Lake, raising serious questions about whether evacuees would be fleeing directly into the path of a toxic smoke plume. Unresolved Seismic Hazards Siting a high-hazard ",
-          "rawContent": "# DOCKETED\n\n**Docket Number:** 26-OPT-02\n\n**Project Title:** Seahawk Battery Energy Storage System\n\n**TN #:** 273990 Margaret-Ann Schott Comments-Traffic, evacuation and **Document Title:** seismic issues **Description:** N/A\n\n**Filer:** System\n\n**Organization:** Margaret-Ann Schott\n\n**Submitter Role:** Public\n\n**Submission Date:** 12/8/2026 4:50:12 PM\n\n**Docketed Date:** 12/8/2026\n\n*Comment Received From: Margaret-Ann Schott* *Submitted On: 12/8/2026* *Docket Number: 26-OPT-02*\n\n## Traffic, evacuation and seismic issues\n\nTo the California Energy Commission, Re: Public Comment on Seahawk Battery Energy Storage System (Docket No. 26-OPT-\n\n02) I am writing as a nearby resident to urge the California Energy Commission to reject the proposed 200-megawatt Seahawk Battery Energy Storage System at 90 Minto Road. Placing a massive lithium-ion battery facility in a flood-prone, seismically active rural pocket with severely limited road access puts surrounding neighborhoodsâ€”including Diamond Estates, Amador, and Schapiro Knollsâ€”in an untenable position during an emergency. Evacuation Bottlenecks and Trapped Neighborhoods. On the afternoon of Friday, December 4th, I was attempting to go to a Dr.'s appointment at the PAMF medical offices at 550 South Green Valley Road. I say \"attempting\" because PG&E (or one of their subcontractors) had the road all but closed at Minto Road. There were cars backed up to Mesa Verde. Looking down Minto, there appeared to be two bucket trucks working on the transmission lines. Total gridlock. Our local road network simply cannot handle a simultaneous emergency response and mass evacuation. 90 Minto Road and the surrounding residential corridors sit inside Santa Cruz Countyâ€™s Evacuation Planning Zone PAJ-E020, where Minto Road dead-ends into a rural pocket bordered by College Lake and agricultural land. If a thermal runaway fire or toxic smoke event occurs, residents have no secondary outlet; everyone is funneled onto Green Valley Road, a two-lane rural artery that already suffers from severe congestion and single-lane construction delays from PG&Eâ€™s substation upgrades. In a worst-case scenarioâ€”especially during winter rains when College Lake floods and low-lying routes like Paulsen Road become impassableâ€”residents would be forced into gridlock on Green Valley Road at the exact same moment heavy fire apparatus are trying to reach the site. Even the designated local shelter at the Santa Cruz County Fairgrounds sits immediately east of College Lake, raising serious questions about whether evacuees would be fleeing directly into the path of a toxic smoke plume. Unresolved Seismic Hazards Siting a high-hazard battery yard on unstable ground near active fault lines defies basic safety standards. The 90 Minto Road parcel sits directly adjacent to the Zayante-Vergeles Fault and only a few miles from the San Andreas Fault. As CEC staff have already noted in data requests, state building codes place facilities containing hazardous materials in the highest seismic risk categoryâ€”a classification that prohibits construction where there is a known potential for active surface fault rupture. Despite\n\nthis, the applicantâ€™s initial filings left surface-rupture risks unresolved and omitted the fire codeâ€™s earthquake provisions from its hazard analysis.\n\nUnanswered Fire-Response Gaps These evacuation and seismic dangers are compounded by glaring gaps in emergency readiness. The application has not yet locked in final UL 9540A large-scale fire test data for its specific battery enclosures, leaving first responders without verified data on toxic gas release or thermal-runaway behavior. Furthermore, the Pajaro Valley Fire Protection Districtâ€”the actual local agency responsible for 90 Minto Roadâ€”has already flagged on this docket that the developer misidentified its primary fire responder and lacks an active automatic-aid agreement to handle an industrial-scale battery fire.\n\nA community should not be forced\n\n[trimmed in recording]",
-          "score": 0.17004057782206267,
-          "publishedDate": "Wed, 09 Dec 2026 02:00:00 GMT",
-          "id": "24126f-03",
+          "title": "Yucca Valley, San Bernardino, Californie, États-Unis - DB-City : Toutes les infos sur les Pays, Régions, Villes et Villages",
+          "url": "https://fr.db-city.com/%C3%89tats-Unis--Californie--San_Bernardino--Yucca_Valley",
+          "content": "/2. Amérique\n/3. Amérique du Nord\n/4. États-Unis\n/5. Californie\n/6. San Bernardino\n/7. Yucca Valley\n\n# Yucca Valley\n\nLocalisation d'Yucca Valley : Pays États-Unis, État Californie, Comté San Bernardino.  \nInformations disponibles : Adresse postale, Téléphone, Site Internet, Maire, Coordonnées géographiques, Nombre d'habitants, Altitude, Superficie, Météo et Hôtel.\n\n## Information\n\nRetrouvez toutes les informations sur Yucca Valley ou cliquez sur la section de votre choix dans le menu de gauche. [...] \n## Coordonnées d'Yucca Valley\nVous voulez contacter l'administration de Yucca Valley ? Voici toutes les coordonnées de Yucca Valley disponible ci-dessous.\n|  |  |\n| --- | --- |\n| E-Mail d'Yucca Valley | Non disponible |\n| Site Internet d'Yucca Valley | www.yucca-valley.org |\n| Autres informations | Cities and Towns in the United States : Yucca Valley |",
+          "rawContent": null,
+          "score": 0.7134316,
+          "id": "10ab65-03",
           "images": []
         },
         {
-          "title": "SoCal's Highest Mountain Shut Down For The Winter, An Historic First Amid Extreme Hazards | Banning, CA Patch",
-          "url": "https://patch.com/california/banning-beaumont/southern-californias-highest-mountain-undergoes-historic-winter-shutdown",
-          "content": "# SoCal's Highest Mountain Shut Down For The Winter, An Historic First Amid Extreme Hazards\n## The five-month winter closure is a first following years of rescues and fatalities on the mountain.\nThe five-month winter shutdown is a historic first following years of rescues and fatalities on the mountain, especially during the cold-weather months. Long-term closures have occurred for wildfire recovery — most notably the 15-month shutdown from September 2024 to December 2025 following the Bridge Fire — but a continuous five-month blanket winter closure targeting severe weather and search-and-rescue hazards is unprecedented for the more than 10,000-foot-tall peak. [...] \n## Find out what's happening in Banning-Beaumontfor free with the latest updates from Patch.\nSingle-Day Mass Casualties: On Dec. 29, 2025, three hikers — 19-year-old Marcus Casanova, Juan Lopez, 37, and Bayron Garcia, 36 — died in separate incidents on the same day after sliding down icy ravines near Devils Backbone. In a statement, San Bernardino County Sheriff Shannon Dicus said, \"The tragic loss of life on Mt. Baldy and repeated rescue responses highlight how dangerous current conditions are, even for experienced hikers.\"\n\nRescues: In January 2024, a driver swerved to avoid a deer near Mount Baldy and Glendora Ridge roads, plunged 100 feet in her pickup truck with a broken ankle, and survived four nights before a passerby heard her calls for help. [...] Search and Rescue Strains: Local agencies, including the San Bernardino County Sheriff's Department and volunteer mountain rescue teams, have executed well over 100 search-and-rescue operations on Mount Baldy since 2020. Sheriff officials estimated rescue operational costs exceeded $3 million over a five-year period, with rescuers themselves risking grave danger (including volunteer Tim Staples, who died during a 2019 search effort).\n\n### Affected Trails & Access Routes\n\nThe ongoing shutdown restricts public access to the primary hiking corridors leading to and surrounding Mount Baldy:",
-          "rawContent": "###### [Crime & Safety](https://patch.com/california/banning-beaumont/police-fire)\n\n# SoCal's Highest Mountain Shut Down For The Winter, An Historic First Amid Extreme Hazards\n\n## The five-month winter closure is a first following years of rescues and fatalities on the mountain.\n\nMOUNT BALDY, CA — The U.S. Forest Service has issued an emergency order closing major trails, access roads, and surrounding national forest lands across the Mount Baldy region through April 30, 2027, citing severe winter weather conditions and ongoing public safety risks that can lead to death.\n\nThe five-month winter shutdown is a historic first following years of rescues and fatalities on the mountain, especially during the cold-weather months. Long-term closures have occurred for wildfire recovery — most notably the 15-month shutdown from September 2024 to December 2025 following the Bridge Fire — but a continuous five-month blanket winter closure targeting severe weather and search-and-rescue hazards is unprecedented for the more than 10,000-foot-tall peak.\n\nThe order took effect Dec. 1, 2026, within the Mount San Antonio area (Mount Baldy) of the San Gabriel Mountains National Monument. Federal officials warned that ice, heavy snow, high winds, falling rock, and storm-related instability present extreme hazards to visitors attempting to climb Southern California’s highest peak.\n\n## Find out what's happening in Banning-Beaumontfor free with the latest updates from Patch.\n\n[Privacy Policy](https://patch.com/privacy)and\n\n[Terms of Use](https://patch.com/terms).\n\nViolators face severe federal penalties, including fines of up to $5,000 for individuals ($10,000 for organizations), up to six months in jail, or both.\n\n### Years of Tragedies and High-Risk Rescues\n\nThe extended winter closure follows [an escalating cycle of fatal accidents, severe weather rescues, and emergency response strains](https://patch.com/california/banning-beaumont/dramatic-mt-baldy-rescues-spotlight-socals-high-elevation-dangers) on Mount Baldy. Over 23 people have died on the mountain since 2016. Hard-packed ice along high-ridge routes like Devils Backbone has been a primary contributing factor.\n\n## Find out what's happening in Banning-Beaumontfor free with the latest updates from Patch.\n\n[Privacy Policy](https://patch.com/privacy)and\n\n[Terms of Use](https://patch.com/terms).\n\n**High-Profile Incidents:** In January 2023, British actor Julian Sands went missing during a solo trek amidst severe winter storms; [his remains were recovered months later](https://patch.com/california/los-angeles/missing-actor-julian-sands-body-found-near-mount-baldy). Separately, Crystal Paula Gonzalez, \"The Hiking Queen,\" a well-known Southern California hiking influencer who had summited Mount Baldy multiple times, lost her footing on ice in the Baldy Bowl area in January 2023. She fell more than 500 feet down an icy chute. Although medics were hoisted down to her location, [she succumbed to her injuries before she could be transported.](https://www.cbsnews.com/losangeles/news/mother-of-four-falls-more-than-500-feet-to-her-death-at-mt-baldy/) Also, the February 2024 search for 22-year-old solo hiker Lifei Huang of El Monte — who disappeared during a snowstorm on the mountain — ended tragically [when her body was recovered a week later.](https://patch.com/california/banning-beaumont/female-hiker-remains-missing-mt-baldy-avalanche-risk-persists)\n\n**Single-Day Mass Casualties:** On Dec. 29, 2025, three hikers — 19-year-old Marcus Casanova, Juan Lopez, 37, and Bayron Garcia, 36 — [died in separate incidents on the same day after sliding down icy ravines near Devils Backbone](https://patch.com/california/banning-beaumont/police-id-remaining-2-hikers-who-fell-their-death-mount-baldy). In a statement, San Bernardino County Sheriff Shannon Dicus said, \"The tragic loss of life on Mt. Baldy and repeated rescue responses highlight how dangerous current conditions are, even for experienced hikers.\"\n\n**Rescues:** \n\n[trimmed in recording]",
-          "score": 0.146047391656287,
-          "publishedDate": "Mon, 07 Dec 2026 18:42:21 GMT",
-          "id": "9053da-04",
+          "title": "City of Yucca Valley, California in United States of America - City-USA.net",
+          "url": "http://www.city-usa.net/city-usa.net/fr/state-california-city-yucca-valley.html",
+          "content": "# Yucca Valley\n## Informations\nCountry :United States of America\n\nRegion :West\n\nDivision :Pacific\n\nState :California - CA\n\nCounty :San Bernardino County - SA\n\nEstablished :1991\n\nMunicipality :Town\n\nArea code :760\n\nLand area :40 sq mi (104 km²)\n\nElevation :3279 ft\n\nPopulation :16,865\n\nDensity :421.63/sq mi (162.79/km²)\n\nMale :47.56%\n\nFemale :52.44%\n\nLatitude :34.13 - 34° 1' N\n\nLongitude :-116.42 - 116° 3' W\n\nTime :Thursday, February 26, 2026 - 05:59 PM (UTC -8) [...] Contact :Jamie Anderson (City Clerk)\n\nAddress :Town Hall\n\n57090 Twentynine Palms Highway Â\n\nYucca Valley, California 92284\n\nPhone :(760) 369-7207\n\nFax :(760) 369-0626\n\ncode :760\n\nWebsite :\n\nE-mail :\n\nDB-City :Yucca Valley [...] \n## Ancestrie\n## ZIP Code\n\n92284\n\n## In the same County : San Bernardino County\n\nAdelanto - Apple Valley - Barstow - Big Bear - Big Bear City - Big Bear Lake - Big River - Bloomington - Bluewater - Chino - Chino Hills - Colton - Crestline - Fontana - Grand Terrace - Hesperia - Highland - Joshua Tree - Lake Arrowhead - Lenwood - Loma Linda - Mentone - Montclair - Morongo Valley - Mountain View Acres - Muscoy - Needles - Ontario - Rancho Cucamonga - Redlands - Rialto - Running Springs - San Antonio Heights -",
+          "rawContent": null,
+          "score": 0.61941373,
+          "id": "8b997a-04",
+          "images": []
+        },
+        {
+          "title": "Basic Pages | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/services/advanced-components/basic-pages",
+          "content": "# Yucca Valley, CA\n    *   Privacy Policy\n    *   Website Accessibility\n    *   Mosquito and Vector Control\n*   Our Town\n    *   About Us\n    *   Town Council\n        *   Merl Abel\n        *   Jim Schooler\n        *   Jeff Drozd\n        *   Rick Denison\n        *   Robert Lombardo\n    *   Meet your Representatives\n    *   Town Manager\n        *   Economic Development\n        *   Emergency Preparedness\n        *   Town Clerk\n        *   Trash and Recycling\n        *   SB 1383 Organics Recycling [...] *   Town Attorney\n    *   Commissions and Committees\n        *   Planning Commission\n        *   Parks, Rec. & Cultural Commission\n        *   Revenue Measure Oversight Commission\n        *   Youth Commission\n    *   Measures Y and Z\n    *   Departments\n        *   Finance Division\n        *   Human Resources\n        *   Community Development\n        *   Community Services\n        *   Public Safety\n        *   Public Works / Engineering [...] *   Town News\n        *   Community Update Newsletters\n        *   Town News Releases\n    *   Town Calendar\n*   Visiting\n    *   Desert Survival Tips\n    *   Maps\n    *   Museum\n*   Business\n    *   Building Permits\n    *   Registering a Business\n    *   Short-Term Vacation Rental\n    *   Development Code\n    *   Request for Proposal (RFP)\n    *   Yucca Valley Chamber of Commerce\n    *   Trash and Recycling\n*   I Want To...",
+          "rawContent": null,
+          "score": 0.61687815,
+          "id": "8ff141-05",
+          "images": []
+        },
+        {
+          "title": "Utilities | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/services/utilities",
+          "content": "&lt;div class=\"noscript\\_alert\"&gt;&lt;span&gt;Please enable JavaScript in your browser for a better user experience.&lt;/span&gt;&lt;/div&gt; Yucca Valley, CA Home Menu Contact Us Sales Tax Sharing (AB 2854) Employment Search CLOSE Go Home Services A to Z Services Utilities Trash and Recycling Facility Rental FAQs Public Safety Senior Services Report an Issue PDF Downloads Privacy Policy Website Accessibility Mosquito and Vector Control Our Town About Us Town Council Merl Abel Jim Schooler [...] Jeff Drozd Rick Denison Robert Lombardo Meet your Representatives Town Manager Economic Development Emergency Preparedness Town Clerk Trash and Recycling SB 1383 Organics Recycling Community Engagement & Homeless Services Town Attorney Commissions and Committees Planning Commission Parks, Rec. & Cultural Commission Revenue Measure Oversight Commission Youth Commission Measures Y and Z Departments Finance Division Human Resources Community Development Community Services Public [...] Permit Sign/Mural Permit Spay and Neuter Voucher Town Job Transportation Permit Find Animal Shelter Hi-Desert Nature Museum Meeting and Agendas Municipal Code My Town Council Representative Parks and Facilities Public Records Senior Services Voting District Map Zoning Information Learn More About Bidding on Town Projects Measures Y and Z Preparing for a Disaster Renting a Meeting Room Starting a Business Trash and Recycling Voting Districts Pay for Business Registration Dog License Facility",
+          "rawContent": null,
+          "score": 0.59455127,
+          "id": "cf0af8-06",
+          "images": []
+        },
+        {
+          "title": "Our Town | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town",
+          "content": "# Yucca Valley, CA\nHome\n\nMenu\n\n# Our Town\n\n## Come Home to Yucca Valley\n\nYucca Valley lies in the Little San Bernardino Mountains at an elevation of 3,300 feet. Crisp air, starry skies and the incomparable beauty of the high desert help to create its unique charm and friendly atmosphere.\n\nYucca Valley is conveniently situated on CA State Highway 62, intersected by State Highway 247 and easily accessible to all of Southern California.",
+          "rawContent": null,
+          "score": 0.59331477,
+          "id": "0566cf-07",
           "images": []
         }
       ],
       "answer": null,
-      "requestId": "78a5ce39-a925-4b62-a7c8-a796bcaf6c7f"
+      "requestId": "0b278478-4412-4ebb-a583-98a4643f8550"
     },
-    "tavily high winds San Bernardino County power shutoff road closure evacuation {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
-      "query": "high winds San Bernardino County power shutoff road closure evacuation",
-      "responseTime": 12.15,
+    "tavily City of Yucca Valley California city government {\"searchDepth\":\"basic\",\"maxResults\":8,\"includeDomains\":[\"*.gov\",\"*.ca.us\",\"*.org\",\"*.net\"]}": {
+      "query": "City of Yucca Valley California city government",
+      "responseTime": 0.01,
       "images": [],
       "results": [
         {
-          "title": "CNRFC - Location Photographs",
-          "url": "https://www.cnrfc.noaa.gov/rfc_photo.php?id=TIMC1&photo=downstream&mobile=1",
-          "content": "|  |\n| --- |\n| SAN TIMOTEO CREEK - LOMA LINDA (TIMC1) |\n| Latitude:  34.06º N | Longitude:  117.27º W | Elevation:  1010 Feet |\n| Location: San Bernardino County in California |\n| River Group: Southern California | [...] \n|  |  |\n| --- | --- |\n| Forecast Issued: | Dec 12 2026 at 8:44 AM PST |\n Next Issuance: | Dec 13 2026 at 9:00 AM PST | [...] Action: N/A | Minor Flood: N/A | Moderate Flood: N/A | Major Flood: N/A",
-          "rawContent": " \n\n|  |\n| --- |\n| SAN TIMOTEO CREEK - LOMA LINDA (TIMC1) |\n| *Latitude:  34.06º N* | *Longitude:  117.27º W* | *Elevation:  1010 Feet* |\n| *Location: San Bernardino County in California* |\n| *River Group: Southern California* |\n\n|  |  |\n| --- | --- |\n| Forecast Issued: | Dec 12 2026 at 8:44 AM PST |\n Next Issuance: | Dec 13 2026 at 9:00 AM PST |\n\n  \n\n|  |  |  |  |\n| --- | --- | --- | --- |\n| Action: N/A | Minor Flood: N/A | Moderate Flood: N/A | Major Flood: N/A |\n\n  \n\n*Downstream Photograph Currently Not Available*\n\n  \n\n|  |\n| --- |\n| **Location Photographs** |\n| [Upstream Photo](rfc_photo.php?id=TIMC1&photo=upstream&mobile=1) | [Gage House Photo](rfc_photo.php?id=TIMC1&photo=gage&mobile=1) | **Downstream Photo** |\n| *\\* Photograph Credit - Not Available* |\n| Return to Graphical River Guidance for: TIMC1 |\n\n ",
-          "score": 0.075858176,
-          "publishedDate": null,
-          "id": "574ef8-00",
+          "title": "Yucca Valley, California ::: Open WIKI",
+          "url": "https://owiki.org/wiki/Yucca_Valley,_California",
+          "content": "# Yucca Valley, California\n## Government\n### Municipal\nYucca Valley is governed by a Town Council. The community's Mayor is Jeff Drozd. Other town council members are Mayor Pro-Tem Merl Abel and Council Members Jim Schooler, Rick Denison and Robert Lombardo.\n\nYucca Valley contracts its police and public safety services from the San Bernardino County Sheriff's Department. Fire suppression and ambulance services are provided by the San Bernardino County Fire Department and Cal Fire. [...] \n\n### State and federal\nIn the California State Legislature, Yucca Valley is in, and.\n\nIn the United States House of Representatives, Yucca Valley is in.\n\n## Education\n\nPublic education in Yucca Valley is under the administration of the Morongo Unified School District. Yucca Valley has three neighborhood elementary schools, one middle school, and two high schools.",
+          "rawContent": null,
+          "score": 0.76454014,
+          "id": "5576e1-00",
           "images": []
         },
         {
-          "title": "Nearly $168,000 worth of stolen Adidas shoes found after San Bernardino County pursuit",
-          "url": "https://ktla.com/news/california/stolen-adidas-shoes-found-sbsd-pursuit",
-          "content": "# Primary Menu\n    *   Live Interactive Radar\n    *   Severe Weather Alerts\n    *   California Wildfire Map & News\n    *   California El Niño Tracker\n    *   Recent Earthquakes in California\n    *   Traffic\n    *   Los Angeles Air Quality Map\n*   KTLA+\n*   More\n    *   AM News\n    *   Gayle on the Go\n    *   KTLA 5 Weekend Morning News\n    *   Inland Empire Insider\n    *   Saving Our Seas\n    *   Remarkable Women\n    *   Driving Tips with KTLA’s Ginger Chan [...] \n# Nearly $168,000 worth of stolen Adidas shoes found after San Bernardino County pursuit\n## KTLA Video\nPlaylist Share\n\nThis is a modal window.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nText Color Opacity Text Background Color Opacity Caption Area Background Color Opacity \n\nFont Size Text Edge Style Font Family\n\nReset Done\n\nClose Modal Dialog\nEnd of dialog window.\n\nPlaylist X\n\nImage 25\n\n3 more burglaries reported in upscale Los Angeles neighborhoods in one night\n\nImage 26\n\nKTLA 5 Weekend Morning News Top Stories at 7 a.m. -- Dec. 12, 2026\n\nImage 27\n\nWeekend cooling trend before Santa Ana winds return to SoCal\n\nImage 28\n\nHoliday boat parades bring joy to vistors in Southern California\n\nImage 29\n\nL.A. cathedral hosts celebration for Our Lady of Guadalupe\n\nImage 30\n\nAlarming rise in cancer cases found near Aliso Canyon gas leak\n\nImage 31 [...] \n\n19-year-old man accused in deadly shooting at Milwaukee mosque\n\nImage 32\n\nFederal hemp ban upends small businesses\n\nImage 33\n\nSpike in cancer rates found among residents near Aliso Canyon gas leak\n\nImage 34\n\nMan shoots at suspects during break-in at Hollywood Hills home\n\nImage 35\n\n19 year-old’s deadly shooting at Milwaukee mosque was ‘targeted attack,’ police say\n\nImage 36\n\n'Up'-inspired house takes off in Southern California, makes early landing\n\nVideo 4\n\nVideo 5\n\nAdvertisement\n\n NOW PLAYING \n\n### 3 more burglaries reported in upscale Los Angeles…\n\n3 hours ago\n\nImage 37\n\n### KTLA 5 Weekend Morning News Top Stories at 7 a.m.…\n\n3 hours ago\n\nImage 38\n\n### Weekend cooling trend before Santa Ana winds return…\n\n11 hours ago\n\nImage 39",
-          "rawContent": "[Skip to content](https://ktla.com/news/california/stolen-adidas-shoes-found-sbsd-pursuit/#content)\n\n[KTLA](https://ktla.com/)\n\n[Los Angeles 62°](https://ktla.com/weather/)\n\n[](https://ktla.com/)\n\nSign Up[Account](https://ktla.com/news/california/stolen-adidas-shoes-found-sbsd-pursuit/#)\n\n*   [Profile](https://ktla.com/news/california/stolen-adidas-shoes-found-sbsd-pursuit/#)\n*   [Log Out](https://ktla.com/news/california/stolen-adidas-shoes-found-sbsd-pursuit/#)\n\n[Los Angeles 62°](https://ktla.com/weather/)\n\nSponsored By\n\nToggle Menu\n\nSearch\nPlease enter a search term.\n\n## Primary Menu\n\n*   [News](https://ktla.com/news/)\n\n    *   [NYE Coast to Coast](https://ktla.com/nyecoasttocoast/)\n    *   [Live News 📺](https://ktla.com/on-air/live-streaming/)\n    *   [Video](https://ktla.com/video)\n    *   [Los Angeles News](https://ktla.com/news/local-news/)\n    *   [Inland Empire](https://ktla.com/news/inland-empire/)\n    *   [Orange County](https://ktla.com/news/orange-county/)\n    *   [Ventura County](https://ktla.com/news/ventura-county/)\n    *   [California News](https://ktla.com/news/california/)\n    *   [US & World News](https://ktla.com/news/nationworld/)\n    *   [Entertainment](https://ktla.com/entertainment/)\n    *   [Consumer News](https://ktla.com/news/consumer-business/)\n    *   [Rich on Tech](https://ktla.com/morning-news/rich-on-tech/)\n    *   [Inside California Politics](https://ktla.com/news/politics/inside-california-politics/)\n    *   [Los Angeles Dodgers](https://ktla.com/sports/dodgers/)\n    *   [Disneyland](https://ktla.com/news/theme-parks/disneyland/)\n    *   [Strange News](https://ktla.com/news/ap-strange-news/)\n    *   [Auto and EV News](https://ktla.com/automotive/)\n    *   [The Hill](https://ktla.com/hill-politics/)\n    *   [Earthquakes](https://ktla.com/news/earthquakes/)\n    *   [KTLA Updates on Google](https://news.google.com/search?q=KTLA&hl=en-US&gl=US&ceid=US:en)\n    *   [LA 2028 Olympics](https://ktla.com/news/los-angeles-olympics-2028/)\n    *   [America’s Fentanyl Crisis](https://ktla.com/fentanyl-crisis/)\n    *   [Sports](https://ktla.com/sports/)\n    *   [Clippers on KTLA](https://ktla.com/sports/clippers/)\n    *   [Regional News Partners](https://ktla.com/regional-news-partners/)\n    *   [BestReviews](https://ktla.com/reviews/br/)\n\n*   [Los Angeles](https://ktla.com/news/local-news/)\n*   [Inland Empire](https://ktla.com/news/inland-empire/)\n*   [Orange County](https://ktla.com/news/orange-county/)\n*   [Ventura County](https://ktla.com/news/ventura-county/)\n*   [California](https://ktla.com/news/california/)\n*   [Weather](https://ktla.com/los-angeles-weather/)\n\n    *   [Live Interactive Radar](https://ktla.com/southern-california-weather-radar/)\n    *   [Severe Weather Alerts](https://ktla.com/weather/weather-alerts/)\n    *   [California Wildfire Map & News](https://ktla.com/california-wildfire-map/)\n    *   [California El Niño Tracker](https://ktla.com/los-angeles-weather/el-nino/)\n    *   [Recent Earthquakes in California](https://ktla.com/california-earthquake-map/)\n    *   [Traffic](https://ktla.com/traffic/)\n    *   [Los Angeles Air Quality Map](https://ktla.com/los-angeles-weather/los-angeles-metro-air-quality-map/)\n\n*   [KTLA+](https://ktla.com/watch-ktla-on-roku-apple-tv-amazon-fire-tv/)\n*   [More](https://ktla.com/news/california/stolen-adidas-shoes-found-sbsd-pursuit/)\n\n    *   [AM News](https://ktla.com/morning-news/)\n    *   [Gayle on the Go](https://ktla.com/morning-news/gayle-on-the-go/)\n    *   [KTLA 5 Weekend Morning News](https://ktla.com/morning-news/weekends/)\n    *   [Inland Empire Insider](https://ktla.com/inland-empire-insider/)\n    *   [Saving Our Seas](https://ktla.com/saving-our-seas/)\n    *   [Remarkable Women](https://ktla.com/remarkable-women-contest/)\n    *   [Driving Tips with KTLA’s Ginger Chan](https://ktla.com/drivingtips/)\n\n    *   [About](https://ktla.com/about-ktla/)\n    *   [Contact KTLA](https://ktla.com/contact-us/)\n    *   [Meet the KTLA 5 Team](https://ktla.c\n\n[trimmed in recording]",
-          "score": 0.05266137955500562,
-          "publishedDate": "Sun, 06 Dec 2026 05:44:42 GMT",
-          "id": "67ea4c-01",
+          "title": "Yucca Valley, California - Wikipedia",
+          "url": "https://en.wikipedia.org/w/index.php?title=Yucca_Valley%2C_California&oldid=1356012441",
+          "content": "# Yucca Valley, California\nYucca Valley, California\n\nFlag\n\nTown of Yucca Valley, CA seal\n\nSeal\n\nMap\n\nInteractive map of Yucca Valley, California\n\nCoordinates: 34°06′51″N 116°25′56″W﻿ / ﻿34.11417°N 116.43222°W[\\[1\\]](#cite_note-GNIS-1)\n\nCountryUnited States\n\nStateCalifornia\n\nCountySan Bernardino\n\nIncorporatedNovember 27, 1991[\\[2\\]](#cite_note-2)\n\nGovernment\n\n• TypeCouncil-Manager\n\n • MayorJeff Drozd[\\[3\\]](#cite_note-3)\n\nArea\n\n • Total\n\n39.83 sq mi (103.16 km2)\n\n• Land39.83 sq mi (103.16 km2)",
+          "rawContent": null,
+          "score": 0.7565375,
+          "id": "c32ccb-01",
+          "images": []
+        },
+        {
+          "title": "Yucca Valley, California",
+          "url": "https://en.wikipedia.org/wiki/Yucca_Valley,_California",
+          "content": "# Yucca Valley, California\nTown in California, United States\n- Country: United States\n- State: California\n- County: San Bernardino\n- Incorporated: November 27, 1991\n- • Type: Council-Manager\n- • Mayor: Jeff Drozd\n- • Total: 39.83 sq mi (103.16 km2)\n- • Land: 39.83 sq mi (103.16 km2)\n- • Water: 0 sq mi (0.00 km2) 0%",
+          "rawContent": null,
+          "score": 0.68658024,
+          "id": "08945a-02",
+          "images": []
+        },
+        {
+          "title": "Yucca Valley, California - Wikipedia",
+          "url": "http://en.wikipedia.org/wiki/Yucca_Valley,_California",
+          "content": "# Yucca Valley, California\n| Yucca Valley, California |  |\n|---|---|\n| View of Yucca Valley (left) and St. Mary of the Valley Church (right). |  |\n| Coordinates: 34°06′51″N 116°25′56″W﻿ / ﻿34.11417°N 116.43222°W﻿ / 34.11417; -116.43222\\ |  |\n| Country | United States |\n| State | California |\n| County | San Bernardino |\n| Incorporated | November 27, 1991\\ |\n| Government |  |\n| •Type | Council-Manager |\n| •Mayor | Jeff Drozd\\ |\n| Area |  | [...] \n## Economy\n### Tourism\nOld Town Yucca Valley is located on Highway 62 at the intersection of Pioneertown Road.\\ The California Welcome Center is located at 56711 Twentynine Palms Highway in Yucca Valley; it provides information on where to stay, eat and play while in the area.\n\nYucca Valley is home to the Desert Christ Park sculpture garden, as well as the geoglyph \"Atlatl\", created by artist Andrew Rogers.\n\n## Government\n\n\\[edit]\n\n### Municipal\n\n\\[edit]\n\nYucca Valley is governed by",
+          "rawContent": null,
+          "score": 0.6845804,
+          "id": "3dd4e5-03",
+          "images": []
+        },
+        {
+          "title": "City of Yucca Valley, California in United States of America - City-USA.net",
+          "url": "http://www.city-usa.net/city-usa.net/fr/state-california-city-yucca-valley.html",
+          "content": "# Yucca Valley\n## Informations\nContact :Jamie Anderson (City Clerk)\n\nAddress :Town Hall\n\n57090 Twentynine Palms Highway Â\n\nYucca Valley, California 92284\n\nPhone :(760) 369-7207\n\nFax :(760) 369-0626\n\ncode :760\n\nWebsite :\n\nE-mail :\n\nDB-City :Yucca Valley",
+          "rawContent": null,
+          "score": 0.6602819,
+          "id": "0a54ba-04",
+          "images": []
+        },
+        {
+          "title": "California Welcome Center | Facility Directory Table List | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/Home/Components/FacilityDirectory/FacilityDirectory/46/35",
+          "content": "Abel Jim Schooler Jeff Drozd Rick Denison Robert Lombardo Meet your Representatives Town Manager Economic Development Emergency Preparedness Town Clerk Trash and Recycling SB 1383 Organics Recycling Community Engagement & Homeless Services Town Attorney Commissions and Committees Planning Commission Parks, Rec. & Cultural Commission Revenue Measure Oversight Commission Youth Commission Measures Y and Z Departments Finance Division Human Resources Community Development Community Services Public [...] Safety Public Works / Engineering Town News Community Update Newsletters Town News Releases Town Calendar Visiting Desert Survival Tips Maps Museum Business Building Permits Registering a Business Short-Term Vacation Rental Development Code Request for Proposal (RFP) Yucca Valley Chamber of Commerce Trash and Recycling I Want To... Apply for a Boards and Commission Building Permit Business License Dog License Joshua Tree Take Permit Short Term Vacation Rental Permit Sign/Mural [...] Permit Spay and Neuter Voucher Town Job Transportation Permit Find Animal Shelter Hi-Desert Nature Museum Meeting and Agendas Municipal Code My Town Council Representative Parks and Facilities Public Records Senior Services Voting District Map Zoning Information Learn More About Bidding on Town Projects Measures Y and Z Preparing for a Disaster Renting a Meeting Room Starting a Business Trash and Recycling Voting Districts Pay for Business Registration Dog License Facility",
+          "rawContent": null,
+          "score": 0.6515766,
+          "id": "7797db-05",
+          "images": []
+        },
+        {
+          "title": "Knit and Crochet | Activity & Events Guide | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/Home/Components/Calendar/Event/7953/1201",
+          "content": "# Yucca Valley, CA\n    *   Privacy Policy\n    *   Website Accessibility\n    *   Mosquito and Vector Control\n*   Our Town\n    *   About Us\n    *   Town Council\n        *   Merl Abel\n        *   Jim Schooler\n        *   Jeff Drozd\n        *   Rick Denison\n        *   Robert Lombardo\n    *   Meet your Representatives\n    *   Town Manager\n        *   Economic Development\n        *   Emergency Preparedness\n        *   Town Clerk\n        *   Trash and Recycling\n        *   SB 1383 Organics Recycling [...] *   Town Attorney\n    *   Commissions and Committees\n        *   Planning Commission\n        *   Parks, Rec. & Cultural Commission\n        *   Revenue Measure Oversight Commission\n        *   Youth Commission\n    *   Measures Y and Z\n    *   Departments\n        *   Finance Division\n        *   Human Resources\n        *   Community Development\n        *   Community Services\n        *   Public Safety\n        *   Public Works / Engineering",
+          "rawContent": null,
+          "score": 0.64968973,
+          "id": "db03bb-06",
+          "images": []
+        },
+        {
+          "title": "https://en.wikipedia.org/w/index.php?title=Yucca_Valley%2C_California&action=raw",
+          "url": "https://en.wikipedia.org/w/index.php?title=Yucca_Valley%2C_California&action=raw",
+          "content": "18, 2014}} |subdivision\\_type =  |subdivision\\_name = United States |subdivision\\_type1 =  |subdivision\\_name1 =  |subdivision\\_type2 =  |subdivision\\_name2 =  |government\\_type =  |leader\\_title =  |leader\\_name = Jeff Drozd{{cite web |title=Town Council |url= |website=Yucca Valley, CA |access-date=May 15, 2025}} |established\\_title =  |established\\_date = November 27, 1991{{Cite web |url =  |title = California Cities by Incorporation Date |format = Word |publisher = California Association of",
+          "rawContent": null,
+          "score": 0.6378207,
+          "id": "d3ba3c-07",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "c4eff68b-6263-4654-8116-9da680dcaaeb"
+    },
+    "tavily extract https://www.yucca-valley.org/our-town": {
+      "responseTime": 0.02,
+      "results": [
+        {
+          "url": "https://www.yucca-valley.org/our-town",
+          "title": "Our Town | Yucca Valley, CA",
+          "rawContent": "# Yucca Valley, CA\n\n[Home](https://www.yucca-valley.org/home)\n\n[Menu](javascript:void%280%29;)\n\n# Our Town\n\n## Come Home to Yucca Valley\n\nYucca Valley lies in the Little San Bernardino Mountains at an elevation of 3,300 feet. Crisp air, starry skies and the incomparable beauty of the high desert help to create its unique charm and friendly atmosphere.\n\nYucca Valley is conveniently situated on CA State Highway 62, intersected by State Highway 247 and easily accessible to all of Southern California.\n\nAs the gateway to the Joshua Tree National Park and the economic hub of the Morongo basin, Yucca Valley is renowned for its outdoor recreational opportunities, regional attractions, and will this year inaugurate the Yucca Valley Film Festival.\n\nFrom the days of the Wild West to incorporation in 1991 and well into the 21st Century, Yucca Valley has experienced significant growth, but retained its rich Western heritage. Today, residents, businesses and visitors alike find Yucca Valley a highly rewarding place to live, work and play.\n\nLearn more from the\n\n[Yucca Valley Chamber of Commerce](https://www.yucca-valley.org/?splash=http%3A%2F%2Fwww.yuccavalley.org%2F&____isexternal=true).",
+          "images": []
+        }
+      ],
+      "failedResults": [],
+      "requestId": "5852929b-f4e9-40dc-8b2b-14166a9e3290"
+    },
+    "tavily emergency preparedness alerts evacuation information {\"searchDepth\":\"basic\",\"maxResults\":5,\"includeDomains\":[\"yucca-valley.org\"],\"includeRawContent\":\"markdown\"}": {
+      "query": "emergency preparedness alerts evacuation information",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Current Incident Information | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness/current-incident-information",
+          "content": "The app provides you the ability to: Receive critical emergency alerts; Find S.B. County emergency shelters; See current evacuation route maps; Get the latest",
+          "rawContent": null,
+          "score": 0.6666053,
+          "id": "f88dfb-00",
+          "images": []
+        },
+        {
+          "title": "Flood Guide | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness/flood-guide",
+          "content": "Learn and practice evacuation routes ・ for Emergency Alert Notifications ・ latest emergency information Fill bathtubs, sinks, and jugs with clean water in",
+          "rawContent": null,
+          "score": 0.63204867,
+          "id": "59f540-01",
+          "images": []
+        },
+        {
+          "title": "Wild Fire Guide | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness/wildfire-guide",
+          "content": "Do Not Panic Be ready to evacuate. Tune your radio to fire reports and listen for the order to evacuate. Don't be a hero.",
+          "rawContent": null,
+          "score": 0.5991334,
+          "id": "a3827a-02",
+          "images": []
+        },
+        {
+          "title": "Earthquake Guide | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness/earthquake-guide",
+          "content": "Prepare your home · Reduce fire risk · Gather supplies for a home emergency kit (Assemble a GO-bag) · Know the DANGER spots in every room · Know the SAFE spots in",
+          "rawContent": null,
+          "score": 0.39987022,
+          "id": "bbc355-03",
+          "images": []
+        },
+        {
+          "title": "Emergency Preparedness Division | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness",
+          "content": "The Emergency Preparedness Division is responsible for the planning, coordination and management of disaster preparedness, mitigation, response, and recovery.",
+          "rawContent": null,
+          "score": 0.23669262,
+          "id": "5cbee3-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "d85b957e-076d-43ad-9966-20f71ca217f1"
+    },
+    "tavily sign up for emergency alerts and notifications {\"searchDepth\":\"basic\",\"maxResults\":5,\"includeDomains\":[\"yucca-valley.org\"],\"includeRawContent\":\"markdown\"}": {
+      "query": "sign up for emergency alerts and notifications",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Current Incident Information | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness/current-incident-information",
+          "content": "# Current Incident Information\nFeedback Print\n\n## Emergency Notification Information\n\nShould a local emergency occur, Town emergency response officials and the Town Manager will post information here to help keep you updated.  It’s a good idea to bookmark this page. [...] \n\n### Register to Receive Alerts\nYou can register to receive emergency alert notifications form San Bernardino County. The San Bernardino County Sheriff and Fire Departments send high-speed mass notifications via telephone and text messages using the Telephone Emergency Notification System (TENS).\n* Register for the TENS System\n* You can also sign up for TENS by calling (888) 435-7565. [...] \n\n### Ready San Bernardino County App\nThe app is free and available to help you prepare and protect your loved ones during an emergency. The app provides you the ability to:\n* Receive critical emergency alerts\n* Find S.B. County emergency shelters\n* See current evacuation route maps\n* Get the latest news and weather\n* Create an Emergency Preparedness Plan\n* Share your status with your contacts\napple app store logo | google play logo",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#sitebody)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Services](/DefaultContent/Default/_gfx/spacer.gif)](/services \"Services\")  [![Our Town](/DefaultContent/Default/_gfx/spacer.gif)](/our-town \"Our Town\")  [![Visiting](/DefaultContent/Default/_gfx/spacer.gif)](/departments \"Visiting\")  [![Business](/DefaultContent/Default/_gfx/spacer.gif)](/business \"Business\")  [![I Want To...](/DefaultContent/Default/_gfx/spacer.gif)](/i-want-to- \"I Want To...\")\n\n# Yucca Valley, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Contact Us](/our-town/departments) [Sales Tax Sharing (AB 2854)](/our-town/departments/finance-division/ab-2854-reporting) [Employment](/i-want-to/apply-for-a/town-job)\n\n[Search](javascript:void(0);)\n\n[CLOSE](#)\n\n[Go](javascript:void(0);)\n\n[Our Town](/our-town) » [Town Manager](/our-town/town-manager) » [Emergency Preparedness](/our-town/town-manager/emergency-preparedness)\n\n# Current Incident Information\n\n[Font Size:](javascript:void(0); \"default font size\") [+](javascript:void(0); \"larger font size\") [-](javascript:void(0); \"smaller font size\")\n\n[Share & Bookmark](javascript:void(0); \"Click to expand Share & Bookmark options\") Share & Bookmark, Press Enter to show all options, press Tab go to next option\n\n* [Email](javascript:void(0); \"Click to submit an email online\")\n* [Facebook](javascript:shareLink('facebook') \"Click to share with Facebook\")\n* [LinkedIn](javascript:shareLink('linkedin') \"Click to share with LinkedIn\")\n* [Twitter](javascript:shareLink('twitter') \"Click to share with Twitter\")\n* [Reddit](javascript:shareLink('reddit') \"Click to share with Reddit\")\n\n[Feedback](javascript:void(0); \"Click to submit an email to feedback\") [Print](javascript:window.print(); \"Click to print this page\")\n\n## Emergency Notification Information\n\nShould a local emergency occur, Town emergency response officials and the Town Manager will post information here to help keep you updated.  It’s a good idea to bookmark this page.\n\n### Register to Receive Alerts\n\nYou can register to receive emergency alert notifications form San Bernardino County. The San Bernardino County Sheriff and Fire Departments send high-speed mass notifications via telephone and text messages using the Telephone Emergency Notification System (TENS).\n\n* [Register for the TENS System](https://www.yucca-valley.org/?splash=http%3a%2f%2fwww.sbcounty.gov%2fSBCFire%2fTENS%2fTENSContact.aspx&____isexternal=true)\n* You can also sign up for TENS by calling (888) 435-7565.\n\n### Ready San Bernardino County App\n\nThe app is free and available to help you prepare and protect your loved ones during an emergency. The app provides you the ability to:\n\n* Receive critical emergency alerts\n* Find S.B. County emergency shelters\n* See current evacuation route maps\n* Get the latest news and weather\n* Create an Emergency Preparedness Plan\n* Share your status with your contacts\n\n|  |  |\n| --- | --- |\n| [apple app store logo](https://www.yucca-valley.org/?splash=https%3a%2f%2fitunes.apple.com%2fus%2fapp%2fready-san-bernardino-county%2fid1108057223&____isexternal=true) | [google play logo](https://www.yucca-valley.org/?splash=https%3a%2f%2fplay.google.com%2fstore%2fapps%2fdetails%3fid%3dcom.quickseries.SanBernardinoCA&____isexternal=true) |",
+          "score": 0.7744129,
+          "id": "ff3e15-00",
+          "images": []
+        },
+        {
+          "title": "Flood Guide | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/emergency-preparedness/flood-guide",
+          "content": "# Flood Guide\n## Remember these important ideas:\n* Know the flood risk in your area\n* Visit the FEMA Flood Map Service Center for information\n* Create a family disaster plan\n* Assemble an emergency kit\n* Learn and practice evacuation routes\n* Purchase or renew flood insurance if you are at risk\n* Make sure you have a portable radio and flashlights in working order\n* Learn first aid and CPR. Contact your local American Red Cross chapter for information and training\nSign up for Emergency Alert Notifications [...] \n* San Bernardino County Fire Emergency Alert Systems\n* San Bernardino County Sheriff’s Department TENS\nPrepare your home [...] \n* Practice your family emergency plan\n* Teach children how and when to call 911, police and fire, and which radio station to tune to for emergency information\n* Explain to your kids how to prepare and respond to disasters\n* Ensure that your children know how to swim\n* Teach them to stay away from storm drains--flood channels can be extremely dangerous and are no place to play!",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#sitebody)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Services](/DefaultContent/Default/_gfx/spacer.gif)](/services \"Services\")  [![Our Town](/DefaultContent/Default/_gfx/spacer.gif)](/our-town \"Our Town\")  [![Visiting](/DefaultContent/Default/_gfx/spacer.gif)](/departments \"Visiting\")  [![Business](/DefaultContent/Default/_gfx/spacer.gif)](/business \"Business\")  [![I Want To...](/DefaultContent/Default/_gfx/spacer.gif)](/i-want-to- \"I Want To...\")\n\n# Yucca Valley, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Contact Us](/our-town/departments) [Sales Tax Sharing (AB 2854)](/our-town/departments/finance-division/ab-2854-reporting) [Employment](/i-want-to/apply-for-a/town-job)\n\n[Search](javascript:void(0);)\n\n[CLOSE](#)\n\n[Our Town](/our-town) » [Town Manager](/our-town/town-manager) » [Emergency Preparedness](/our-town/town-manager/emergency-preparedness)\n\n# Flood Guide\n\n[Font Size:](javascript:void(0); \"default font size\") [+](javascript:void(0); \"larger font size\") [-](javascript:void(0); \"smaller font size\")\n\n[Share & Bookmark](javascript:void(0); \"Click to expand Share & Bookmark options\") Share & Bookmark, Press Enter to show all options, press Tab go to next option\n\n* [Email](javascript:void(0); \"Click to submit an email online\")\n* [Facebook](javascript:shareLink('facebook') \"Click to share with Facebook\")\n* [LinkedIn](javascript:shareLink('linkedin') \"Click to share with LinkedIn\")\n* [Twitter](javascript:shareLink('twitter') \"Click to share with Twitter\")\n* [Reddit](javascript:shareLink('reddit') \"Click to share with Reddit\")\n\n[Feedback](javascript:void(0); \"Click to submit an email to feedback\") [Print](javascript:window.print(); \"Click to print this page\")\n\nFloods are the most common natural disaster in the United States. Floods may happen gradually or strike without warning, causing injury or death, inflicting damage to property, infrastructure, and livelihoods. By making a flood plan and an emergency kit, you can protect yourself and your family from danger.\n\n## Remember these important ideas:\n\n* Be prepared to evacuate\n* Never drive, swim, or walk through flood waters\n* Stay off bridges over fast-moving water\n\nWhat to Get Ready Now\n\n* Know the flood risk in your area\n* [Visit the FEMA Flood Map Service Center](/?splash=https%3a%2f%2fmsc.fema.gov%2fportal%2fhome&____isexternal=true) for information\n* Create a family disaster plan\n* Assemble an emergency kit\n* Learn and practice evacuation routes\n* Purchase or renew flood insurance if you are at risk\n* Make sure you have a portable radio and flashlights in working order\n* Learn first aid and CPR. Contact your local American Red Cross chapter for information and training\n\nSign up for Emergency Alert Notifications\n\n* [San Bernardino County Fire Emergency Alert Systems](/?splash=https%3a%2f%2fwww.sbcfire.org%2foes%2fAlertWarning.aspx&____isexternal=true)\n* [San Bernardino County Sheriff’s Department TENS](/?splash=http%3a%2f%2fwp.sbcounty.gov%2fsheriff%2falerts%2f&____isexternal=true)\n\nPrepare your home\n\n* Have check-valves installed in your home’s sewer traps to prevent flood waters from backing sewage up into house\n* Check your roof for leaks. Clean out gutters and other drainage areas\n* Bring outdoor belongings, such as patio furniture, indoors.\n* Move valuable furnishings to the upper floors or to safe ground\n* If you are instructed to do so by local authorities, turn off all utilities\n* As a last resort, use corks or stoppers to plug showers, tubs, or basins\n\nPrepare your family\n\n* Practice your family emergency plan\n* Teach children how and when to call 911, police and fire, and which radio station to tune to for emergency information\n* Explain to your kids how to prepare and respond to disasters\n* Ensure that your children know how to swim\n* Teach them to stay away from storm drains--flood channels can be extremely dangerous and are no place to play!\n* Establish a safe hous",
+          "score": 0.5415907,
+          "id": "fb289b-01",
+          "images": []
+        },
+        {
+          "title": "Town Council | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/i-want-to/contact/town-council",
+          "content": "# Yucca Valley, CA\n## Where\n### --- Stay connected by receiving Yucca Valley agendas straight to your inbox!\nChoose to receive email notifications when meeting agendas are posted for:\n* Town Council\n* Planning Commission\n* Parks, Recreation & Cultural Commission\n* Revenue Measure Oversight Commission\nHow to sign up:\n* Visit the agenda portal here\n* Click “Sign In” in top right corner\n* Fill out the form with your information",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#sitebody)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Services](/DefaultContent/Default/_gfx/spacer.gif)](/services \"Services\")  [![Our Town](/DefaultContent/Default/_gfx/spacer.gif)](/our-town \"Our Town\")  [![Visiting](/DefaultContent/Default/_gfx/spacer.gif)](/departments \"Visiting\")  [![Business](/DefaultContent/Default/_gfx/spacer.gif)](/business \"Business\")  [![I Want To...](/DefaultContent/Default/_gfx/spacer.gif)](/i-want-to- \"I Want To...\")\n\n# Yucca Valley, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Contact Us](/our-town/departments) [Sales Tax Sharing (AB 2854)](/our-town/departments/finance-division/ab-2854-reporting) [Employment](/i-want-to/apply-for-a/town-job)\n\n[Search](javascript:void(0);)\n\n[CLOSE](#)\n\n[Our Town](/our-town)\n\n[Print](javascript:window.print(); \"Click to print this page\") [Feedback](javascript:void(0); \"Click to submit an email to feedback\")\n\n[Share & Bookmark](javascript:void(0); \"Click to expand Share & Bookmark options\") Share & Bookmark, Press Enter to show all options, press Tab go to next option\n\n* [Email](javascript:void(0); \"Click to submit an email online\")\n* [Facebook](javascript:shareLink('facebook') \"Click to share with Facebook\")\n* [LinkedIn](javascript:shareLink('linkedin') \"Click to share with LinkedIn\")\n* [Twitter](javascript:shareLink('twitter') \"Click to share with Twitter\")\n* [Reddit](javascript:shareLink('reddit') \"Click to share with Reddit\")\n\n[Font Size:](javascript:void(0); \"default font size\") [+](javascript:void(0); \"larger font size\") [-](javascript:void(0); \"smaller font size\")\n\n## Meet the Town Council\n\nFive elected Council Members comprise the Yucca Valley Town Council.    \n One member is selected annually to serve as Mayor for the next year, whose duties include leading Council meetings and representing the Town at public events. The Town Council works together to make policy, set strategic priorities, and direct the staff regarding operations of the local government.\n\nMayor Merl R. Abel\n\nDistrict 3\n\n[Email Mayor Abel](mailto:mabel@yucca-valley.org)\n\n[Mayor Abel Bio](/our-town/town-council/merl-abel)\n\nMayor Pro Tem Jim Schooler\n\nDistrict 1\n\n[Email Mayor Pro Tem Schooler](mailto:jschooler@yucca-valley.org)\n\n[Mayor Pro Tem Schooler Bio](/our-town/town-council/jim-schooler)\n\nCouncil Member Rick Denison\n\nDistrict 5\n\n![Rick Denison](/home/showpublishedimage/2741/638158566499770000)\n\n[Email Council Member Denison](mailto:rdenison@yucca-valley.org)\n\n[Council Member Denison Bio](/our-town/town-council/rick-denison)\n\nCouncil Member Robert Lombardo\n\nDistrict 4\n\n[Email Council Member Lombardo](mailto:rlombardo@yucca-valley.org)\n\n[Council Member Lombardo Bio](/our-town/town-council/robert-lombardo)\n\nCouncil Member Jeff Drozd\n\nDistrict 2\n\n![Jeff Drozd resized](/home/showpublishedimage/3213/638701054385200000)\n\n[Email Council Member Drozd](mailto:jdrozd@yucca-valley.org)\n\n[Council Member Drozd Bio](/our-town/town-council/jeff-drozd)\n\nResidents and businesses are welcome to attend Town Council meetings.    \n It’s a great way to stay engaged in the community and have your voice heard.    \n\n## When\n\nThe Council meets on the 1st and 3rd    \n Tuesday of each month at 5 p.m.   \n\n## Where\n\nThe Yucca Room    \n YV Community Center  \n 57090 Twentynine Palms Highway (SR 62)   \n   \n Please see the [Meeting Calendar](https://www.yucca-valley.org/?splash=https%3a%2f%2fyuccavalleyca.portal.civicclerk.com%2f&____isexternal=true) for updates, minutes and agenda details.    \n   \n Can’t attend in person? It’s easy to view Council Meetings via video stream, or on your own schedule.\n\n### Identify your representative:\n\n* [View District Map](https://www.yucca-valley.org/home/showpublisheddocument/2/637003595968930000)\n* [Look up a District](https://www.yucca-valley.org/?splash=http%3a%2f%2fwww.sbcounty.gov%2frov%2felectiondistrictlookup%2f&____isexternal=true)\n\n### --- Stay connected by receiving Yucca Valley a",
+          "score": 0.1491592,
+          "id": "fdf5b2-02",
+          "images": []
+        },
+        {
+          "title": "Town Clerk | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-manager/town-clerk",
+          "content": "# Town Clerk\nLocal Appointment List\n\n### Stay connected by receiving Yucca Valley agendas straight to your inbox!\n\nChoose to receive email notifications when meeting agendas are posted for:\n* Town Council\n* Planning Commission\n* Parks, Recreation & Cultural Commission\n* Revenue Measure Oversight Commission\nHow to sign up: [...] \n* Visit the agenda portal here\n* Click “Sign In” in top right corner\n* Fill out the form with your information\n* Choose which agenda notifications and meeting updates you would like to receive; it’s that easy!",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#sitebody)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Services](/DefaultContent/Default/_gfx/spacer.gif)](/services \"Services\")  [![Our Town](/DefaultContent/Default/_gfx/spacer.gif)](/our-town \"Our Town\")  [![Visiting](/DefaultContent/Default/_gfx/spacer.gif)](/departments \"Visiting\")  [![Business](/DefaultContent/Default/_gfx/spacer.gif)](/business \"Business\")  [![I Want To...](/DefaultContent/Default/_gfx/spacer.gif)](/i-want-to- \"I Want To...\")\n\n# Yucca Valley, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Contact Us](/our-town/departments) [Sales Tax Sharing (AB 2854)](/our-town/departments/finance-division/ab-2854-reporting) [Employment](/i-want-to/apply-for-a/town-job)\n\n[Search](javascript:void(0);)\n\n[CLOSE](#)\n\n[Go](javascript:void(0);)\n\n* [![Government-CityHall](/home/showpublishedimage/604/637198850709670000) Municipal Code](/?splash=https%3a%2f%2fcodelibrary.amlegal.com%2fcodes%2fyuccavalleyca%2flatest%2foverview&____isexternal=true \"Click here to open Municipal Code\")\n* [![Meetings-Agendas](/home/showpublishedimage/616/637198850739070000) Meeting Agendas/ Minutes/ Video](/?splash=https%3a%2f%2fyuccavalleyca.portal.civicclerk.com%2f&____isexternal=true \"Click here to open Meeting Agendas/ Minutes/ Video\")\n* [![record](/home/showpublishedimage/662/637199776071400000) Public Record Request](/our-town/town-manager/town-clerk/request-for-public-record \"Click here to open Public Record Request\")\n* [![passport](/home/showpublishedimage/660/637199776063900000) Passport Information](/?splash=http%3a%2f%2fwww.travel.state.gov%2fpassport%2fpassport_1738.html&____isexternal=true \"Click here to open Passport Information\")\n\n[Our Town](/our-town) » [Town Manager](/our-town/town-manager)\n\n# Town Clerk\n\n[Print](javascript:window.print(); \"Click to print this page\") [Feedback](javascript:void(0); \"Click to submit an email to feedback\")\n\n[Share & Bookmark](javascript:void(0); \"Click to expand Share & Bookmark options\") Share & Bookmark, Press Enter to show all options, press Tab go to next option\n\n* [Email](javascript:void(0); \"Click to submit an email online\")\n* [Facebook](javascript:shareLink('facebook') \"Click to share with Facebook\")\n* [LinkedIn](javascript:shareLink('linkedin') \"Click to share with LinkedIn\")\n* [Twitter](javascript:shareLink('twitter') \"Click to share with Twitter\")\n* [Reddit](javascript:shareLink('reddit') \"Click to share with Reddit\")\n\n[Font Size:](javascript:void(0); \"default font size\") [+](javascript:void(0); \"larger font size\") [-](javascript:void(0); \"smaller font size\")\n\nThe office of the Town Clerk is responsible for preserving important documents such as resolutions, ordinances and contracts. Other duties include the preparation of agendas and minutes and executing notary services. The Town Clerk serves as the [elections](https://www.yucca-valley.org/our-town/town-manager/town-clerk/elections) official for the Town of Yucca Valley. The Clerk’s office also performs assignments at the request of the Mayor and Town Council, in addition to providing liaison services to Yucca Valley residents, community groups, and other agencies.    \n   \n The Town Clerk:\n\n* Is a Federal Passport Acceptance Agency (service by appointment)\n* Is an election official who is the California Secretary of State’s designated filing officer for elected officials\n* Receives and validates mandatory filings for candidates,  designated employees, and elected officials while coordinating  consolidated and special elections with San Bernardino County\n\n[Local Appointment List](https://www.yucca-valley.org/home/showpublisheddocument/9694/639122823083830000)\n\n### Stay connected by receiving Yucca Valley agendas straight to your inbox!\n\nChoose to receive email notifications when meeting agendas are posted for:\n\n* Town Council\n* Planning Commission\n* Parks, Recreation & Cultural Commission\n* Revenue Measure Oversight Commission\n\nHow to sign up:\n\n* [Vis",
+          "score": 0.14426938,
+          "id": "a46004-03",
+          "images": []
+        },
+        {
+          "title": "Town Council | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/our-town/town-council",
+          "content": "# Yucca Valley, CA\n## Where\n### Stay connected by receiving Yucca Valley agendas straight to your inbox!\n### Identify your representative:\n\nChoose to receive email notifications when meeting agendas are posted for:\n- Town Council\n- Planning Commission\n- Parks, Recreation & Cultural Commission\n- Revenue Measure Oversight Commission\nHow to sign up:\n- Visit the agenda portal here\n- Click “Sign In” in top right corner\n- Fill out the form with your information",
+          "rawContent": "# Yucca Valley, CA\n\n[Home](https://www.yucca-valley.org/home)\n\n[Menu](javascript:void%280%29;)\n\n## Meet the Town Council\n\nFive elected Council Members comprise the Yucca Valley Town Council.  \nOne member is selected annually to serve as Mayor for the next year, whose duties include leading Council meetings and representing the Town at public events. The Town Council works together to make policy, set strategic priorities, and direct the staff regarding operations of the local government.\n\nMayor Merl R. Abel\n\nDistrict 3\n\nMayor Pro Tem Jim Schooler\n\nDistrict 1\n\nCouncil Member Rick Denison\n\nDistrict 5\n\nCouncil Member Robert Lombardo\n\nDistrict 4\n\nCouncil Member Jeff Drozd\n\nDistrict 2\n\nResidents and businesses are welcome to attend Town Council meetings.\n\nIt’s a great way to stay engaged in the community and have your voice heard.\n\nTuesday of each month at 5 p.m.\n\nYV Community Center\n\n57090 Twentynine Palms Highway (SR 62)\n\nPlease see the\n\nCan’t attend in person? It’s easy to view Council Meetings via video stream, or on your own schedule.\n\nIt’s a great way to stay engaged in the community and have your voice heard.\n\n## When\n\nThe Council meets on the 1st and 3rd\n\nTuesday of each month at 5 p.m.\n\n## Where\n\nThe Yucca Room\n\nYV Community Center\n\n57090 Twentynine Palms Highway (SR 62)\n\nPlease see the\n\n[Meeting Calendar](https://www.yucca-valley.org/?splash=https%3A%2F%2Fyuccavalleyca.portal.civicclerk.com%2F&____isexternal=true)for updates, minutes and agenda details.\n\nCan’t attend in person? It’s easy to view Council Meetings via video stream, or on your own schedule.\n\n### Identify your representative:\n\n### Stay connected by receiving Yucca Valley agendas straight to your inbox!\n\nChoose to receive email notifications when meeting agendas are posted for:\n\n- Town Council\n- Planning Commission\n- Parks, Recreation & Cultural Commission\n- Revenue Measure Oversight Commission\n\nHow to sign up:\n\n- [Visit the agenda portal here](https://www.yucca-valley.org/?splash=https%3A%2F%2Fyuccavalleyca.portal.civicclerk.com%2F&____isexternal=true)\n- Click “Sign In” in top right corner\n- Fill out the form with your information",
+          "score": 0.13488984,
+          "id": "7cfbfc-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "40152d49-12cc-48ec-abff-0a04ab4d4cbe"
+    },
+    "tavily high winds San Bernardino County power shutoff road closure evacuation {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\",\"yucca-valley.org\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
+      "query": "high winds San Bernardino County power shutoff road closure evacuation",
+      "responseTime": 4.2,
+      "images": [],
+      "results": [
+        {
+          "title": "San Bernardino County-Upper Colorado River Valley",
+          "url": "https://forecast.weather.gov/MapClick.php?zoneid=CAZ527",
+          "content": "Tonight Clear. Lows 44 to 47. Northwest winds up to 5 mph. Friday Sunny. Highs 65 to 68. South winds up to 5 mph.",
+          "rawContent": null,
+          "score": 0.20339088,
+          "publishedDate": null,
+          "id": "5db559-00",
+          "images": []
+        },
+        {
+          "title": "National Weather Service",
+          "url": "https://forecast.weather.gov/MapClick.php?zoneid=CAZ055",
+          "content": "National Oceanic and Atmospheric Administration\nNational Weather Service\nUnited States Department of Commerce\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### San Diego, CA\n\n### Hazardous Weather Conditions\n\n## EW3172 Running Springs (E3172)\n\nNA\n\n42°F [...] 6°C\n|  |  |\n| --- | --- |\n| Humidity | 43% |\n| Wind Speed | NW 0 MPH |\n| Barometer | 29.89 in (1012.19 mb) |\n| Dewpoint | 21°F (-6°C) |\n| Visibility | NA |\n| Last update | 12 Dec 12:00 PM PST | [...] \nMore Information:\n\nLocal Forecast OfficeMore Local Wx3 Day HistoryHourly Weather Forecast\n\n## San Bernardino County Mountains\n\n## Additional Forecasts and Information\n\nZone Area Forecast for San Bernardino County Mountains\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\nLink to Local Radar Data\nLink to Satellite Data\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\nNational Digital Forecast Database Maximum Temperature Forecast\n\nHigh Temperature\n\nNational Digital Forecast Database Weather Element Forecast\n\nChance of Precipitation\n\nusa.gov",
+          "rawContent": "![National Oceanic and Atmospheric Administration](/build/images/header/noaa.d87e0251.png)\n![National Weather Service](/build/images/header/nws.4e6585d8.png)\n![United States Department of Commerce](/build/images/header/doc.b38ba91a.png)\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### [San Diego, CA](https://www.weather.gov/sgx)\n\n### Hazardous Weather Conditions\n\n![](images/track_land_zone.png)\n\n## EW3172 Running Springs (E3172)\n\nNA\n\n42°F\n\n6°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 43% |\n| **Wind Speed** | NW 0 MPH |\n| **Barometer** | 29.89 in (1012.19 mb) |\n| **Dewpoint** | 21°F (-6°C) |\n| **Visibility** | NA |\n| **Last update** | 12 Dec 12:00 PM PST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ055)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=E3172&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=34.2094&lon=-117.061&unit=0&lg=english&FcstType=graphical)\n\n## San Bernardino County Mountains\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for San Bernardino County Mountains](MapClick.php?zoneid=CAZ055)\n\n![](/images/wtf/maplegend_forecast-area.png)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n![Link to Local Radar Data](https://radar.weather.gov/ridge/standard/KSOX_0.gif \"Link to Local Radar Data\")\n![Link to Satellite Data](https://cdn.star.nesdis.noaa.gov/GOES17/ABI/SECTOR/psw/GEOCOLOR/600x600.jpg \"Link to Satellite Data\")\n\n#### Hourly Weather Forecast\n\n![](newimages/medium/hourlyweather.png)\n\n#### National Digital Forecast Database\n\n![National Digital Forecast Database Maximum Temperature Forecast](//graphical.weather.gov/images/thumbnail/latest_MaxMinT_pacsouthwest_thumbnail.png \"National Digital Forecast Database Maximum Temperature Forecast\")\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n![National Digital Forecast Database Weather Element Forecast](//graphical.weather.gov/images/thumbnail/latest_Wx_pacsouthwest_thumbnail.png \"National Digital Forecast Database Weather Element Forecast\")\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthwest.php?element=Wx)\n\n![usa.gov](/css/images/usa_gov.png)",
+          "score": 0.14359218955165137,
+          "publishedDate": null,
+          "id": "0ec2a9-01",
+          "images": []
+        },
+        {
+          "title": "National Weather Service",
+          "url": "https://forecast.weather.gov/MapClick.php?zoneid=CAZ055&FcstType=text&TextType=2%2F1000",
+          "content": "National Oceanic and Atmospheric Administration\nNational Weather Service\nUnited States Department of Commerce\n\nNWS\n\nAll NOAA\n\n### Hazardous Weather Conditions\n\n## EW3172 Running Springs (E3172)\n\nNA\n\n42°F [...] 6°C\n|  |  |\n| --- | --- |\n| Humidity | 43% |\n| Wind Speed | NW 0 MPH |\n| Barometer | 29.89 in (1012.19 mb) |\n| Dewpoint | 21°F (-6°C) |\n| Visibility | NA |\n| Last update | 12 Dec 12:00 PM PST | [...] \nMore Information:\n\nLocal Forecast OfficeMore Local Wx3 Day HistoryHourly Weather Forecast\n\n## San Bernardino County Mountains\n\n## Additional Forecasts and Information\n\nZone Area Forecast for San Bernardino County Mountains\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\nLink to Local Radar Data\nLink to Satellite Data\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\nNational Digital Forecast Database Maximum Temperature Forecast\n\nHigh Temperature\n\nNational Digital Forecast Database Weather Element Forecast\n\nChance of Precipitation\n\nusa.gov",
+          "rawContent": "![National Oceanic and Atmospheric Administration](/build/images/header/noaa.d87e0251.png)\n![National Weather Service](/build/images/header/nws.4e6585d8.png)\n![United States Department of Commerce](/build/images/header/doc.b38ba91a.png)\n\nNWS\n\nAll NOAA\n\n### Hazardous Weather Conditions\n\n![](images/track_land_zone.png)\n\n## EW3172 Running Springs (E3172)\n\nNA\n\n42°F\n\n6°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 43% |\n| **Wind Speed** | NW 0 MPH |\n| **Barometer** | 29.89 in (1012.19 mb) |\n| **Dewpoint** | 21°F (-6°C) |\n| **Visibility** | NA |\n| **Last update** | 12 Dec 12:00 PM PST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ055)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=E3172&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=34.2094&lon=-117.061&unit=0&lg=english&FcstType=graphical)\n\n## San Bernardino County Mountains\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for San Bernardino County Mountains](MapClick.php?zoneid=CAZ055)\n\n![](/images/wtf/maplegend_forecast-area.png)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n![Link to Local Radar Data](https://radar.weather.gov/ridge/standard/KSOX_0.gif \"Link to Local Radar Data\")\n![Link to Satellite Data](https://cdn.star.nesdis.noaa.gov/GOES17/ABI/SECTOR/psw/GEOCOLOR/600x600.jpg \"Link to Satellite Data\")\n\n#### Hourly Weather Forecast\n\n![](newimages/medium/hourlyweather.png)\n\n#### National Digital Forecast Database\n\n![National Digital Forecast Database Maximum Temperature Forecast](//graphical.weather.gov/images/thumbnail/latest_MaxMinT_pacsouthwest_thumbnail.png \"National Digital Forecast Database Maximum Temperature Forecast\")\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n![National Digital Forecast Database Weather Element Forecast](//graphical.weather.gov/images/thumbnail/latest_Wx_pacsouthwest_thumbnail.png \"National Digital Forecast Database Weather Element Forecast\")\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthwest.php?element=Wx)\n\n![usa.gov](/css/images/usa_gov.png)",
+          "score": 0.14135952745675828,
+          "publishedDate": null,
+          "id": "ab9dae-02",
+          "images": []
+        },
+        {
+          "title": "National Weather Service",
+          "url": "https://forecast.weather.gov/MapClick.php?zoneid=CAZ048",
+          "content": "National Oceanic and Atmospheric Administration\nNational Weather Service\nUnited States Department of Commerce\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### San Diego, CA\n\n### Hazardous Weather Conditions\n\n## March Air Reserve Base (KRIV)\n\nClear\n\n60°F [...] 16°C\n|  |  |\n| --- | --- |\n| Humidity | 55% |\n| Wind Speed | N 0 MPH |\n| Barometer | 29.93 in (1013.55 mb) |\n| Dewpoint | 44°F (7°C) |\n| Visibility | 10.00 mi |\n| Last update | 12 Dec 11:55 AM PST | [...] \nMore Information:\n\nLocal Forecast OfficeMore Local Wx3 Day HistoryHourly Weather Forecast\n\n## San Bernardino and Riverside County Valleys-The Inland Empire\n\n## Additional Forecasts and Information\n\nZone Area Forecast for San Bernardino and Riverside County Valleys-The Inland Empire\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\nLink to Local Radar Data\nLink to Satellite Data\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\nNational Digital Forecast Database Maximum Temperature Forecast\n\nHigh Temperature\n\nNational Digital Forecast Database Weather Element Forecast\n\nChance of Precipitation\n\nusa.gov",
+          "rawContent": "![National Oceanic and Atmospheric Administration](/build/images/header/noaa.d87e0251.png)\n![National Weather Service](/build/images/header/nws.4e6585d8.png)\n![United States Department of Commerce](/build/images/header/doc.b38ba91a.png)\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### [San Diego, CA](https://www.weather.gov/sgx)\n\n### Hazardous Weather Conditions\n\n![](images/track_land_zone.png)\n\n## March Air Reserve Base (KRIV)\n\n![](/images/wtf/large/skc.png)\n\nClear\n\n60°F\n\n16°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 55% |\n| **Wind Speed** | N 0 MPH |\n| **Barometer** | 29.93 in (1013.55 mb) |\n| **Dewpoint** | 44°F (7°C) |\n| **Visibility** | 10.00 mi |\n| **Last update** | 12 Dec 11:55 AM PST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ048)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=KRIV&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=33.8663&lon=-117.315&unit=0&lg=english&FcstType=graphical)\n\n## San Bernardino and Riverside County Valleys-The Inland Empire\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for San Bernardino and Riverside County Valleys-The Inland Empire](MapClick.php?zoneid=CAZ048)\n\n![](/images/wtf/maplegend_forecast-area.png)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n![Link to Local Radar Data](https://radar.weather.gov/ridge/standard/KSOX_0.gif \"Link to Local Radar Data\")\n![Link to Satellite Data](https://cdn.star.nesdis.noaa.gov/GOES17/ABI/SECTOR/psw/GEOCOLOR/600x600.jpg \"Link to Satellite Data\")\n\n#### Hourly Weather Forecast\n\n![](newimages/medium/hourlyweather.png)\n\n#### National Digital Forecast Database\n\n![National Digital Forecast Database Maximum Temperature Forecast](//graphical.weather.gov/images/thumbnail/latest_MaxMinT_pacsouthwest_thumbnail.png \"National Digital Forecast Database Maximum Temperature Forecast\")\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n![National Digital Forecast Database Weather Element Forecast](//graphical.weather.gov/images/thumbnail/latest_Wx_pacsouthwest_thumbnail.png \"National Digital Forecast Database Weather Element Forecast\")\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthwest.php?element=Wx)\n\n![usa.gov](/css/images/usa_gov.png)",
+          "score": 0.13374364958583834,
+          "publishedDate": null,
+          "id": "37d47f-03",
           "images": []
         },
         {
@@ -6132,9 +6401,58 @@
           "url": "https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11",
           "content": "Other Resources\n    *   Emergency Preparedness\n    *   Extreme Weather\n    *   Resources\n*   Senior Affairs Commission\n    *   About the Senior Affairs Commission\n    *   Reasonable Accommodations\n    *   Senior Affairs Commission Resource Library\n    *   Submit a Public Comment\n*   About Us\n    *   Welcome\n    *   Awards\n    *   Careers\n    *   Forms Library\n    *   Publications Library\n*   Contact Us\nImage 1Select LanguageImage 2​Image 3▼\n\nMENU\n\nSBCounty HomeVisionDepartmentsWork with UsE-Subscriptions\n\nHome Link Aging and Adult Services - Public Guardian\n*   Home\n*   Programs and Services\nAging [...] *   Aging\n    *   Aging and Disability Resource Connection (ADRC)\n    *   Area Plan\n    *   Family Caregiver Support Program (FCSP)\n    *   Health Insurance Counseling and Advocacy Program (HICAP)\n    *   Long-Term Care Ombudsman Program (LTCOP)\n    *   Multipurpose Senior Services Program (MSSP)\n    *   Nutrition Services\n    *   Senior Community Service Employment Program (SCSEP)\n    *   Senior Information and Assistance (SIA)\nAdult\n    *   Adult Protective Services (APS)\n    *   In-Home Supportive Services (IHSS)\nPublic Guardian\n    *   Age Wise\n    *   Office of the Public Guardian\nOther Resources\n    *   Emergency Preparedness\n    *   Extreme Weather\n    *   Resources [...] \n# Events Calendar\n## Filters\n### Venues:\n Open filter  Close filter\n\n Venues \n\nSelect\n*   Chemehuevi Department of Housing\n*   Department of Aging and Adult Services - Public Guardian, East Valley Region/Administration Office\n### Day:\n\n Open filter  Close filter\n\n Day\n- [x]  Monday  \n- [x]  Tuesday  \n- [x]  Wednesday  \n- [x]  Thursday  \n- [x]  Friday  \n- [x]  Saturday  \n- [x]  Sunday  \n### Time:\n\n Open filter  Close filter\n\n Time\n- [x]  All Day  \n- [x]  Morning  \n- [x]  Afternoon  \n- [x]  Evening  \n- [x]  Night  \n### City:\n\n Open filter  Close filter\n\n City \n\nSelect\n*   San Bernardino\n### Featured Events:\n\n Open filter  Close filter\n\n Featured Events \n\nSelect\n*   Show featured events only\n### Series:\n\n Open filter  Close filter\n\n Series \n\nSelect",
           "rawContent": "[Skip to content](https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11/#primary)\n\nCLOSE\n\nSBCOUNTY MENU\n\n[SBCounty Home](http://www.sbcounty.gov/ \"San Bernardino County Website\")[Vision](https://cao-vision.sbcounty.gov/ \"Countywide Vision\")[Departments](https://main.sbcounty.gov/departments \"San Bernardino County Contact Departments\")[Work with Us](https://www.governmentjobs.com/careers/sanbernardino \"Working in San Bernardino County\")[E-Subscriptions](https://service.govdelivery.com/accounts/CASANBE/subscriber/new?preferences=true \"E-Subscriptions\")\n\n[Home Link Aging and Adult Services - Public Guardian](https://daas.sbcounty.gov/ \"Aging and Adult Services - Public Guardian\")\n\nMENU\n\n*   [Home](https://daas.sbcounty.gov/)\n*   [Programs and Services](https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11/#)\n\nAging\n    *   [Aging](https://daas.sbcounty.gov/aging/)\n    *   [Aging and Disability Resource Connection (ADRC)](https://daas.sbcounty.gov/aging/adrc/)\n    *   [Area Plan](https://daas.sbcounty.gov/aging/area-plan/)\n    *   [Family Caregiver Support Program (FCSP)](https://daas.sbcounty.gov/aging/family-caregiver-support-program/)\n    *   [Health Insurance Counseling and Advocacy Program (HICAP)](https://daas.sbcounty.gov/aging/hicap/)\n    *   [Long-Term Care Ombudsman Program (LTCOP)](https://daas.sbcounty.gov/aging/ltcop/)\n    *   [Multipurpose Senior Services Program (MSSP)](https://daas.sbcounty.gov/aging/mssp/)\n    *   [Nutrition Services](https://daas.sbcounty.gov/aging/ocnp/)\n    *   [Senior Community Service Employment Program (SCSEP)](https://daas.sbcounty.gov/aging/scsep/)\n    *   [Senior Information and Assistance (SIA)](https://daas.sbcounty.gov/aging/senior-information-and-assistance-sia/)\n\nAdult\n    *   [Adult Protective Services (APS)](https://daas.sbcounty.gov/adult-protective-services/)\n    *   [In-Home Supportive Services (IHSS)](https://daas.sbcounty.gov/in-home-supportive-services/)\n\nPublic Guardian\n    *   [Age Wise](https://daas.sbcounty.gov/age-wise/)\n    *   [Office of the Public Guardian](https://daas.sbcounty.gov/office-of-the-public-guardian/)\n\nOther Resources\n    *   [Emergency Preparedness](https://daas.sbcounty.gov/emergency-preparedness/)\n    *   [Extreme Weather](https://daas.sbcounty.gov/extreme-weather/)\n    *   [Resources](https://daas.sbcounty.gov/resources-1/)\n\n*   [Senior Affairs Commission](https://daas.sbcounty.gov/senior-affairs-commission/)\n    *   [About the Senior Affairs Commission](https://daas.sbcounty.gov/senior-affairs-commission/about-the-senior-affairs-commission/)\n    *   [Reasonable Accommodations](https://daas.sbcounty.gov/senior-affairs-commission/reasonable-accommodations/)\n    *   [Senior Affairs Commission Resource Library](https://daas.sbcounty.gov/senior-affairs-commission/senior-affairs-commission-resource-library/)\n    *   [Submit a Public Comment](https://daas.sbcounty.gov/senior-affairs-commission/submit-a-public-comment/)\n\n*   [About Us](https://daas.sbcounty.gov/welcome/)\n    *   [Welcome](https://daas.sbcounty.gov/welcome/)\n    *   [Awards](https://daas.sbcounty.gov/awards/)\n    *   [Careers](https://daas.sbcounty.gov/careers/)\n    *   [Forms Library](https://daas.sbcounty.gov/forms-library/)\n    *   [Publications Library](https://daas.sbcounty.gov/publications-library/)\n\n*   [Contact Us](https://daas.sbcounty.gov/contact-us-2/)\n\n![Image 1](https://www.google.com/images/cleardot.gif)[Select Language![Image 2](https://www.google.com/images/cleardot.gif)​![Image 3](https://www.google.com/images/cleardot.gif)▼](https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11/#)\n\nMENU\n\n[SBCounty Home](http://www.sbcounty.gov/ \"San Bernardino County Website\")[Vision](https://cao-vision.sbcounty.gov/ \"Countywide Vision\")[Departments](https://main.sbcounty.gov/departments \"San Bernardino County Contact Departments\")[Work with Us](https://www.governmentjobs.com/careers/sanbernardino \"Working in San Bernardino Count\n\n[trimmed in recording]",
-          "score": 0.046481085499066134,
+          "score": 0.09649417601043256,
           "publishedDate": "Fri, 11 Dec 2026 00:00:00 GMT",
-          "id": "a118b9-02",
+          "id": "57ecdf-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "af75a069-3bab-466c-86ad-6d0a75fd8ea3"
+    },
+    "tavily Yucca Valley San Bernardino County road closure evacuation power shutoff wildfire flooding {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\",\"yucca-valley.org\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
+      "query": "Yucca Valley San Bernardino County road closure evacuation power shutoff wildfire flooding",
+      "responseTime": 6.13,
+      "images": [],
+      "results": [
+        {
+          "title": "Animal Shelter | Yucca Valley, CA",
+          "url": "https://www.yucca-valley.org/i-want-to/find/animal-shelter",
+          "content": "# Yucca Valley, CA\nHome Menu\n\nContact Us Sales Tax Sharing (AB 2854) Employment\n\nSearch\n\nCLOSE\n\n# Animal Shelter\n\nFont Size: + -\n\nShare & Bookmark Share & Bookmark, Press Enter to show all options, press Tab go to next option\n* Email\n* Facebook\n* LinkedIn\n* Twitter\n* Reddit [...] \n## Animal Shelter Operating Committee\nView the Operational Review for more details.\n\nShelter Committee Meetings  \n The Shelter Committee meets regularly on the third Thursday of each month at 5:30 p.m. in the Yucca Room, unless otherwise noticed.  \n   \n Click here to view meeting agendas and minutes.\n\nThese meetings are open to the public and designed to be collaborative and informative. Your input is valuable as we work together to support the mission and future of the Yucca Valley Animal Shelter.\n\nCouncil Member, Committee Member  \n Jeff Drozd  \n Email\n\nMayor Pro Tem, Chair  \n Jim Schooler  \n Email\n\nOutcome Statistics\n\nNovember 2026 Outcome Statistics\n\nOctober 2026 Outcome Statistics\n\nSeptember 2026 Outcome Statistics\n\nAugust 2026 Outcome Statistics\n\nJuly 2026 Outcome Statistics\n\nJune 2026 Outcome Statistics [...] \n\nMay 2026 Outcome Statistics\n\nApril 2026 Outcome Statistics\n\nMarch 2026 Outcome Statistics\n\nFebruary 2026 Outcome Statistics\n\nJanuary 2026 Outcome Statistics\n\nJanuary - December 2025 Outcome Statistics\n\nBecome a Rescue Partner\n\nAnimal Rescue Group Application\n\nResources\n* Turning in Animals to the Shelter\n* Area Animal Shelter Locations\n* Animal Shelter Satisfaction Survey\n* Animal Shelter Fee Schedule\n* Practice Petiquette\n* Lost and Found Pets\nVolunteer\n\nLearn more about becoming a volunteer.\n\nHow are we doing?\n\nTake our Animal Shelter Satisfaction Survey.",
+          "rawContent": "# Yucca Valley, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Contact Us](/our-town/departments) [Sales Tax Sharing (AB 2854)](/our-town/departments/finance-division/ab-2854-reporting) [Employment](/i-want-to/apply-for-a/town-job)\n\n[Search](javascript:void(0);)\n\n[CLOSE](#)\n\n# Animal Shelter\n\n[Font Size:](javascript:void(0); \"default font size\") [+](javascript:void(0); \"larger font size\") [-](javascript:void(0); \"smaller font size\")\n\n[Share & Bookmark](javascript:void(0); \"Click to expand Share & Bookmark options\") Share & Bookmark, Press Enter to show all options, press Tab go to next option\n\n* [Email](mailto:?subject=Social%20Share&body=https%3A%2F%2Fwww.yucca-valley.org%2Four-town%2Fdepartments%2Fcommunity-development%2Fanimal-care-and-control%2Fanimal-shelter \"Click to submit an email online\")\n* [Facebook](javascript:shareLink('facebook') \"Click to share with Facebook\")\n* [LinkedIn](javascript:shareLink('linkedin') \"Click to share with LinkedIn\")\n* [Twitter](javascript:shareLink('twitter') \"Click to share with Twitter\")\n* [Reddit](javascript:shareLink('reddit') \"Click to share with Reddit\")\n\n[Feedback](javascript:void(0); \"Click to submit an email to feedback\") [Print](javascript:window.print(); \"Click to print this page\")\n\nYucca Valley Animal Shelter receives animals from the Town of Yucca Valley and Morongo Basin. We provide care and shelter to lost pets until we can reunite them with their owners and take in animals that have been relinquished by people who can no longer care for them.\n\nYucca Valley Animal Shelter is currently operating at **184.21****% capacity.**\n\n**Shelter Capacity:**\n\n57 Medium/Large Dogs\n\n37 Cat Kennels\n\n**12/12****/2026 Population:**\n\n105 Dogs\n\n15 Cats\n\n0 Others\n\n\\*Population is updated daily by 2pm, Mon-Fri\n\n### Find Your Pet Today\n\n[Adoptables](https://www.yucca-valley.org/our-town/departments/community-development/animal-care-and-control/animal-shelter/adoptable-pets/) [Rescue Release Only](https://www.yucca-valley.org/our-town/departments/community-development/animal-care-and-control/animal-shelter/rescue-release-only) [Stray and Found](https://www.yucca-valley.org/our-town/departments/community-development/animal-care-and-control/animal-shelter/stray-found-pets)\n\n### Learn More\n\nEvents\n\nAnimal Shelter Committee & Operational Review\n\n## Animal Shelter Operating Committee\n\nIn an ongoing effort to enhance the care and services provided by the Yucca Valley Animal Shelter, the Town has established the Yucca Valley Animal Shelter Operating Committee. This newly formed committee is dedicated to reviewing shelter operations, engaging with the community and exploring opportunities for improvement through open, workshop-style discussions. The committee is led jointly by Council member Jeff Drozd and Mayor Pro Tem Jim Schooler.\n\nView the [Operational Review](https://www.yucca-valley.org/our-town/departments/community-development/animal-control/operational-review) for more details.\n\n**Shelter Committee Meetings**  \n The Shelter Committee meets regularly on the third Thursday of each month at 5:30 p.m. in the Yucca Room, unless otherwise noticed.  \n   \n [Click here to view meeting agendas and minutes.](/?splash=https%3a%2f%2fyuccavalleyca.portal.civicclerk.com%2f&____isexternal=true)\n\nThese meetings are open to the public and designed to be collaborative and informative. Your input is valuable as we work together to support the mission and future of the Yucca Valley Animal Shelter.\n\nCouncil Member, Committee Member  \n Jeff Drozd  \n [Email](mailto:jdrozd@yucca-valley.org)\n\nMayor Pro Tem, Chair  \n Jim Schooler  \n [Email](mailto:jschooler@yucca-valley.org)\n\nOutcome Statistics\n\n[November 2026 Outcome Statistics](/home/showpublisheddocument/10344/639317288631930000)\n\n[October 2026 Outcome Statistics](/home/showpublisheddocument/10270/639292946549900000)\n\n[September 2026 Outcome Statistics](/home/showpublisheddocument/10174/639265524166300000)\n\n[August 2026 Outcome Statistics](/home/showpublisheddocument/10061\n\n[trimmed in recording]",
+          "score": 0.091544405,
+          "publishedDate": null,
+          "id": "ed70a9-00",
+          "images": []
+        },
+        {
+          "title": "Behavioral Health Commission Meeting – DBH Internet Website",
+          "url": "https://wp.sbcounty.gov/dbh/event/behavioral-health-commission-meeting-2/2027-01-07",
+          "content": "Loading Events\n\n« All Events\n\n# Behavioral Health Commission Meeting\n\nBehavioral Health Commission Meeting\n\nBehavioral Health Commission Meeting\n\nThe General Sessions will take place on the first Thursday of each month from 12:00 PM to 2:00 PM. The location for these meetings will remain at the Behavioral Health Services Auditorium located at 850 E. Foothill Blvd., Room F120, Rialto, with satellite locations available. Designated parking spots are available for commissioners in the front area of the Auditorium building.\n\nNext meeting will be held on Thursday from Noon – 2 p.m.\n\nSatellite Locations available for public attendance.\n\nApple Valley Clinic  \n18818 Highway 18, Apple Valley\n\nYucca Valley  \n58945 Business Center Drive, Yucca Valley [...] \n\n##### Share Event\n\n##### Share Event\n\n## Details\n\n## Venue\n\n## Related Events\n\nLogo with a teal magnifying glass on the left and a teal arrow pointing right. The text reads “FINDINGS to the FRONTLINE” in bold, followed by “VA Suicide Prevention Research Dissemination CyberSeminar Series” underneath.\n\n### Lessons Learned from the Coping Long-Term with Active Suicide Program (CLASP)\n\n12:00pm - 1:00pm\n\nCultural Competency Advisory Committee Meeting\n\n### Cultural Competency Advisory Committee (CCAC) Meeting\n\n1:00pm - 2:30pm\n\nVeterans Awareness\n\n### Veterans Awareness Subcommittee\n\n3:00pm - 4:30pm\n\nAsian Pacific Islander Awareness Subcommittee (1)\n\n### Asian Pacific Islander Awareness Subcommittee\n\n10:00am - 11:30am",
+          "rawContent": "![Loading Events](https://wp.sbcounty.gov/dbh/wp-content/plugins/the-events-calendar/src/resources/images/tribe-loading.gif)\n\n[« All Events](https://wp.sbcounty.gov/dbh/events/)\n\n# Behavioral Health Commission Meeting\n\n![Behavioral Health Commission Meeting](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Behavioral-Health-Commission-Meeting.jpg)\n\n**Behavioral Health Commission Meeting**\n\nThe General Sessions will take place on the first Thursday of each month from 12:00 PM to 2:00 PM. The location for these meetings will remain at the Behavioral Health Services Auditorium located at 850 E. Foothill Blvd., Room F120, Rialto, with satellite locations available. Designated parking spots are available for commissioners in the front area of the Auditorium building.\n\nNext meeting will be held on **Thursday from Noon – 2 p.m.**\n\n**Satellite Locations available for public attendance.**\n\nApple Valley Clinic  \n18818 Highway 18, Apple Valley\n\nYucca Valley  \n58945 Business Center Drive, Yucca Valley\n\n##### Share Event\n\n##### Share Event\n\n## Details\n\n## Venue\n\n## Related Events\n\n![Logo with a teal magnifying glass on the left and a teal arrow pointing right. The text reads “FINDINGS to the FRONTLINE” in bold, followed by “VA Suicide Prevention Research Dissemination CyberSeminar Series” underneath.](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/findingstothefrontline-426x240.png)\n\n### Lessons Learned from the Coping Long-Term with Active Suicide Program (CLASP)\n\n12:00pm - 1:00pm\n\n![Cultural Competency Advisory Committee Meeting](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Cultural-Competency-Advisory-Committee-Meeting-Calendar-Image-V3-1-300x169.jpg)\n\n### Cultural Competency Advisory Committee (CCAC) Meeting\n\n1:00pm - 2:30pm\n\n![Veterans Awareness](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Veterans-Awareness-Subcommittee-Calendar-Image-V6-300x169.jpg)\n\n### Veterans Awareness Subcommittee\n\n3:00pm - 4:30pm\n\n![Asian Pacific Islander Awareness Subcommittee (1)](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Asian-Pacific-Islander-Awareness-Subcommittee-1-300x169.jpg)\n\n### Asian Pacific Islander Awareness Subcommittee\n\n10:00am - 11:30am\n\n![Suicide Prevention Awareness Subcommittee](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Suicide-Prevention-Awareness-Subcommittee-Calendar-Image-V3-426x240.jpg)\n\n### Suicide Prevention Awareness Subcommittee\n\n10:00am - 11:30am\n\n![Spirituality Awareness Subcommittee Calendar Image V1](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Spirituality-Awareness-Subcommittee-Calendar-Image-V1-426x240.jpg)\n\n### Spirituality Awareness Subcommittee\n\n1:00pm - 2:30pm\n\n![Mental Health and Substance Use Awareness Subcommittee](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Mental-Health-and-Substance-Use-Awareness-Subcommittee-Calendar-Image-V3-426x240.jpg)\n\n### Mental Health and Substance Use Awareness Subcommittee\n\n10:00am - 11:30am\n\n![Disabilities Awareness Subcommittee](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/Disabilities-Awareness-Subcommittee-Calendar-Image-V2-426x240.jpg)\n\n### Disabilities Awareness Subcommittee\n\n10:00am - 11:30am\n\nEvent information is subject to change without notice. All events can be saved to Outlook using the Export button.\n\n©2026 San Bernardino County | [Department of Behavioral Health](/dbh/) | [Privacy Policy](https://main.sbcounty.gov/policy/) | [Accessibility](https://main.sbcounty.gov/ada-notice/) | [Newsletter Sign-up](https://public.govdelivery.com/accounts/CASANBE/subscriber/new?topic_id=CASANBE_647) | [Site Map](https://wp.sbcounty.gov/dbh/wp-content/uploads/sites/121/2022/12/New-Site-Map_3_31_22.pdf)",
+          "score": 0.06447042277208279,
+          "publishedDate": null,
+          "id": "d47a31-01",
+          "images": []
+        },
+        {
+          "title": "Events Calendar - Sheriff's Department - San Bernardino County",
+          "url": "https://wp.sbcounty.gov/sheriff/community-events-calendar/summary",
+          "content": "Victor Valley · Victorville · Yucaipa · Yucca Valley · Corrections / Jails · Central Detention Center · Court Services · Glen Helen",
+          "rawContent": null,
+          "score": 0.05858113214267986,
+          "publishedDate": null,
+          "id": "ee88e1-02",
+          "images": []
+        },
+        {
+          "title": "Tag: <span>Alaska Native Heritage</span> - DAAS-PG",
+          "url": "https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11",
+          "content": "Other Resources\n    *   Emergency Preparedness\n    *   Extreme Weather\n    *   Resources\n*   Senior Affairs Commission\n    *   About the Senior Affairs Commission\n    *   Reasonable Accommodations\n    *   Senior Affairs Commission Resource Library\n    *   Submit a Public Comment\n*   About Us\n    *   Welcome\n    *   Awards\n    *   Careers\n    *   Forms Library\n    *   Publications Library\n*   Contact Us\nImage 1Select LanguageImage 2​Image 3▼\n\nMENU\n\nSBCounty HomeVisionDepartmentsWork with UsE-Subscriptions\n\nHome Link Aging and Adult Services - Public Guardian\n*   Home\n*   Programs and Services\nAging [...] \n# Events Calendar\n## Filters\n### Venues:\n Open filter  Close filter\n\n Venues \n\nSelect\n*   Chemehuevi Department of Housing\n*   Department of Aging and Adult Services - Public Guardian, East Valley Region/Administration Office\n### Day:\n\n Open filter  Close filter\n\n Day\n- [x]  Monday  \n- [x]  Tuesday  \n- [x]  Wednesday  \n- [x]  Thursday  \n- [x]  Friday  \n- [x]  Saturday  \n- [x]  Sunday  \n### Time:\n\n Open filter  Close filter\n\n Time\n- [x]  All Day  \n- [x]  Morning  \n- [x]  Afternoon  \n- [x]  Evening  \n- [x]  Night  \n### City:\n\n Open filter  Close filter\n\n City \n\nSelect\n*   San Bernardino\n### Featured Events:\n\n Open filter  Close filter\n\n Featured Events \n\nSelect\n*   Show featured events only\n### Series:\n\n Open filter  Close filter\n\n Series \n\nSelect [...] \n### Virtual Events:\nHome Link Aging and Adult Services - Public Guardian\n\nAging and Adult Services - Public Guardian \n\nSite File Archive\n\nSan Bernardino County Website\n\nPrivacy Policy | Accessibility | Contact Us\n\n© 2026 San Bernardino County\n\n To report suspected abuse or neglect of older adults or individuals with disabilities,   \n please call 877-565-2020, 24-hours a day, 7 days a week, 365-days a year.  \n  \n For information and assistance, call 800-510-2020, Monday through Friday, 8 a.m.   \n to 5 p.m., excluding legal holidays. \n\nImage 4: San Bernardino County Update - SBCounty.govClose subscription dialog\n\nSign up for the latest news and updates from San Bernardino County",
+          "rawContent": "[Skip to content](https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11/#primary)\n\nCLOSE\n\nSBCOUNTY MENU\n\n[SBCounty Home](http://www.sbcounty.gov/ \"San Bernardino County Website\")[Vision](https://cao-vision.sbcounty.gov/ \"Countywide Vision\")[Departments](https://main.sbcounty.gov/departments \"San Bernardino County Contact Departments\")[Work with Us](https://www.governmentjobs.com/careers/sanbernardino \"Working in San Bernardino County\")[E-Subscriptions](https://service.govdelivery.com/accounts/CASANBE/subscriber/new?preferences=true \"E-Subscriptions\")\n\n[Home Link Aging and Adult Services - Public Guardian](https://daas.sbcounty.gov/ \"Aging and Adult Services - Public Guardian\")\n\nMENU\n\n*   [Home](https://daas.sbcounty.gov/)\n*   [Programs and Services](https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11/#)\n\nAging\n    *   [Aging](https://daas.sbcounty.gov/aging/)\n    *   [Aging and Disability Resource Connection (ADRC)](https://daas.sbcounty.gov/aging/adrc/)\n    *   [Area Plan](https://daas.sbcounty.gov/aging/area-plan/)\n    *   [Family Caregiver Support Program (FCSP)](https://daas.sbcounty.gov/aging/family-caregiver-support-program/)\n    *   [Health Insurance Counseling and Advocacy Program (HICAP)](https://daas.sbcounty.gov/aging/hicap/)\n    *   [Long-Term Care Ombudsman Program (LTCOP)](https://daas.sbcounty.gov/aging/ltcop/)\n    *   [Multipurpose Senior Services Program (MSSP)](https://daas.sbcounty.gov/aging/mssp/)\n    *   [Nutrition Services](https://daas.sbcounty.gov/aging/ocnp/)\n    *   [Senior Community Service Employment Program (SCSEP)](https://daas.sbcounty.gov/aging/scsep/)\n    *   [Senior Information and Assistance (SIA)](https://daas.sbcounty.gov/aging/senior-information-and-assistance-sia/)\n\nAdult\n    *   [Adult Protective Services (APS)](https://daas.sbcounty.gov/adult-protective-services/)\n    *   [In-Home Supportive Services (IHSS)](https://daas.sbcounty.gov/in-home-supportive-services/)\n\nPublic Guardian\n    *   [Age Wise](https://daas.sbcounty.gov/age-wise/)\n    *   [Office of the Public Guardian](https://daas.sbcounty.gov/office-of-the-public-guardian/)\n\nOther Resources\n    *   [Emergency Preparedness](https://daas.sbcounty.gov/emergency-preparedness/)\n    *   [Extreme Weather](https://daas.sbcounty.gov/extreme-weather/)\n    *   [Resources](https://daas.sbcounty.gov/resources-1/)\n\n*   [Senior Affairs Commission](https://daas.sbcounty.gov/senior-affairs-commission/)\n    *   [About the Senior Affairs Commission](https://daas.sbcounty.gov/senior-affairs-commission/about-the-senior-affairs-commission/)\n    *   [Reasonable Accommodations](https://daas.sbcounty.gov/senior-affairs-commission/reasonable-accommodations/)\n    *   [Senior Affairs Commission Resource Library](https://daas.sbcounty.gov/senior-affairs-commission/senior-affairs-commission-resource-library/)\n    *   [Submit a Public Comment](https://daas.sbcounty.gov/senior-affairs-commission/submit-a-public-comment/)\n\n*   [About Us](https://daas.sbcounty.gov/welcome/)\n    *   [Welcome](https://daas.sbcounty.gov/welcome/)\n    *   [Awards](https://daas.sbcounty.gov/awards/)\n    *   [Careers](https://daas.sbcounty.gov/careers/)\n    *   [Forms Library](https://daas.sbcounty.gov/forms-library/)\n    *   [Publications Library](https://daas.sbcounty.gov/publications-library/)\n\n*   [Contact Us](https://daas.sbcounty.gov/contact-us-2/)\n\n![Image 1](https://www.google.com/images/cleardot.gif)[Select Language![Image 2](https://www.google.com/images/cleardot.gif)​![Image 3](https://www.google.com/images/cleardot.gif)▼](https://daas.sbcounty.gov/events/tag/alaska-native-heritage/day/2026-12-11/#)\n\nMENU\n\n[SBCounty Home](http://www.sbcounty.gov/ \"San Bernardino County Website\")[Vision](https://cao-vision.sbcounty.gov/ \"Countywide Vision\")[Departments](https://main.sbcounty.gov/departments \"San Bernardino County Contact Departments\")[Work with Us](https://www.governmentjobs.com/careers/sanbernardino \"Working in San Bernardino Count\n\n[trimmed in recording]",
+          "score": 0.05527708334615179,
+          "publishedDate": "Fri, 11 Dec 2026 00:00:00 GMT",
+          "id": "9a6bd9-03",
           "images": []
         },
         {
@@ -6142,24 +6460,14 @@
           "url": "https://wp.sbcounty.gov/hs/events/category/cfs/day/2026-12-10",
           "content": "Title: Events for December 10, 2026 › CFS › – Human Services | San Bernardino County\n&lt;iframe src=\"https://www.googletagmanager.com/ns.html? id=GTM-NZKPFJT\" title=\"Google Tag Manager\"&gt;&lt;/iframe&gt; Skip to content CLOSE SBCOUNTY MENU SBCounty Home Vision Departments Work with Us E-Subscriptions Home Link Human Services MENU Calendar Resources Connections About US Hotlines Departments MENU SBCounty Home Vision Departments Work with Us E-Subscriptions Home Link Human Services Calendar Resources Connections About US Hotlines Departments 0 events found. Notice No events scheduled for December 10, 2026. CFS Events CFS Events Search and Views Navigation Search Enter Keyword. Search for Events by Keyword. Find Events Hide filters Event Views Navigation Day List Month Day Summary Events for December 10, 2026 Today 12/10/2026 December 10, 2026 Select date. Filters Changing any of the form inputs will cause the list of events to refresh with the filtered results. Done Clear Event Category : Open filter Close filter Event Category Cost ($) : Open filter Close filter Cost ($) $0 - $0 Venues : Open filter Close filter Venues Day : Open filter Close filter Day Monday Tuesday Wednesday Thursday Friday Saturday Sunday Time : Open filter Close filter Time All Day Morning Afternoon Evening Night Previous Day Next Day Subscribe to calendar Google Calendar iCalendar Outlook 365 Outlook Live Export .ics file Export Outlook .ics file.",
           "rawContent": null,
-          "score": 0.040876271640058,
+          "score": 0.054361652700824985,
           "publishedDate": null,
-          "id": "2a5823-03",
-          "images": []
-        },
-        {
-          "title": "Jo Koy Is Coming To San Diego",
-          "url": "https://www.kpbs.org/events/2026/12/10/jo-koy-is-coming-to-san-diego",
-          "content": "    *   Basement Beats\n    *   One of Their Own\n    *   Voices del Valle\n    *   ScreenTime\n    *   The Finest\n    *   Rap Diego\n    *   Free Jane\n    *   Stripper Energy\n    *   San Diego News Now\n    *   KPBS Midday Edition\n    *   Freeway Exit\n    *   KPBS Roundtable\n    *   Cinema Junkie\n    *   KPBS Investigates\n    *   Port of Entry\n    *   The Parker Edison Project\n    *   Everybody's Doing It With Miss Lolly\n    *   San Diego Conversations\n    *   The KPBS Summer Music Series\n    *   Rad Scientist\n    *   My First Day\n    *   Device [...] \n# Jo Koy Is Coming To San Diego\nGet Tickets\n\nThursday, December 10, 2026 at 8 PM\n*   Add to Google Calendar\n*   Add to Outlook Calendar\n*   Download ICS file [...] \n## Event Supported By\nSan Diego Civic Theatre\n\nkarolinaelliott955@gmail.com\n\n## San Diego Civic Theatre \n\n1100 Third Avenue\n\nSan Diego, California 92101\n\n619-570-1100\n\ninfo@sandiegotheatres.org",
-          "rawContent": "[![Image 1: KPBS](https://cdn.kpbs.org/dims4/default/cd97d69/2147483647/strip/true/crop/935x260+0+0/resize/267x74!/quality/90/?url=http%3A%2F%2Fkpbs-brightspot.s3.us-west-2.amazonaws.com%2F63%2F77%2Ff1dd4b4c432990a1b22eb0317a81%2Fkpbs-header-logo.png)](https://www.kpbs.org/)\n\nSearch Query Show Search\n\n*   [ELECTION RESULTS](https://www.kpbs.org/tags/elections)  \n*   \n[News](https://www.kpbs.org/)  \n    *   [Local](https://www.kpbs.org/news/local)\n    *   [National](https://www.kpbs.org/news/national)\n    *   [International](https://www.kpbs.org/news/international)\n    *   [Noticias en español](https://www.kpbs.org/noticias)\n    *   [Investigations](https://www.kpbs.org/tags/investigations-desk)\n    *   [North County](https://www.kpbs.org/tags/north-county)\n    *   [South Bay](https://www.kpbs.org/tags/south-bay)\n    *   [All News Sections](https://www.kpbs.org/all-sections)\n\n    *   [Local](https://www.kpbs.org/news/local)\n    *   [National](https://www.kpbs.org/news/national)\n    *   [International](https://www.kpbs.org/news/international)\n    *   [Noticias en español](https://www.kpbs.org/noticias)\n    *   [Investigations](https://www.kpbs.org/tags/investigations-desk)\n    *   [North County](https://www.kpbs.org/tags/north-county)\n    *   [South Bay](https://www.kpbs.org/tags/south-bay)\n    *   [All News Sections](https://www.kpbs.org/all-sections)\n\n*   \nFeatured Projects  \n    *   [America 250](https://www.kpbs.org/america250)\n    *   [Border Brief](https://www.kpbs.org/news/series/border-brief)\n    *   [Data Visualization Projects](https://www.kpbs.org/data-visualizations)\n    *   [Holiday Gift Guide](https://www.kpbs.org/news/arts-culture/2026/11/24/holiday-gift-guide-san-diego-2026)\n    *   [KPBS Families](https://www.kpbs.org/tags/parenting)\n    *   [Línea Directa | WhatsApp en español](https://www.kpbs.org/noticias/linea-directa)\n    *   [One Small Step](https://www.kpbs.org/onesmallstep)\n    *   [Public Matters](https://www.kpbs.org/public-matters)\n    *   [Voter Hub](https://www.kpbs.org/tags/elections)\n\n    *   [America 250](https://www.kpbs.org/america250)\n    *   [Border Brief](https://www.kpbs.org/news/series/border-brief)\n    *   [Data Visualization Projects](https://www.kpbs.org/data-visualizations)\n    *   [Holiday Gift Guide](https://www.kpbs.org/news/arts-culture/2026/11/24/holiday-gift-guide-san-diego-2026)\n    *   [KPBS Families](https://www.kpbs.org/tags/parenting)\n    *   [Línea Directa | WhatsApp en español](https://www.kpbs.org/noticias/linea-directa)\n    *   [One Small Step](https://www.kpbs.org/onesmallstep)\n    *   [Public Matters](https://www.kpbs.org/public-matters)\n    *   [Voter Hub](https://www.kpbs.org/tags/elections)\n\n*   \n[Arts & Culture](https://www.kpbs.org/news/arts-culture)  \n    *   [Arts & Culture Stories](https://www.kpbs.org/news/arts-culture)\n    *   [Arts Calendar](https://www.kpbs.org/events/arts)\n    *   [Black Arts & Culture](https://www.kpbs.org/tags/black-culture)\n    *   [Museum A Month](https://www.kpbs.org/news/series/museum-a-month)\n    *   [One Book, One San Diego](https://www.kpbs.org/one-book-one-san-diego)\n    *   [Weekend Arts Preview](https://www.kpbs.org/tags/weekend-preview-stories)\n    *   [Soccer a la Frontera](https://www.kpbs.org/news/series/soccer-a-la-frontera)\n    *   [Cinema Junkie](https://www.kpbs.org/podcasts/cinema-junkie)\n    *   [The Finest Podcast](https://www.kpbs.org/podcasts/thefinestpodcast)\n    *   [Freeway Exit Podcast](https://www.kpbs.org/podcasts/freeway-exit)\n    *   [The Parker Edison Project Podcast](https://www.kpbs.org/podcasts/the-parker-edison-project)\n    *   [Port of Entry Podcast](https://www.kpbs.org/podcasts/port-of-entry)\n    *   [Everybody's Doing It With Miss Lolly Podcast](https://www.kpbs.org/podcasts/everybodys-doing-it-with-miss-lolly)\n    *   [Voices del Valle Podcast](https://www.kpbs.org/podcasts/voices-del-valle)\n\n    *   [Arts & Culture Stories](https://www.kpbs.org/news/arts-culture)\n    *   [Arts Calendar](https://w\n\n[trimmed in recording]",
-          "score": 0.025822187287019415,
-          "publishedDate": null,
-          "id": "d12ce2-04",
+          "id": "abaecc-04",
           "images": []
         }
       ],
       "answer": null,
-      "requestId": "98e8b45d-09d5-41b7-bdcc-e73ee1f38baf"
+      "requestId": "34472b50-cd73-43b5-aeb4-f983e1938a58"
     }
   },
   "command": "npm run check -- trips/desert-freeze.json --depart \"tomorrow 07:00\""

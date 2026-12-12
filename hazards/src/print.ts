@@ -45,6 +45,16 @@ export function printSummary(r: CheckResult, dataSource: string) {
   if (here.length === 0) console.log("  In effect around your arrival: nothing");
   for (const f of here) console.log(`  ⚠ ${f.title}, ${f.timing}  [${f.verification}, ${f.source.name}]`);
 
+  const prof = r.destination_profile;
+  if ("status" in prof) {
+    console.log(`  Officials ${prof.name}${prof.identified_by ? ` (${prof.identified_by.domain})` : ""} [${prof.status}]`);
+    for (const [k, f] of Object.entries(prof.fields)) if (f) console.log(`           ${k.replace("_", " ")}: ${f.value}`);
+    for (const u of prof.unknown) console.log(`           unknown: ${u}`);
+    if (prof.city_attempt && prof.city_attempt.outcome !== "identified") {
+      const c = prof.city_attempt;
+      console.log(`           city "${c.city}": ${c.outcome.replace("_", " ")}${c.candidates.length ? ` (${c.candidates.map((x) => x.domain).join(", ")})` : ""}; using the county`);
+    }
+  } else console.log(`  Officials ${"error" in prof ? `failed: ${prof.error}` : `skipped: ${prof.skipped}`}`);
   const reports = r.local_reports;
   if ("results" in reports) {
     console.log(`  Local reports (past week, pages fetched within ${reports.options.maxAgeHours} h): ${reports.results.length} result(s) from ${reports.queries.map((q) => `"${q}"`).join(", ")}`);

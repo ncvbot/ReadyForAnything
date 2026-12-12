@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 import { normalize } from "../src/reports/rules.js";
 import { findingTitled, load, replay } from "./helpers.js";
-import { TEST_PAGE_URLS } from "./report-pages.js";
+import { TAMPERED, TEST_PAGE_URLS } from "./report-pages.js";
 
 test("Claude extracts the evacuation warning and road closure, and nothing from the other pages", async () => {
   const r = await replay(await load("oc-coast-reports-test-edit"), "oc-coast");
@@ -36,18 +36,18 @@ test("tampered extraction: rules drop the fabricated quote and the off-route pla
   const r = await replay(await load("oc-coast-verifier-test-edit"), "oc-coast");
   assert.ok("audit" in r.report_check);
   const rejected = r.report_check.audit.rejected;
-  const why = (prefix: string) => rejected.find((x) => x.title.startsWith(prefix));
+  const why = (title: string) => rejected.find((x) => x.title === title);
 
-  assert.deepEqual([why("TEST EDIT fabricated")?.stage, why("TEST EDIT fabricated")?.reason], ["rules", "quote not found in the page"]);
-  assert.deepEqual([why("TEST EDIT elsewhere")?.stage, why("TEST EDIT elsewhere")?.reason], ["rules", "place is not on this trip"]);
-  assert.equal(why("TEST EDIT overstated")?.stage, "verifier");
-  assert.match(why("TEST EDIT overstated")?.reason ?? "", /^unsupported/);
-  assert.equal(why("TEST EDIT out of scope")?.stage, "verifier");
-  assert.match(why("TEST EDIT out of scope")?.reason ?? "", /^out_of_scope/);
+  assert.deepEqual([why(TAMPERED.fabricated)?.stage, why(TAMPERED.fabricated)?.reason], ["rules", "quote not found in the page"]);
+  assert.deepEqual([why(TAMPERED.elsewhere)?.stage, why(TAMPERED.elsewhere)?.reason], ["rules", "place is not on this trip"]);
+  assert.equal(why(TAMPERED.overstated)?.stage, "verifier");
+  assert.match(why(TAMPERED.overstated)?.reason ?? "", /^unsupported/);
+  assert.equal(why(TAMPERED.outOfScope)?.stage, "verifier");
+  assert.match(why(TAMPERED.outOfScope)?.reason ?? "", /^out_of_scope/);
 
   // Only the two genuine items survive.
   assert.equal(r.findings.filter((f) => f.basis === "report").length, 2);
-  assert.equal(findingTitled(r, "TEST EDIT overstated: evacuation order for all of Laguna Beach"), undefined);
+  assert.equal(findingTitled(r, TAMPERED.overstated), undefined);
 });
 
 test("real recordings: junk search pages never reach Claude", async () => {

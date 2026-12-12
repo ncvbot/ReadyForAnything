@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-12-12T20:08:59.124Z",
-  "note": "Real data, recorded 2026-12-12. Coastal destination next morning; the inland part of the route is under the Wind Advisory; ordinary high tide.",
+  "recorded_at": "2026-12-12T20:27:25.346Z",
+  "note": "Real data, recorded 2026-12-12. Coastal destination next morning; the inland part of the route is under the Wind Advisory; ordinary high tide; City of Laguna Beach.",
   "responses": {
     "GET https://router.project-osrm.org/route/v1/driving/-117.74,33.65;-117.7854,33.5427?overview=full&geometries=geojson&steps=true": {
       "code": "Ok",
@@ -1792,7 +1792,7 @@
         }
       ]
     },
-    "GET https://api.weather.gov/points/33.6264,-117.7191": {
+    "GET https://api.weather.gov/points/33.6108,-117.7242": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
         "county": "https://api.weather.gov/zones/county/CAC059",
@@ -1800,10 +1800,10 @@
         "timeZone": "America/Los_Angeles",
         "gridId": "SGX",
         "gridX": 43,
-        "gridY": 57,
+        "gridY": 56,
         "relativeLocation": {
           "properties": {
-            "city": "Laguna Hills"
+            "city": "Laguna Woods"
           }
         }
       }
@@ -1820,6 +1820,38 @@
         "relativeLocation": {
           "properties": {
             "city": "Irvine"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/33.6264,-117.7191": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
+        "county": "https://api.weather.gov/zones/county/CAC059",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ554",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 43,
+        "gridY": 57,
+        "relativeLocation": {
+          "properties": {
+            "city": "Laguna Hills"
+          }
+        }
+      }
+    },
+    "GET https://api.weather.gov/points/33.5729,-117.7632": {
+      "properties": {
+        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ552",
+        "county": "https://api.weather.gov/zones/county/CAC059",
+        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ552",
+        "timeZone": "America/Los_Angeles",
+        "gridId": "SGX",
+        "gridX": 41,
+        "gridY": 55,
+        "relativeLocation": {
+          "properties": {
+            "city": "Laguna Beach"
           }
         }
       }
@@ -1856,15 +1888,15 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.5729,-117.7632": {
+    "GET https://api.weather.gov/points/33.5427,-117.7854": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ552",
         "county": "https://api.weather.gov/zones/county/CAC059",
         "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ552",
         "timeZone": "America/Los_Angeles",
         "gridId": "SGX",
-        "gridX": 41,
-        "gridY": 55,
+        "gridX": 40,
+        "gridY": 54,
         "relativeLocation": {
           "properties": {
             "city": "Laguna Beach"
@@ -1904,38 +1936,6 @@
         }
       }
     },
-    "GET https://api.weather.gov/points/33.5427,-117.7854": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ552",
-        "county": "https://api.weather.gov/zones/county/CAC059",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ552",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 40,
-        "gridY": 54,
-        "relativeLocation": {
-          "properties": {
-            "city": "Laguna Beach"
-          }
-        }
-      }
-    },
-    "GET https://api.weather.gov/points/33.6108,-117.7242": {
-      "properties": {
-        "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
-        "county": "https://api.weather.gov/zones/county/CAC059",
-        "fireWeatherZone": "https://api.weather.gov/zones/fire/CAZ554",
-        "timeZone": "America/Los_Angeles",
-        "gridId": "SGX",
-        "gridX": 43,
-        "gridY": 56,
-        "relativeLocation": {
-          "properties": {
-            "city": "Laguna Woods"
-          }
-        }
-      }
-    },
     "GET https://api.weather.gov/points/33.6385,-117.7305": {
       "properties": {
         "forecastZone": "https://api.weather.gov/zones/forecast/CAZ554",
@@ -1952,116 +1952,15 @@
         }
       }
     },
-    "GET https://api.weather.gov/zones/forecast/CAZ554": {
-      "properties": {
-        "name": "Orange County Inland"
-      }
-    },
     "GET https://api.weather.gov/zones/forecast/CAZ552": {
       "properties": {
         "name": "Orange County Coastal"
       }
     },
-    "GET https://api.weather.gov/alerts/active?zone=CAZ554": {
-      "@context": [
-        "https://geojson.org/geojson-ld/geojson-context.jsonld",
-        {
-          "@version": "1.1",
-          "wx": "https://api.weather.gov/ontology#",
-          "@vocab": "https://api.weather.gov/ontology#"
-        }
-      ],
-      "type": "FeatureCollection",
-      "features": [
-        {
-          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
-          "type": "Feature",
-          "geometry": null,
-          "properties": {
-            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
-            "@type": "wx:Alert",
-            "id": "urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
-            "areaDesc": "Orange County Inland",
-            "geocode": {
-              "SAME": [
-                "006059"
-              ],
-              "UGC": [
-                "CAZ554"
-              ]
-            },
-            "affectedZones": [
-              "https://api.weather.gov/zones/forecast/CAZ554"
-            ],
-            "references": [
-              {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
-                "identifier": "urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "sent": "2026-12-12T00:18:00-08:00"
-              }
-            ],
-            "sent": "2026-12-12T05:14:00-08:00",
-            "effective": "2026-12-12T05:14:00-08:00",
-            "onset": "2026-12-12T07:00:00-08:00",
-            "expires": "2026-12-12T16:00:00-08:00",
-            "ends": "2026-12-14T12:00:00-08:00",
-            "status": "Actual",
-            "messageType": "Update",
-            "category": "Met",
-            "severity": "Moderate",
-            "certainty": "Likely",
-            "urgency": "Expected",
-            "event": "Wind Advisory",
-            "sender": "w-nws.webmaster@noaa.gov",
-            "senderName": "NWS San Diego CA",
-            "headline": "Wind Advisory issued December 12 at 5:14AM PST until December 14 at 12:00PM PST by NWS San Diego CA",
-            "description": "* WHAT...Northeast winds 25 to 35 mph with gusts 45 to 65 mph\nexpected. Strongest winds will be in places below canyons/passes in\nthe Santa Ana mountains.\n\n* WHERE...Orange County Inland Areas.\n\n* WHEN...Until noon PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Use\ncaution if driving high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds are expected tonight into\nSunday morning.",
-            "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
-            "response": "Execute",
-            "note": null,
-            "parameters": {
-              "AWIPSidentifier": [
-                "NPWSGX"
-              ],
-              "WMOidentifier": [
-                "WWUS76 KSGX 121314"
-              ],
-              "NWSheadline": [
-                "WIND ADVISORY REMAINS IN EFFECT UNTIL NOON PST MONDAY"
-              ],
-              "BLOCKCHANNEL": [
-                "EAS",
-                "NWEM",
-                "CMAS"
-              ],
-              "VTEC": [
-                "/O.CON.KSGX.WI.Y.0030.261212T1500Z-261214T2000Z/"
-              ],
-              "eventEndingTime": [
-                "2026-12-14T12:00:00-08:00"
-              ],
-              "expiredReferences": [
-                "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d5bd8aaa5a4c7abdd0e2fc81b120ebd621afd02e.004.1,2026-12-11T11:06:00-08:00"
-              ]
-            },
-            "scope": "Public",
-            "code": "IPAWSv1.0",
-            "language": "en-US",
-            "web": "http://www.weather.gov",
-            "eventCode": {
-              "SAME": [
-                "NWS"
-              ],
-              "NationalWeatherService": [
-                "WIY"
-              ]
-            }
-          }
-        }
-      ],
-      "title": "Current watches, warnings, and advisories for Orange County Inland (CAZ554) CA",
-      "updated": "2026-12-12T20:08:40+00:00"
+    "GET https://api.weather.gov/zones/forecast/CAZ554": {
+      "properties": {
+        "name": "Orange County Inland"
+      }
     },
     "nws gridpoint series SGX/42,58": {
       "windGust": [
@@ -3090,6 +2989,44 @@
           }
         },
         {
+          "id": "us7000u5vw",
+          "geometry": {
+            "coordinates": [
+              146.8204,
+              43.318,
+              51.439
+            ]
+          },
+          "properties": {
+            "mag": 4.6,
+            "place": "54 km S of Shikotan, Russia",
+            "time": 1797094662053,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vw",
+            "title": "M 4.6 - 54 km S of Shikotan, Russia",
+            "alert": null,
+            "tsunami": 0
+          }
+        },
+        {
+          "id": "us7000u5wg",
+          "geometry": {
+            "coordinates": [
+              148.7497,
+              -59.016,
+              10
+            ]
+          },
+          "properties": {
+            "mag": 4.5,
+            "place": "west of Macquarie Island",
+            "time": 1797094068492,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wg",
+            "title": "M 4.5 - west of Macquarie Island",
+            "alert": null,
+            "tsunami": 0
+          }
+        },
+        {
           "id": "us7000u5vs",
           "geometry": {
             "coordinates": [
@@ -3452,7 +3389,6 @@
         }
       ]
     },
-    "GET https://incidents.fire.ca.gov/umbraco/api/IncidentApi/List?inactive=false": [],
     "GET https://api.weather.gov/alerts/active?zone=CAZ552": {
       "@context": {
         "@version": "1.1"
@@ -3460,8 +3396,116 @@
       "type": "FeatureCollection",
       "features": [],
       "title": "Current watches, warnings, and advisories for Orange County Coastal (CAZ552) CA",
-      "updated": "2026-12-12T20:08:55+00:00"
+      "updated": "2026-12-12T20:24:06+00:00"
     },
+    "GET https://api.weather.gov/alerts/active?zone=CAZ554": {
+      "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+          "@version": "1.1",
+          "wx": "https://api.weather.gov/ontology#",
+          "@vocab": "https://api.weather.gov/ontology#"
+        }
+      ],
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.004.1",
+          "type": "Feature",
+          "geometry": null,
+          "properties": {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.004.1",
+            "@type": "wx:Alert",
+            "id": "urn:oid:2.49.0.1.840.0.cbf3e717f94eb0ce06e218d8b8c7f76154e5f776.004.1",
+            "areaDesc": "Orange County Inland",
+            "geocode": {
+              "SAME": [
+                "006059"
+              ],
+              "UGC": [
+                "CAZ554"
+              ]
+            },
+            "affectedZones": [
+              "https://api.weather.gov/zones/forecast/CAZ554"
+            ],
+            "references": [
+              {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
+                "identifier": "urn:oid:2.49.0.1.840.0.7ec26266f43381ee371c990c3e5862432dfaec75.004.1",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "sent": "2026-12-12T05:14:00-08:00"
+              },
+              {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
+                "identifier": "urn:oid:2.49.0.1.840.0.ac3effe0fade39caa8ec257b249f611a5daea021.004.1",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "sent": "2026-12-12T00:18:00-08:00"
+              }
+            ],
+            "sent": "2026-12-12T12:20:00-08:00",
+            "effective": "2026-12-12T12:20:00-08:00",
+            "onset": "2026-12-12T12:20:00-08:00",
+            "expires": "2026-12-12T22:30:00-08:00",
+            "ends": "2026-12-14T12:00:00-08:00",
+            "status": "Actual",
+            "messageType": "Update",
+            "category": "Met",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "urgency": "Expected",
+            "event": "Wind Advisory",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "senderName": "NWS San Diego CA",
+            "headline": "Wind Advisory issued December 12 at 12:20PM PST until December 14 at 12:00PM PST by NWS San Diego CA",
+            "description": "* WHAT...Northeast winds 25 to 35 mph with gusts 45 to 65 mph\nexpected. Strongest winds will be in places below canyons/passes in\nthe Santa Ana mountains.\n\n* WHERE...Orange County Inland Areas.\n\n* WHEN...Until noon PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Use\ncaution if driving high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds are expected tonight into\nSunday morning.",
+            "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
+            "response": "Execute",
+            "note": null,
+            "parameters": {
+              "AWIPSidentifier": [
+                "NPWSGX"
+              ],
+              "WMOidentifier": [
+                "WWUS76 KSGX 122020"
+              ],
+              "NWSheadline": [
+                "WIND ADVISORY REMAINS IN EFFECT UNTIL NOON PST MONDAY"
+              ],
+              "BLOCKCHANNEL": [
+                "EAS",
+                "NWEM",
+                "CMAS"
+              ],
+              "VTEC": [
+                "/O.CON.KSGX.WI.Y.0030.000000T0000Z-261214T2000Z/"
+              ],
+              "eventEndingTime": [
+                "2026-12-14T12:00:00-08:00"
+              ],
+              "expiredReferences": [
+                "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d5bd8aaa5a4c7abdd0e2fc81b120ebd621afd02e.004.1,2026-12-11T11:06:00-08:00"
+              ]
+            },
+            "scope": "Public",
+            "code": "IPAWSv1.0",
+            "language": "en-US",
+            "web": "http://www.weather.gov",
+            "eventCode": {
+              "SAME": [
+                "NWS"
+              ],
+              "NationalWeatherService": [
+                "WIY"
+              ]
+            }
+          }
+        }
+      ],
+      "title": "Current watches, warnings, and advisories for Orange County Inland (CAZ554) CA",
+      "updated": "2026-12-12T20:24:06+00:00"
+    },
+    "GET https://incidents.fire.ca.gov/umbraco/api/IncidentApi/List?inactive=false": [],
     "noaa nearest tide station 33.5427,-117.7854 within 25 km": {
       "id": "9410580",
       "name": "Newport Bay Entrance, Corona del Mar",
@@ -3549,19 +3593,332 @@
         }
       ]
     },
-    "tavily high winds Orange County power shutoff road closure evacuation {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
-      "query": "high winds Orange County power shutoff road closure evacuation",
+    "tavily City of Laguna Beach Orange County California official website {\"searchDepth\":\"basic\",\"maxResults\":8}": {
+      "query": "City of Laguna Beach Orange County California official website",
       "responseTime": 0.01,
       "images": [],
       "results": [
+        {
+          "title": "Laguna Beach CA - City hall, mayor, stats, schools, attractions, and more",
+          "url": "https://www.citydirectory.us/city-laguna-beach.html",
+          "content": "# Information on Laguna Beach, Orange County\nlagunabeachcity.net.\n\n👉 You can report any outdated contact information\n\nhere\n\n## Laguna Beach City HALL, Orange County\n\nLaguna Beach City Hall's addressLaguna Beach Laguna Beach Municipal Building\n\n505 Forest Avenue\n\nLaguna Beach CA 92651\n\nUnited States\n\nPhone number of Laguna Beach City Hall+1 949-497-3311\n\nLaguna Beach, CA emailNot available\n\nLaguna Beach official websitelagunabeachcity.net\n\nMayor of Laguna BeachMark Orgill [...] \n# Laguna Beach administrative division\n| Country | United States |\n|---|---|\n| State | California |\n| County | Orange - other counties in California | [...] \n\n# Laguna Beach building department, CA\n| Office | Community Development Department |\n|---|---|\n| City | Laguna Beach |\n| State | California |\n| Address | 505 Forest Avenue, Laguna Beach, CA 92651 |\n| Phone | 949-497-0712 |\n| Website |  |",
+          "rawContent": null,
+          "score": 0.7512834,
+          "id": "390dfb-00",
+          "images": []
+        },
+        {
+          "title": "Things to Do in Laguna Beach: Coves, Art & Trails | Enjoy OC",
+          "url": "https://enjoyorangecounty.com/laguna-beach",
+          "content": "# Laguna Beach, California\nPlanning a visit? Compare Laguna with its neighbors in our guide to Orange County cities, and skip the parking hunt with Laguna's free trolleys.\n\n## About Laguna Beach\n\nCity Of Laguna Beach [...] \n## A Short History of Laguna Beach\n### Laguna Beach Quick Facts\n- Population: 22,440 (California Department of Finance estimate, January 1, 2026)\n- Land area: about 8.89 square miles (2020 U.S. Census)\n- Incorporated: June 29, 1927\n- Official city website: lagunabeachcity.net",
+          "rawContent": null,
+          "score": 0.7051763,
+          "id": "3fb463-01",
+          "images": []
+        },
+        {
+          "title": "About Laguna Beach | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/live-here/about-laguna-beach",
+          "content": "# Laguna Beach, CA\nHome Menu\n\nThe City of Laguna Beach is a small town of picturesque beaches, hiking trails, a walkable downtown, and summer art festivals. Located in southwest Orange County, Laguna Beach occupies 8.84 square miles, has a population of 23,000 and welcomes six million visitors each year. [...] The City provides a full range of services, including recreational activities, cultural arts events, public works maintenance of streets and parks, transit operations, community development, administrative services, and police, fire, and marine safety protection. [...] Laguna Beach operates under a council-manager form of government. Policy-making and legislative authority are vested in a five-person City Council. The City Manager carries out the polices and ordinances of the City Council, oversees the day-to-day operations of the City, and appoints department heads.",
+          "rawContent": null,
+          "score": 0.67415774,
+          "id": "f8f9ec-02",
+          "images": []
+        },
+        {
+          "title": "City of Laguna Beach",
+          "url": "https://tavily.com/knowledge/company/5AzXuSnouZmU",
+          "content": "# City of Laguna Beach\nID: 5AzXuSnouZmU\nWebsite: www.lagunabeachcity.net\nHeadquarters: Laguna Beach, CA, United States\nLinkedIn: www.linkedin.com/company/city-of-laguna-beach · 4,906 followers\nIndustry: Government Administration\nCompany type: Government Agency\nFounded: 1927\nBusiness model: B2G\nSaaS: no\nPhone: 949-497-3311, 1-949-497-3311 [...] \n## Products and services\nBusiness areas: Municipal Government Services, Public Administration, Community Services\nProducts: Business Licensing, Building Permits, Parking Permits, Wedding Permits, Dog Licenses, Film and Photography Permits, Alcohol Permits, Alarm Permits, Public Records Requests, Facility Rentals, Recreation Classes Registration, Parks and Open Space Management, Beach Access and Safety Services, Transit Services",
+          "rawContent": null,
+          "score": 0.6619229,
+          "id": "44c28c-03",
+          "images": []
+        },
+        {
+          "title": "Departments | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/government/departments",
+          "content": "Skip to page body  Home  Live Here  Do Business Here  Visit Here  Our Beaches  Our Initiatives  Government\n\n# Laguna Beach, CA\n\nHome Menu\n\nSearch\n\nCLOSE [...] \n\n## RECOMMENDED SEARCHES\n* Jobs\n* Business Licenses\n* Police\n* City Council\n* Weddings\n* Parking\n* Permits\n* Beaches\nServices\n\nFAQ\n\nClose\n\n## I Want to...\n\n### How Do I...\n\nView More\n* report@2x\nReport Urgent Safety Issues\n* header-icon4-meet@2x\nTransparency Portal\n* stay-connected@2x\nRecords Search\n* header-icon3-staff@2x\nStaff Directory\n* city-council@2x\nSign Up for Council Agenda Emails\n\nGoogle Translate\n\nGovernment\n\n# Departments\n\nCity Council\n- City Council\n- Contact City Council [...] \n- Parking, Traffic, and Circulation Committee\n- Recreation Committee\n- South Laguna Water/Sewer Advisory Committee\n- View Restoration Committee\nCity Manager\n- City Manager\n- Assistant City Manager\n- Assistant to the City Manager\n-Executive Assistant to the City Manager\n\nCity Clerk\n- City Clerk\n- Election & Voter Information\n- Fair Political Practices Reporting\n- Municipal Code\nCity Treasurer\n- City Treasurer\n- Investment Reports\nFinance & Technology Services\n- Administrative Services",
+          "rawContent": null,
+          "score": 0.6598436,
+          "id": "56dd5b-04",
+          "images": []
+        },
+        {
+          "title": "Visiting Our Beaches | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/our-beaches",
+          "content": "Skip to page body Home Live Here Do Business Here Visit Here Our Beaches Our Initiatives Government\n\n# Laguna Beach, CA\n\nHome\n\nMenu\n\nSearch\n\nCLOSE\n\n## RECOMMENDED SEARCHES\n\nServices\n- Report Urgent Safety Issuesreport@2x\n- Transparency Portalheader-icon4-meet@2x\n- Records Searchstay-connected@2x\n- Staff Directoryheader-icon3-staff@2x\n- Sign Up for Council Agenda Emailscity-council@2x [...] \n# Visiting Our Beaches\n## Keep the Following In Mind When Visiting Laguna Beach:\nClick HERE to read the City of Laguna Beach's ordinance on drinking in public places. (8.04.010)\n\nThe City of Laguna Beach is dedicated to protecting its neighborhoods and the environment. As part of that mission, the City is committed to reducing plastic pollution that ends up on City streets, parks, and beaches. Path to Plastic-Free Laguna Beach offers visitors, residents, and businesses an unprecedented opportunity to play a pivotal role in reducing plastic pollution. [...] You can find more information on the Path to Plastic-Free webpage.\n\nClick HERE to read the City of Laguna Beach's ordinance on prohibiting single-use plastic on City beaches, parks, and trails. (7.05.040)",
+          "rawContent": null,
+          "score": 0.6184924,
+          "id": "448124-05",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach, CA | Home",
+          "url": "https://www.lagunabeachcity.net",
+          "content": "# Laguna Beach, CA\nHome\n\nMenu\n\nServices\n## News\n- PRESS RELEASE: Local State of Emergency Declared\nPRESS RELEASE: Local State of Emergency Declared\n- State of Local Emergency: Coastal Erosion El Niño Hurricane Marie\nState of Local Emergency: Coastal Erosion El Niño Hurricane Marie\n- Statement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs\nStatement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs [...] \n- JOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL\nJOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL\n\nView News",
+          "rawContent": null,
+          "score": 0.614394,
+          "id": "ec61fa-06",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach, California",
+          "url": "https://en.wikipedia.org/wiki/Laguna_Beach,_California",
+          "content": "# Laguna Beach, California\nCity in the United States\n- Country: United States\n- State: California\n- County: Orange\n- Founded (post office): 1887\n- Incorporated (city): June 29, 1927\n- • Type: Council–manager\n- • Mayor: Mark Orgill\n- • Mayor Pro Tem: Hallie Jones\n- • City Manager: Dave Kiff\n- • Assistant City Manager: Gavin Curran\n- • Total: 9.86 sq mi (25.55 km2) [...] \n- • Land: 8.90 sq mi (23.04 km2)\n- • Water: 0.97 sq mi (2.51 km2) 9.89%\n- Elevation: 20 ft (6 m)\n- • Total: 23,032\n- • Density: 2,589/sq mi (999.7/km2)\n- Time zone: UTC−8 (Pacific)\n- • Summer (DST): UTC−7 (PDT)\n- ZIP Codes: 92651–92652\n- Area code: 949\n- FIPS code: 06-39178\n- GNIS feature IDs: 1660874, 2411595\n- Website: lagunabeachcity.net [...] \n## Government\nThe council serves to pass ordinances, approve a budget, and hire the city manager and city attorney. The city manager oversees administrative operations and the appointment of department heads. In 2011 Ken Frank retired after 31 years, one of the longest-serving city managers in Orange County history.\n\nThe city clerk and city treasurer are elected by popular vote and serve four-year terms.",
+          "rawContent": null,
+          "score": 0.601535,
+          "id": "ede31e-07",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "725c1677-d780-4e50-8a6f-ad073fcd5aad"
+    },
+    "tavily City of Laguna Beach California city government {\"searchDepth\":\"basic\",\"maxResults\":8,\"includeDomains\":[\"*.gov\",\"*.ca.us\",\"*.org\",\"*.net\"]}": {
+      "query": "City of Laguna Beach California city government",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Laguna Beach, California",
+          "url": "https://en.wikipedia.org/wiki/Laguna_Beach,_California",
+          "content": "# Laguna Beach, California\nCity in the United States\n- Country: United States\n- State: California\n- County: Orange\n- Founded (post office): 1887\n- Incorporated (city): June 29, 1927\n- • Type: Council–manager\n- • Mayor: Mark Orgill\n- • Mayor Pro Tem: Hallie Jones\n- • City Manager: Dave Kiff\n- • Assistant City Manager: Gavin Curran\n- • Total: 9.86 sq mi (25.55 km2) [...] \n## Government\nLaguna Beach was first settled in the 1870s, but was founded officially in 1887 and, in 1927 it incorporated as a city. Beginning in 1944, a council-manager form of government was adopted. Residents of Laguna Beach elect five non-partisan council members who serve four-year staggered terms, with elections occurring every two years. The position of mayor is non-elected and chosen annually among the members of the city council. [...] The council serves to pass ordinances, approve a budget, and hire the city manager and city attorney. The city manager oversees administrative operations and the appointment of department heads. In 2011 Ken Frank retired after 31 years, one of the longest-serving city managers in Orange County history.\n\nThe city clerk and city treasurer are elected by popular vote and serve four-year terms.",
+          "rawContent": null,
+          "score": 0.8183016,
+          "id": "4a3777-00",
+          "images": []
+        },
+        {
+          "title": "Government | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/government",
+          "content": "\\- Job Openings\n\n\\- Wedding Permit\n\n\\- Alarm Permit\n\n\\- Business License\n\n\\- Dog License\n\n\\- Film & Photography Permits\n\n\\- Alcohol Permits\n\n\\- Public Records Request\n\n\\- Fraud Hotline\n\n\\- Parking Ticket\n\n\\- Business License\n\n\\- Parking Permit\n\n\\- Facility Rentals\n\n\\- Mudline\n\n\\- Recreation Class\n\n\\- Citizens Police Academy\n\n\\- Live Scan and Fingerprint\n\n\\- Vacation House Check\n\n\\- Real Property Report\n\n\\- An Issue - Ask Laguna\n\n\\- Overgrown Vegetation\n\n\\- Weddings at City Hall [...] \\- Parking Permits\n\n\\- Junior Lifeguards\n\n\\- Arts Directory\n\n\\- Performances\n\n\\- Grant Opportunities\n\n\\- Homeless Services\n\n\\- Trolley\n\n\\- Parking\n\n\\- City Maps and GIS\n\n\\- City Council Agendas\n\n\\- Public Notices\n\n\\- Public Records\n\n\\- City Council\n\n\\- City Manager\n\n\\- City Clerk\n\n\\- City Treasurer\n\n\\- City Attorney\n\n\\- Finance\n\n\\- Human Resources & Risk\n\n\\- Information Technology\n\n\\- Police\n\n\\- Fire\n\n\\- Marine Safety\n\n\\- Public Works\n\n\\- Water Quality\n\n\\- Community Development [...] \\- Cultural Arts\n\n\\- Recreation",
+          "rawContent": null,
+          "score": 0.7394224,
+          "id": "49f7f3-01",
+          "images": []
+        },
+        {
+          "title": "Departments | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/government/departments",
+          "content": "# Laguna Beach, CA\n## RECOMMENDED SEARCHES\n* Jobs\n* Business Licenses\n* Police\n* City Council\n* Weddings\n* Parking\n* Permits\n* Beaches\nServices\n\nFAQ\n\nClose\n\n## I Want to...\n\n### How Do I...\n\nView More\n* report@2x\nReport Urgent Safety Issues\n* header-icon4-meet@2x\nTransparency Portal\n* stay-connected@2x\nRecords Search\n* header-icon3-staff@2x\nStaff Directory\n* city-council@2x\nSign Up for Council Agenda Emails\n\nGoogle Translate\n\nGovernment\n\n# Departments\n\nCity Council\n- City Council\n- Contact City Council [...] \n- Online Comment Form\n- Participate in Meetings\n- City Council Calendar\n- City Council Priorities\n- City Council Calendar\nBoards, Committees, Commissions\n- Application for Boards, Commissions, & Committees\n- Member Training\n- Arts Commission\n- Design Review Board\n- Planning Commission\n- Environmental Sustainability Committee\n- Emergency & Disaster Preparedness Committee\n- Heritage Committee\n- Housing & Human Services Committee\n- HIV Advisory Committee\n- Investment Advisory Committee [...] \n- Parking, Traffic, and Circulation Committee\n- Recreation Committee\n- South Laguna Water/Sewer Advisory Committee\n- View Restoration Committee\nCity Manager\n- City Manager\n- Assistant City Manager\n- Assistant to the City Manager\n-Executive Assistant to the City Manager\n\nCity Clerk\n- City Clerk\n- Election & Voter Information\n- Fair Political Practices Reporting\n- Municipal Code\nCity Treasurer\n- City Treasurer\n- Investment Reports\nFinance & Technology Services\n- Administrative Services",
+          "rawContent": null,
+          "score": 0.7285552,
+          "id": "6dc3da-02",
+          "images": []
+        },
+        {
+          "title": "Ballot Measures-E 11 - OC Vote",
+          "url": "https://ocvote.gov/sites/default/files/2026-09/E-LBEA%20-%20LAYOUT%20(1).pdf",
+          "content": "THE PEOPLE OF THE CITY OF LAGUNA BEACH DO ORDAIN AS FOLLOWS: Section 1. Amendment of the Laguna Beach Municipal Code.\nPursuant to California Government Code section 36502(b) and subject to the approval of a majority of the voters of the City of Laguna Beach, the Laguna Beach Municipal Code is hereby amended to add a new Section 2.04.080, Term Limits, to Chapter 2.04, City Council, to Title 2, Administrative and Personnel, to read as follows: “§ 2.04.080. Term Limits. [...] Ballot Measures-E 11 Section Impartial Analysis City of Laguna Beach Measure E The City of Laguna Beach is governed by a five-member City Council whose members are elected by Laguna Beach voters to four-year terms of office. Currently, the City of Laguna Beach does not have term limits on elected City Council office. Measure E was placed on the ballot by a citizens’ initiative petition. [...] Since 1992, 76% of city council members served two terms or fewer; four served three consecutive terms, and just two served four. In our last election, a councilmember won his fourth term with more votes than any other candidate. Laguna Beach city council has 3 fresh faces serving their first term, two elected in 2022 and one in 2024. In the last four elections, four incumbents were voted out, losing their seats to new council members. The system already turns over.",
+          "rawContent": null,
+          "score": 0.6940954,
+          "id": "cb715d-03",
+          "images": []
+        },
+        {
+          "title": "City Council | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/live-here/city-council",
+          "content": "&lt;div class=\"noscript\\_alert\"&gt;&lt;span&gt;Please enable JavaScript in your browser for a better user experience.&lt;/span&gt;&lt;/div&gt; Laguna Beach, CA Home Menu Search CLOSE Go RECOMMENDED SEARCHES Jobs Business Licenses Police City Council Weddings Parking Permits Beaches Services FAQ Hide Show Close I Want to... How Do I... Apply for File Learn About Pay Online Request Reserve Alarm Permit Building permits Business license Community Newsletter Dog license Facility Rentals Film and [...] Photography Permit Fraud Hotline Free smoke alarm Job Openings overgrown vegetation Parking permit Parking ticket Public Records Request Weddings at City Hall when City Hall is open when dogs are allowed on the beach whether street sweeping enforcement is in effect Wildfire consultation View More Report Urgent Safety Issues Transparency Portal Records Search Staff Directory Sign Up for Council Agenda Emails TRANSLATE Google Translate ×",
+          "rawContent": null,
+          "score": 0.6274948,
+          "id": "34c6a9-04",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach, CA | Home",
+          "url": "https://www.lagunabeachcity.net",
+          "content": "# Laguna Beach, CA\nHome\n\nMenu\n\nServices\n## News\n- PRESS RELEASE: Local State of Emergency Declared\nPRESS RELEASE: Local State of Emergency Declared\n- State of Local Emergency: Coastal Erosion El Niño Hurricane Marie\nState of Local Emergency: Coastal Erosion El Niño Hurricane Marie\n- Statement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs\nStatement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs [...] \n- JOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL\nJOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL\n\nView News",
+          "rawContent": null,
+          "score": 0.4777369,
+          "id": "89e183-05",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach city, California - Census Bureau Profile",
+          "url": "https://data.census.gov/profile/Laguna_Beach_city,_California?g=160XX00US0639178",
+          "content": "&lt;strong&gt; We're sorry but this website doesn't work properly without JavaScript enabled. Please enable it to continue. &lt;/strong&gt; An official website of the United States government Here’s how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. [...] Search for an area, a topic, or both Explore Filters... Explore Filters All Tables Maps Charts Profiles Pages data.census.gov Apps Help Search for an area, a topic, or both Explore Filters...",
+          "rawContent": null,
+          "score": 0.20882356,
+          "id": "5dda64-06",
+          "images": []
+        },
+        {
+          "title": "Laguna Hills, CA - Official Website | Official Website",
+          "url": "https://www.lagunahillsca.gov",
+          "content": "# Create an Account\nWith the MyAccount feature, you can customize your viewing experience, sign up for notifications, and engage in information you care about.\n\nLoading\n\nCreate a Website Account - Manage notification subscriptions, save form progress and more.\n1. # Laguna Hills Common Services\n2. Quickly Find What You Are Looking For\n<!--THE END-->\n1. # News & Announcements\n2. View All News\n<!--THE END--> [...] <!--THE END-->\n5. Laguna Hills Green Placeholder ImageKeep in Touch Stay in touch with us by following us by becoming our friend on Facebook, or subscribing to one of our RSS Feeds.Read on...\n6. Laguna Hills Green Placeholder ImageStay Connected! Notify Me allows you to subscribe to an unlimited number of email lists. Receive email or text message updates regarding the information you have requested.Read on... [...] \n/CivicAlerts.aspx\n1. # Events & Meetings with the Community\n2. View All Events\n/Calendar.aspx\n\nGovernment Websites by CivicPlus®\n\nHow Can We Help You?",
+          "rawContent": null,
+          "score": 0.091220066,
+          "id": "ea4748-07",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "8552fbf4-d1b4-476e-ba06-e8529b53418b"
+    },
+    "tavily extract https://www.lagunabeachcity.net": {
+      "responseTime": 0.02,
+      "results": [
+        {
+          "url": "https://www.lagunabeachcity.net",
+          "title": "Laguna Beach, CA | Home",
+          "rawContent": "# Laguna Beach, CA\n\n[Home](https://www.lagunabeachcity.net/home)\n\n[Menu](javascript:void%280%29;)\n\n[Services](javascript:void%280%29;)\n\n## News\n\n- PRESS RELEASE: Local State of Emergency Declared\n  \n  ![PRESS RELEASE: Local State of Emergency Declared](/home/showpublishedimage/7370/639246714209170000 \"PRESS RELEASE: Local State of Emergency Declared\")\n- State of Local Emergency: Coastal Erosion El Niño Hurricane Marie\n  \n  ![State of Local Emergency: Coastal Erosion El Niño Hurricane Marie](/home/showpublishedimage/7372/639246714216300000 \"State of Local Emergency: Coastal Erosion El Niño Hurricane Marie\")\n- Statement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs\n  \n  ![Statement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs](/home/showpublishedimage/7354/639244987047930000 \"Statement from Mayor Mark Orgill on Coastal Storm Damage and Seawall Repairs\")\n- JOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL\n  \n  ![JOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL](/home/showpublishedimage/4243/637909966923270000 \"JOINT STATEMENT FROM THE CITY OF LAGUNA BEACH AND PROVIDENCE MISSION HOSPITAL\")\n\n[View News](https://www.lagunabeachcity.net/our-initiatives/news-list)",
+          "images": []
+        }
+      ],
+      "failedResults": [],
+      "requestId": "077636d3-1b5d-4a96-bf46-1a38dd32d8cc"
+    },
+    "tavily emergency preparedness alerts evacuation information {\"searchDepth\":\"basic\",\"maxResults\":5,\"includeDomains\":[\"lagunabeachcity.net\"],\"includeRawContent\":\"markdown\"}": {
+      "query": "emergency preparedness alerts evacuation information",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Emergency Management | Laguna Beach, CA",
+          "url": "https://lagunabeachcity.net/government/departments/emergency-management",
+          "content": "# Preparedness Resources\n* Sign up for emergency alerts.\n* Purchase an emergency kit backpack or create an emergency kit and family emergency plan.\n* Plan now for an evacuation: Evacuation Routes\n* Family, friends, and neighbors with disabilities, access, or functional needs may need a little extra help preparing for an emergency. This link from FEMA can help. FEMA Ready.gov",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#Services)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Live Here](/DefaultContent/Default/_gfx/spacer.gif)](/live-here \"Live Here\")  [![Do Business Here](/DefaultContent/Default/_gfx/spacer.gif)](/do-business-here \"Do Business Here\")  [![Visit Here](/DefaultContent/Default/_gfx/spacer.gif)](/visit-here \"Visit Here\")  [![Our Beaches](/DefaultContent/Default/_gfx/spacer.gif)](/our-beaches \"Our Beaches\")  [![Our Initiatives](/DefaultContent/Default/_gfx/spacer.gif)](/our-initiatives \"Our Initiatives\")  [![Government](/DefaultContent/Default/_gfx/spacer.gif)](/government \"Government\")\n\n# Laguna Beach, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Search](javascript:void(0);)\n\n[CLOSE](javascript:void(0);)\n\n## RECOMMENDED SEARCHES\n\n* [Jobs](/government/departments/human-resources/employment-opportunities)\n* [Business Licenses](/government/departments/administrative-services/finance-division/business-licenses)\n* [Police](/government/departments/police)\n* [City Council](/government/departments/city-council)\n* [Weddings](/government/departments/parks-recreation/parks-and-open-space/permits/wedding-permits)\n* [Parking](/live-here/parking-and-transportation/parking)\n* [Permits](/government/permits)\n* [Beaches](/government)\n\n[Services](javascript:void(0);)\n\n[FAQ](/live-here/frequently-asked-questions)\n\n[Close](javascript:void(0);)\n\n## I Want to...\n\n### How Do I...\n\n[View More](#)\n\n* [![report@2x](/home/showpublishedimage/3230/637738622508870000)\n\n  Report Urgent Safety Issues](https://www.lagunabeachcity.net/government/departments/community-development/code-enforcement#!/ \"Report Urgent Safety Issues\")\n* [![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n\n  Transparency Portal](https://www.lagunabeachcity.net/government/departments/city-manager/transparency-compensation#!/ \"Transparency Portal\")\n* [![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n\n  Records Search](/?splash=https%3a%2f%2fportal.laserfiche.com%2fw8522%2fforms%2fweblink&____isexternal=true \"Records Search\")\n* [![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n\n  Staff Directory](https://www.lagunabeachcity.net/live-here/contact-us#!/ \"Staff Directory\")\n* [![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n  Meet Your City Council](/government/departments/city-council \"Meet Your City Council\")\n\nGoogle Translate\n\n## EMERGENCY ALERT TEST: March 24th at 4:00 PM\n\n## The City of Laguna Beach conduct a test of the Outdoor Warning System - a network of speakers and sirens throughout the city.\n\n## What to expect:\n\n## You will hear a siren --> test alert message --> siren --> test alert message --> siren\n\n[Live Here](/live-here)\n\n# Emergency Management\n\nUnder the direction of the Fire Chief, the Emergency Management Division coordinates with City Departments, external stakeholders, neighboring jurisdictions, Orange County, the State, and federal partners to Prepare, Mitigate, Respond, and Recover from disasters.\n\nWhile the City works tirelessly to prepare for emergencies, we rely on residents, businesses, and visitors to be ready no matter what happens. Whether flood, fire, earthquake, or tsunami, these resources can help.\n\n# Emergency Preparedness Guide\n\nCheck out the all-hazards [Emergency Preparedness Guide](https://www.lagunabeachcity.net/?splash=https%3a%2f%2fsimplebooklet.com%2flagunabeachemergencypreparednessguide&____isexternal=true). This guide provides critical information that empowers residents to take ownership in their personal preparedness. When community members are prepared, our emergency management system and first responders are better able to respond to a disaster. Disaster ready residents are able to contribute to the overall safety of our City and be a resource to their family, friends, neighbors, and coworkers in a disaster.\n\nDownload, save, and print a copy [here](https://www.lagun",
+          "score": 0.7301937,
+          "id": "2cfb9c-00",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach This Week: July 20-25, 2026 | News & Communications | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/Home/Components/News/News/1557/56",
+          "content": "# Fire Department\n## Updated Evacuation Maps Now Available\nThe City has updated its emergency evacuation maps based on feedback from residents and lessons learned through this year's community preparedness workshops. Updates include clearer evacuation zone names and numbering, corrected street names, improved landmarks, and additional preparedness information. The number and boundaries of evacuation zones have not changed. [...] Laguna Beach has only three primary evacuation routes, making advance planning essential. Residents are encouraged to review their evacuation zone, create a household evacuation plan, and sign up for Alert Laguna Beach by texting 92651 to 888777. The City's Outdoor Warning System continues to expand, with the next quarterly siren test scheduled for September 15 at 4:00 p.m.\n\nView the updated evacuation maps and Emergency Preparedness Guide at lagunabeachcity.net/evacuation.",
+          "rawContent": "![Skip to page body](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Home](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Live Here](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Do Business Here](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Visit Here](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Our Beaches](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Our Initiatives](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Government](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif)\n\n# Laguna Beach, CA\n\n[Home](https://www.lagunabeachcity.net/home)\n\n[Menu](javascript:void%280%29;)\n\n[Search](javascript:void%280%29;)\n\n[CLOSE](javascript:void%280%29;)\n\n## RECOMMENDED SEARCHES\n\n[Services](javascript:void%280%29;)\n\n- Report Urgent Safety Issues![report@2x](/home/showpublishedimage/3230/637738622508870000)\n- Transparency Portal![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n- Records Search![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n- Staff Directory![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n- Sign Up for Council Agenda Emails![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n[Services](javascript:void%280%29;)\n\n# News and Communications\n\n- [Sign up for Nixle & Emergency Alerts](https://www.lagunabeachcity.net/live-here/emergency-management/nixle-emergency-alerts#!/) ![cell_phone_icon](/home/showpublishedimage/1612/637516650787330000)\n- [Subscribe to the Community Newsletter](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fpublic.govdelivery.com%2Faccounts%2FCALAGUNABEACH%2Fsubscriber%2Fnew%3Fqsp%3DCODE_RED&____isexternal=true) ![megaphone_with_sound_icon](/home/showpublishedimage/1610/637516023614770000)\n\n## City News\n\n## Laguna Beach This Week: July 20-25, 2026\n\n### Would you prefer to receive the weekly newsletter directly in your inbox every Sunday? [Click here to subscribe](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fpublic.govdelivery.com%2Faccounts%2FCALAGUNABEACH%2Fsubscriber%2Fnew%3Ftopic_id%3DCALAGUNABEACH_25&____isexternal=true)\n\n#### Newsletter archives are located on the City's Community Newsletter Webpage. [Click here to access](https://www.lagunabeachcity.net/live-here/laguna-beach-media/community-newsletter#!/)\n\n|  |\n|---|\n|  |\n\n|  |\n|---|\n| ![City of Laguna Beach California](https://content.govdelivery.com/attachments/fancy_images/CALAGUNABEACH/2021/04/4424142/3519470/city-logo_crop.jpg) |\n\n|  |\n|---|\n|  |\n\n# Laguna Beach This Week\n\nWeek of July 19 - July 25, 2026\n\nThis weekly newsletter is designed to help you plan the week ahead. It provides a simple, forward looking overview of planned construction, public notices, upcoming public meetings, and community events.\n\n### Stay Informed About City Council Meetings\n\nNever miss a City Council agenda. Residents can sign up to automatically receive the City Council meeting agenda by email as soon as it is published. It is a convenient way to stay informed about upcoming agenda items, public hearings, and City business. Sign up here: [City Council Agenda Email Subscription](https://public.govdelivery.com/accounts/CALAGUNABEACH/subscriber/new?topic_id=CALAGUNABEACH_27&utm_source=chatgpt.com)\n\n|  |\n|---|\n|  |\n\n|  |\n|---|\n| [**Visit our Website**](https://www.lagunabeachcity.net/?utm_medium=email&utm_source=govdelivery) |\n\n|  |\n|---|\n|  |\n\n# Public Safety Notes\n\n## **Police Department**\n\n![Vacation Check Flyer](https://content.govdelivery.com/attachments/fancy_images/CALAGUNABEACH/2026/07/14013860/7006663/vacation-home-check-flyer_crop.png)\n\nLink to Vacation House Check Program: [Vacation House Check Form | Laguna Beach, CA](https://www.lagunabeachcity.net/government/departments/police/how-do-i/vacation-house-check-form?utm_medium=email&utm_source=govd",
+          "score": 0.7244806,
+          "id": "47abec-01",
+          "images": []
+        },
+        {
+          "title": "Alert & Warning Systems | Laguna Beach, CA",
+          "url": "https://lagunabeachcity.net/live-here/emergency-management/alert-and-warning-system",
+          "content": "# Yes\n## Sign Up for Emergency Alerts\nThe City of Laguna Beach has partnered with Genasys Inc. to install an array of speakers and sirens throughout town. These speakers/sirens can be activated to provide emergency alerts and warnings to individuals within the alert areas and provide instructions to the community to take safety actions (i.e. shelter in place, evacuation, etc.). The city conducts quarterly tests to the Outdoor Warning System.\n\nClick here to hear the evacuation alert tone and siren. Noise warning - may be loud.",
+          "rawContent": "![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)\n![Home](/DefaultContent/Default/_gfx/spacer.gif)\n![Live Here](/DefaultContent/Default/_gfx/spacer.gif)\n![Do Business Here](/DefaultContent/Default/_gfx/spacer.gif)\n![Visit Here](/DefaultContent/Default/_gfx/spacer.gif)\n![Our Beaches](/DefaultContent/Default/_gfx/spacer.gif)\n![Our Initiatives](/DefaultContent/Default/_gfx/spacer.gif)\n![Government](/DefaultContent/Default/_gfx/spacer.gif)\n\n# Laguna Beach, CA\n\n## RECOMMENDED SEARCHES\n\n## I Want to...\n\n### How Do I...\n\n### \n\n### \n\n![report@2x](/home/showpublishedimage/3230/637738622508870000)\n![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n## Jump to subpage...\n\n[Live Here](/live-here) » [Emergency Management](/live-here/emergency-management)\n\n# Alert & Warning Systems\n\n# \n\n# \n\n# EMERGENCY ALERT TESTS\n\n## \n\n### The city conducts quarterly tests of the Outdoor Warning System.\n\n### All tests are communicated in advance to the public, at a minimum, on our website, via Laguna Beach text alerts, and city social media accounts. Below are test dates for 2026. Dates and times are subject to change based on unforeseen circumstances.\n\n\n\n|  |  |  |\n| --- | --- | --- |\n| DATE | TIME | COMPLETED |\n| Tuesday, March 24, 2026 | 4:00 PM | Yes |\n| Tuesday, June 16, 2026 | 4:00 PM | Yes |\n| Tuesday, September 15, 2026 | 4:00 PM |  |\n| Tuesday, December 15, 2026 | 4:00 PM |  |\n\n## DATE\n\n## TIME\n\n## COMPLETED\n\n### \n\n## Tuesday, March 24, 2026\n\n## 4:00 PM\n\n### \n\n## \n\n# Yes\n\n### \n\n## Tuesday, June 16, 2026\n\n## 4:00 PM\n\n# Yes\n\n### \n\n## Tuesday, September 15, 2026\n\n## 4:00 PM\n\n### \n\n## Tuesday, December 15, 2026\n\n## 4:00 PM\n\n![megaphone_with_sound_icon](/home/showpublishedimage/1610/637516023614770000)\n![cell_phone_icon](/home/showpublishedimage/1612/637516650787330000)\n\nSign Up for Laguna Beach Text Alerts\n\nThe City of Laguna Beach uses multiple methods to communicate to residents and visitors during an emergency\nor to relay time-sensitive information. Some, like citywide text alerts, require you to sign up. Others, like\nWireless Emergency Alerts and the Outdoor Warning System sirens and speakers, are broadcast to everyone\nwithin a certain area.\n\n#### General Alerts\n\nSign up for Laguna Beach citywide emergency alerts and our Community Newsletters. To subscribe, text **92651** to **888-777**.\n\n#### Traffic Alerts\n\nAlerts about road closures, traffic accidents, and traffic jams in Laguna Beach. To subscribe, text **LBTRAFFIC** to **888-777**.\n\n#### Business Notifications\n\nAlerts to Laguna Beach business owners about installing floodgates and other business-related alerts. To subscribe, text **LBBIZ** to **888-777**.\n\n#### Dog Park Notifications\n\nAlerts when the Laguna Canyon Dog Park and Moulton Meadows Dog Play Area close due to wet and muddy conditions. To subscribe, text **LBDOGPARK** to **888-777**.\n\n#### Red Flag Parking Restriction Notifications\n\nAlerts when the National Weather Service (NWS) issues a Red Flag Warning and parking restrictions go into effect in\nspecific neighborhoods. To subscribe, text **LBREDFLAG** to **888-777**.\n\nYou can also get these alerts on the Nixle Everbridge App, available at the\n[Apple App Store](https://www.lagunabeachcity.net/?splash=https%3a%2f%2fapps.apple.com%2fus%2fapp%2feverbridge%2fid565859420&____isexternal=true)\nand the\n[Google Play Store](https://www.lagunabeachcity.net/?splash=https%3a%2f%2fplay.google.com%2fstore%2fapps%2fdetails%3fid%3dcom.everbridge.mobile.iv.recipient%26hl%3den_US%26gl%3dUS&____isexternal=true).\n\n## Sign Up for Emergency Alerts\n\n**Alert & Warning Systems**  \nIn the event of an emergency, the City of Laguna Beach has multiple alert and warning systems in place to communicate with our residents, including an Outdoor Warning System and Wireless",
+          "score": 0.7182981,
+          "id": "4171b8-02",
+          "images": []
+        },
+        {
+          "title": "City of Laguna Beach Updates Emergency Evacuation Maps | News & Communications | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/Home/Components/News/News/1555/56",
+          "content": "# News and Communications\n## City of Laguna Beach Updates Emergency Evacuation Maps\nResidents who know their evacuation zone, have a plan in place, and are ready to leave early help improve safety for themselves, their families, and the entire community. The Police Department manages evacuations, but personal preparedness is a shared responsibility. Knowing your neighbors and working together can make a significant difference when it's time to leave quickly.\"\n\nStaying alert includes receiving Alert Laguna Beach text messages. Text “92651” to 888-777 to sign up. [...] The two newest locations will cover the areas of the Artisan Apartments and Canyon Acres.\n\n“For residents, businesses, and visitors, the speakers add a redundant layer of alerts in addition to alerts to your cell and landline phones as an emergency situation unfolds,” said Fire Chief Niko King. “We encourage anyone who spends time in Laguna Beach to ensure they will receive notifications like Nixle and AlertOC, and to stay informed by checking apps like Watch Duty.” [...] To further prepare, Laguna Beach locals are encouraged to use the city’s Emergency Preparedness Guide. The Guide includes critical information that empowers the community to take ownership in their personal preparedness with checklists, resources, and ideas to complete a household emergency plan. Download the PDF from the City’s website, or pick up a printed copy at the Community Recreation Center (30516 S. Coast Hwy) or the Susi Q (380 Third Street).",
+          "rawContent": "![Skip to page body](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Home](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Live Here](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Do Business Here](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Visit Here](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Our Beaches](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Our Initiatives](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif) ![Government](https://www.lagunabeachcity.net/DefaultContent/Default/_gfx/spacer.gif)\n\n# Laguna Beach, CA\n\n[Home](https://www.lagunabeachcity.net/home)\n\n[Menu](javascript:void%280%29;)\n\n[Search](javascript:void%280%29;)\n\n[CLOSE](javascript:void%280%29;)\n\n## RECOMMENDED SEARCHES\n\n[Services](javascript:void%280%29;)\n\n- Report Urgent Safety Issues![report@2x](/home/showpublishedimage/3230/637738622508870000)\n- Transparency Portal![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n- Records Search![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n- Staff Directory![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n- Sign Up for Council Agenda Emails![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n[Services](javascript:void%280%29;)\n\n# News and Communications\n\n- [Sign up for Nixle & Emergency Alerts](https://www.lagunabeachcity.net/live-here/emergency-management/nixle-emergency-alerts#!/) ![cell_phone_icon](/home/showpublishedimage/1612/637516650787330000)\n- [Subscribe to the Community Newsletter](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fpublic.govdelivery.com%2Faccounts%2FCALAGUNABEACH%2Fsubscriber%2Fnew%3Fqsp%3DCODE_RED&____isexternal=true) ![megaphone_with_sound_icon](/home/showpublishedimage/1610/637516023614770000)\n\n## City News\n\n## City of Laguna Beach Updates Emergency Evacuation Maps\n\nLAGUNA BEACH, Calif. – July 13, 2026, 9:30 a.m. - After collaborating across all public safety departments in the preparedness and evacuation workshop series, Laguna Beach continues to strive to increase community resiliency. Although the evacuation workshop series ended in May, additional workshops are currently being scheduled.\n\nBased on community feedback and valuable input from locals, the City’s emergency evacuation zone maps have been updated. The number of evacuation zones and zone boundaries remain the same. Two zones have new names: Zone 8 (formerly called Club Laguna) is now El Toro, and Zone 11 (formerly called El Toro) is now Sun Valley to better reflect what the residents call the areas. Three zones have new numbers: North Coast (formerly Zone 9a) is now Zone 9, Central Coast (formerly Zone 9b) is now Zone 21, and South Coast (formerly Zone 9c) is now Zone 22.\n\nOther map improvements include corrected street names, updated landmarks, and preparedness information based on lessons learned since the first iteration of maps. The latest maps are available to view and download on the city website’s Evacuation Planning page: [lagunabeachcity.net/evacuation.](https://www.lagunabeachcity.net/?splash=http%3A%2F%2Flagunabeachcity.net%2Fevacuation&____isexternal=true)\n\nLaguna Beach has only three main exit routes: north or south on Coast Highway, or Laguna Canyon Road. Knowing evacuation routes and planning ahead of time can help locals feel more confident when an evacuation is necessary.\n\n\"The City's evacuation time study found that it could take an average of 4 hours and 20 minutes to evacuate Laguna Beach under a full-city evacuation scenario,\" said Police Chief Jeff Calvert. \"That finding reinforces why preparedness matters. Residents who know their evacuation zone, have a plan in place, and are ready to leave early help improve safety for themselves, their families, and the entire community. The Police Department manages evacuations, but ",
+          "score": 0.6948206,
+          "id": "5f6413-03",
+          "images": []
+        },
+        {
+          "title": "Prepare for Emergencies | Laguna Beach, CA",
+          "url": "https://lagunabeachcity.net/live-here/emergency-management/prepare-for-an-emergency",
+          "content": "# Prepare for Emergencies\n## Disaster Preparedness Videos\nOther Ways to Prepare:\n\nKnow the hazards that may affect you at your home, work, or school. Use the dropdown menu below to learn more or you can find out more at CalOES.\n\nSign up for Alert Laguna Beach emergency alerts. to be sure you are alerted with accurate and timely emergency information.\n\nKnow your evacuation zone and at least 2 routes out of your neighborhood. [...] \n## Prior to storm season and in advance of a storm, some helpful actions can mitigate the impact.\n* Plan for flooding. Keep sandbags on hand to control flooding around your house. They are available at Laguna Beach fire stations. They're free, however you must provide your own sand. If your business has a flood gate, be sure you know where it is and how to use it.\n* Have an evacuation plan and an evacuation list so you know what to grab if you have to leave in a hurry.\n* Make a household emergency plan in case you're not together when a storm hits or authorities issue a flood warning.",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#Services)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Live Here](/DefaultContent/Default/_gfx/spacer.gif)](/live-here \"Live Here\")  [![Do Business Here](/DefaultContent/Default/_gfx/spacer.gif)](/do-business-here \"Do Business Here\")  [![Visit Here](/DefaultContent/Default/_gfx/spacer.gif)](/visit-here \"Visit Here\")  [![Our Beaches](/DefaultContent/Default/_gfx/spacer.gif)](/our-beaches \"Our Beaches\")  [![Our Initiatives](/DefaultContent/Default/_gfx/spacer.gif)](/our-initiatives \"Our Initiatives\")  [![Government](/DefaultContent/Default/_gfx/spacer.gif)](/government \"Government\")\n\n# Laguna Beach, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Search](javascript:void(0);)\n\n[CLOSE](javascript:void(0);)\n\n## RECOMMENDED SEARCHES\n\n* [Jobs](/government/departments/human-resources/employment-opportunities)\n* [Business Licenses](/government/departments/administrative-services/finance-division/business-licenses)\n* [Police](/government/departments/police)\n* [City Council](/government/departments/city-council)\n* [Weddings](/government/departments/parks-recreation/parks-and-open-space/permits/wedding-permits)\n* [Parking](/live-here/parking-and-transportation/parking)\n* [Permits](/government/permits)\n* [Beaches](/government)\n\n[Services](javascript:void(0);)\n\n[FAQ](/live-here/frequently-asked-questions)\n\n[Close](javascript:void(0);)\n\n## I Want to...\n\n### How Do I...\n\n[View More](#)\n\n* [![report@2x](/home/showpublishedimage/3230/637738622508870000)\n\n  Report Urgent Safety Issues](https://www.lagunabeachcity.net/government/departments/community-development/code-enforcement#!/ \"Report Urgent Safety Issues\")\n* [![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n\n  Transparency Portal](https://www.lagunabeachcity.net/government/departments/city-manager/transparency-compensation#!/ \"Transparency Portal\")\n* [![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n\n  Records Search](/?splash=https%3a%2f%2fportal.laserfiche.com%2fw8522%2fforms%2fweblink&____isexternal=true \"Records Search\")\n* [![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n\n  Staff Directory](https://www.lagunabeachcity.net/live-here/contact-us#!/ \"Staff Directory\")\n* [![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n  Meet Your City Council](/government/departments/city-council \"Meet Your City Council\")\n\nGoogle Translate\n\n[Live Here](/live-here) » [Emergency Management](/live-here/emergency-management)\n\n# Prepare for Emergencies\n\nEarthquakes, wildfires, floods, and tsunamis are examples of unexpected disasters that can result in catastrophic loss of life and property. Although we cannot predict when these disasters will occur, we can be prepared. The City of Laguna Beach is dedicated to protecting lives, property, and the environment before, during, and after a disaster. The City works closely with our regional emergency management partners and the community to enhance resiliency and improve preparedness.\n\n## Emergency Preparedness Guide\n\nCheck out the all-hazards [Emergency Preparedness Guide](https://www.lagunabeachcity.net/?splash=https%3a%2f%2fsimplebooklet.com%2flagunabeachemergencypreparednessguide&____isexternal=true)! This guide provides critical information that empowers residents to take ownership in their personal preparedness. When community members are prepared, our emergency management system and first responders are better able to respond to a disaster. Disaster ready residents are able to contribute to the overall safety of our City and be a resource to their family, friends, neighbors, and coworkers in a disaster.\n\nDownload, save, and print a copy [here](https://www.lagunabeachcity.net/home/showpublisheddocument/24588/639041527908970000).\n\n## Disaster Preparedness Videos\n\nThe City has put together quick videos to help you with your preparedness:\n\n* [Building Your Go-Kit](https://www.laguna",
+          "score": 0.6930576,
+          "id": "bf733f-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "4302741c-2120-4035-94fb-1a53bb1ab1ae"
+    },
+    "tavily sign up for emergency alerts and notifications {\"searchDepth\":\"basic\",\"maxResults\":5,\"includeDomains\":[\"lagunabeachcity.net\"],\"includeRawContent\":\"markdown\"}": {
+      "query": "sign up for emergency alerts and notifications",
+      "responseTime": 0.01,
+      "images": [],
+      "results": [
+        {
+          "title": "Public Safety Power Shutoffs | Laguna Beach, CA",
+          "url": "https://lagunabeachcity.net/live-here/emergency-management/public-safety-power-shutoffs",
+          "content": "# Public Safety Power Shutoffs\n## How to Stay Informed During a PSPS:\n6. Sign Up for Emergency Alerts: To stay informed about PSPS events, outages, and other emergencies, sign up for the following alert and warning systems:\n   * SCE Outage Notifications\n   * SDGE Outage Notifications\n   * Nixle: Text 92651 to 888777.\n   * AlertOC: Register at AlertOC.com",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#Services)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Live Here](/DefaultContent/Default/_gfx/spacer.gif)](/live-here \"Live Here\")  [![Do Business Here](/DefaultContent/Default/_gfx/spacer.gif)](/do-business-here \"Do Business Here\")  [![Visit Here](/DefaultContent/Default/_gfx/spacer.gif)](/visit-here \"Visit Here\")  [![Our Beaches](/DefaultContent/Default/_gfx/spacer.gif)](/our-beaches \"Our Beaches\")  [![Our Initiatives](/DefaultContent/Default/_gfx/spacer.gif)](/our-initiatives \"Our Initiatives\")  [![Government](/DefaultContent/Default/_gfx/spacer.gif)](/government \"Government\")\n\n# Laguna Beach, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Search](javascript:void(0);)\n\n[CLOSE](javascript:void(0);)\n\n## RECOMMENDED SEARCHES\n\n* [Jobs](/government/departments/human-resources/employment-opportunities)\n* [Business Licenses](/government/departments/administrative-services/finance-division/business-licenses)\n* [Police](/government/departments/police)\n* [City Council](/government/departments/city-council)\n* [Weddings](/government/departments/parks-recreation/parks-and-open-space/permits/wedding-permits)\n* [Parking](/live-here/parking-and-transportation/parking)\n* [Permits](/government/permits)\n* [Beaches](/government)\n\n[Services](javascript:void(0);)\n\n[FAQ](/live-here/frequently-asked-questions)\n\n[Close](javascript:void(0);)\n\n## I Want to...\n\n### How Do I...\n\n[View More](#)\n\n* [![report@2x](/home/showpublishedimage/3230/637738622508870000)\n\n  Report Urgent Safety Issues](https://www.lagunabeachcity.net/government/departments/community-development/code-enforcement#!/ \"Report Urgent Safety Issues\")\n* [![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n\n  Transparency Portal](https://www.lagunabeachcity.net/government/departments/city-manager/transparency-compensation#!/ \"Transparency Portal\")\n* [![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n\n  Records Search](/?splash=https%3a%2f%2fportal.laserfiche.com%2fw8522%2fforms%2fweblink&____isexternal=true \"Records Search\")\n* [![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n\n  Staff Directory](https://www.lagunabeachcity.net/live-here/contact-us#!/ \"Staff Directory\")\n* [![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n  Sign Up for Council Agenda Emails](https://public.govdelivery.com/accounts/CALAGUNABEACH/subscriber/new?topic_id=CALAGUNABEACH_27 \"Sign Up for Council Agenda Emails\")\n\nGoogle Translate\n\n[Live Here](/live-here) » [Emergency Management](/live-here/emergency-management)\n\n# Public Safety Power Shutoffs\n\n## What is a Public Safety Power Shutoff (PSPS)?\n\nWhen there are potentially dangerous weather conditions in fire-prone areas, power companies may proactively turn off power to prevent their electric systems from becoming a source of ignition for wildfires. Powering down lines can eliminate the risk that active downed lines or wind-damaged power equipment pose in igniting a fire.\n\nPower companies consider a number of factors and conditions before declaring a PSPS. These include, but are not limited to:\n\n* High winds (including Red Flag Warnings declared by the National Weather Service)\n* Low humidity\n* Dry vegetation that could serve as fuel\n* On-the-ground observations\n* Fire threat to electric infrastructure\n* Public safety risk\n\n[Southern California Edison (SCE)](https://www.lagunabeachcity.net/?splash=https%3a%2f%2fwww.sce.com%2foutage-center%2foutage-information%2fpsps&____isexternal=true) and [San Diego Gas & Electric (SDGE)](https://www.lagunabeachcity.net/?splash=https%3a%2f%2fwww.sdge.com%2fwildfire-safety%2fpsps-more-info&____isexternal=true) may implement PSPS in certain areas, including in the City of Laguna Beach.\n\n## How to Stay Informed During a PSPS:\n\nResidents can stay informed about potential outages, current outages, and the status of power restoration by contacting their power ",
+          "score": 0.7531037,
+          "id": "bdac44-00",
+          "images": []
+        },
+        {
+          "title": "Message from the Fire Chief | News & Communications | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/Home/Components/News/News/1263/56",
+          "content": "# News and Communications\n* cell_phone_icon Sign up for Nixle & Emergency Alerts\n* megaphone_with_sound_icon Subscribe to the Community Newsletter [...] \n## Message from Fire Chief Niko King: Preparedness Efforts Amid Fire Risks\nAlertOC: Sign up for emergency notifications at www.AlertOC.com. This service provides important alerts for emergencies such as fires, floods, and other significant events.  \n   \n City of Laguna Beach Nixle Alerts: Receive local updates and public safety information directly to your phone or email. To subscribe, text 92651 to 888-777 or visit www.Nixle.com. [...] Southern California Edison Alerts: For updates on power outages and Public Safety Power Shutoffs, visit www.sce.com/psps or sign up for email or text alerts.  \n   \n These combined efforts ensure that Laguna Beach is well-prepared for the elevated fire risks in the coming days. If you see something - say something. Report any sign of smoke or fire immediately by calling 911. Your vigilance and support remain critical as we navigate this period of heightened alert.\n\nReturn to full list >>",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#Services)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Live Here](/DefaultContent/Default/_gfx/spacer.gif)](/live-here \"Live Here\")  [![Do Business Here](/DefaultContent/Default/_gfx/spacer.gif)](/do-business-here \"Do Business Here\")  [![Visit Here](/DefaultContent/Default/_gfx/spacer.gif)](/visit-here \"Visit Here\")  [![Our Beaches](/DefaultContent/Default/_gfx/spacer.gif)](/our-beaches \"Our Beaches\")  [![Our Initiatives](/DefaultContent/Default/_gfx/spacer.gif)](/our-initiatives \"Our Initiatives\")  [![Government](/DefaultContent/Default/_gfx/spacer.gif)](/government \"Government\")\n\n# Laguna Beach, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Search](javascript:void(0);)\n\n[CLOSE](javascript:void(0);)\n\n## RECOMMENDED SEARCHES\n\n* [Jobs](/government/departments/human-resources/employment-opportunities)\n* [Business Licenses](/government/departments/administrative-services/finance-division/business-licenses)\n* [Police](/government/departments/police)\n* [City Council](/government/departments/city-council)\n* [Weddings](/government/departments/parks-recreation/parks-and-open-space/permits/wedding-permits)\n* [Parking](/live-here/parking-and-transportation/parking)\n* [Permits](/government/permits)\n* [Beaches](/government)\n\n[Services](javascript:void(0);)\n\n[FAQ](/live-here/frequently-asked-questions)\n\n[Close](javascript:void(0);)\n\n## I Want to...\n\n### How Do I...\n\n[View More](#)\n\n* [![report@2x](/home/showpublishedimage/3230/637738622508870000)\n\n  Report Urgent Safety Issues](https://www.lagunabeachcity.net/government/departments/community-development/code-enforcement#!/ \"Report Urgent Safety Issues\")\n* [![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n\n  Transparency Portal](https://www.lagunabeachcity.net/government/departments/city-manager/transparency-compensation#!/ \"Transparency Portal\")\n* [![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n\n  Records Search](/?splash=https%3a%2f%2fportal.laserfiche.com%2fw8522%2fforms%2fweblink&____isexternal=true \"Records Search\")\n* [![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n\n  Staff Directory](https://www.lagunabeachcity.net/live-here/contact-us#!/ \"Staff Directory\")\n* [![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n  Sign Up for Council Agenda Emails](https://public.govdelivery.com/accounts/CALAGUNABEACH/subscriber/new?topic_id=CALAGUNABEACH_27 \"Sign Up for Council Agenda Emails\")\n\nGoogle Translate\n\n[Live Here](/live-here) » [Laguna Beach Media](/live-here/laguna-beach-media)\n\n# News and Communications\n\n* [![cell_phone_icon](/home/showpublishedimage/1612/637516650787330000) Sign up for Nixle & Emergency Alerts](https://www.lagunabeachcity.net/live-here/emergency-management/nixle-emergency-alerts#!/ \"Click here to open Sign up for Nixle & Emergency Alerts\")\n* [![megaphone_with_sound_icon](/home/showpublishedimage/1610/637516023614770000) Subscribe to the Community Newsletter](/?splash=https%3a%2f%2fpublic.govdelivery.com%2faccounts%2fCALAGUNABEACH%2fsubscriber%2fnew%3fqsp%3dCODE_RED&____isexternal=true \"Click here to open Subscribe to the Community Newsletter\")\n\n## City News\n\n## Message from the Fire Chief\n\n## Message from Fire Chief Niko King: Preparedness Efforts Amid Fire Risks\n\nFirst and foremost, our thoughts are with all those affected by the ongoing fires, especially the firefighters and residents whose lives have been impacted. We understand the toll these fires take, and I want to assure our community that Laguna Beach remains committed to protecting our residents and resources.  \n   \n On Sunday, I joined our Mayor and City Manager to visit our two fire crews working tirelessly on the front lines in the Palisades fire area. Our teams are fully engaged in efforts to contain the fire and ensure the safety of the Palisades community. I am incredibly proud of their dedication and professionalism durin",
+          "score": 0.7331653,
+          "id": "60dadc-01",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach & Emergency Alerts | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/live-here/emergency-management/nixle-emergency-alerts/-fsiteid-1",
+          "content": "# Laguna Beach & Emergency Alerts\n## Sign Up for Laguna Beach Text Alerts\nGeneral Alerts Sign up for Laguna Beach City-wide emergency alerts and our Community Newsletters. To subscribe, text 92651 to 888-777\n\nTraffic Alerts Alerts about road closures, traffic accidents, and traffic jams in Laguna Beach. To subscribe, text LBTRAFFIC to 888-777\n\nBusiness Notifications Alerts to Laguna Beach business owners about installing floodgates and other business-related alerts in Laguna Beach. To subscribe, text LBBIZ to 888-777 [...] Dog Park Notifications\n\nAlerts when the Laguna Canyon Dog Park and Moulton Meadows Dog Play Area close due to wet and muddy conditions. To subscribe text LBDOGPARK to 888-777\n\nRed Flag Parking Restriction Notifications\n\nvice (NWS) issues a Red Flag Warning and parking restrictions go into effect in specific neighborhoods. To subscribe test LBREDFLAG to 888-777.\n\nYou can also get these alerts on the Nixle Everbridge App, available at the Apple App Store and at the Google Play Store. [...] \n\n## Sign Up for Orange County Emergency Alerts\nAlert OCOrange County's regional mass notification system, AlertOC, is designed to keep those who live or work in Orange County informed of important information during emergency events. This system is geo-targeted so we have the capability of notify just those areas or neighborhoods which are impacted.",
+          "rawContent": "[![Skip to page body](/DefaultContent/Default/_gfx/spacer.gif)](#Services)  [![Home](/DefaultContent/Default/_gfx/spacer.gif)](/home \"Home\")  [![Live Here](/DefaultContent/Default/_gfx/spacer.gif)](/live-here \"Live Here\")  [![Do Business Here](/DefaultContent/Default/_gfx/spacer.gif)](/do-business-here \"Do Business Here\")  [![Visit Here](/DefaultContent/Default/_gfx/spacer.gif)](/visit-here \"Visit Here\")  [![Our Beaches](/DefaultContent/Default/_gfx/spacer.gif)](/our-beaches \"Our Beaches\")  [![Our Initiatives](/DefaultContent/Default/_gfx/spacer.gif)](/our-initiatives \"Our Initiatives\")  [![Government](/DefaultContent/Default/_gfx/spacer.gif)](/government \"Government\")\n\n# Laguna Beach, CA\n\n[Home](/home) [Menu](javascript:void(0);)\n\n[Search](javascript:void(0);)\n\n[CLOSE](javascript:void(0);)\n\n## RECOMMENDED SEARCHES\n\n* [Jobs](/government/departments/human-resources/employment-opportunities)\n* [Business Licenses](/government/departments/administrative-services/finance-division/business-licenses)\n* [Police](/government/departments/police)\n* [City Council](/government/departments/city-council)\n* [Weddings](/government/departments/parks-recreation/parks-and-open-space/permits/wedding-permits)\n* [Parking](/live-here/parking-and-transportation/parking)\n* [Permits](/government/permits)\n* [Beaches](/government)\n\n[Services](javascript:void(0);)\n\n[FAQ](/live-here/frequently-asked-questions)\n\n[Close](javascript:void(0);)\n\n## I Want to...\n\n### How Do I...\n\n[View More](#)\n\n* [![report@2x](/home/showpublishedimage/3230/637738622508870000)\n\n  Report Urgent Safety Issues](https://www.lagunabeachcity.net/government/departments/community-development/code-enforcement#!/ \"Report Urgent Safety Issues\")\n* [![header-icon4-meet@2x](/home/showpublishedimage/3142/637671193154270000)\n\n  Transparency Portal](https://www.lagunabeachcity.net/government/departments/city-manager/transparency-compensation#!/ \"Transparency Portal\")\n* [![stay-connected@2x](/home/showpublishedimage/3423/637743726212000000)\n\n  Records Search](/?splash=https%3a%2f%2fportal.laserfiche.com%2fw8522%2fforms%2fweblink&____isexternal=true \"Records Search\")\n* [![header-icon3-staff@2x](/home/showpublishedimage/3138/637671193134870000)\n\n  Staff Directory](https://www.lagunabeachcity.net/live-here/contact-us#!/ \"Staff Directory\")\n* [![city-council@2x](/home/showpublishedimage/3218/637738622471670000)\n\n  Sign Up for Council Agenda Emails](https://public.govdelivery.com/accounts/CALAGUNABEACH/subscriber/new?topic_id=CALAGUNABEACH_27 \"Sign Up for Council Agenda Emails\")\n\nGoogle Translate\n\n[Live Here](/live-here) » [Emergency Management](/live-here/emergency-management)\n\n# Laguna Beach & Emergency Alerts\n\n* [![megaphone_with_sound_icon](/home/showpublishedimage/1610/637516023614770000) AlertOC Sign-Up](/?splash=https%3a%2f%2fmember.everbridge.net%2f453003085613900%2fnew&____isexternal=true \"Click here to open AlertOC Sign-Up\")\n* [![cell_phone_icon](/home/showpublishedimage/1612/637516650787330000) Laguna Beach Text Alert Sign-Up](/?splash=https%3a%2f%2flocal.nixle.com%2fregister%2f&____isexternal=true \"Click here to open Laguna Beach Text Alert Sign-Up\")\n\n## Sign Up for Laguna Beach Text Alerts\n\n**General Alerts** Sign up for Laguna Beach City-wide emergency alerts and our Community Newsletters. To subscribe, text 92651 to 888-777\n\n**Traffic Alerts** Alerts about road closures, traffic accidents, and traffic jams in Laguna Beach. To subscribe, text LBTRAFFIC to 888-777\n\n**Business Notifications** Alerts to Laguna Beach business owners about installing floodgates and other business-related alerts in Laguna Beach. To subscribe, text LBBIZ to 888-777\n\n**Dog Park Notifications**\n\nAlerts when the Laguna Canyon Dog Park and Moulton Meadows Dog Play Area close due to wet and muddy conditions. To subscribe text LBDOGPARK to 888-777\n\n**Red Flag Parking Restriction Notifications**\n\nvice (NWS) issues a Red Flag Warning and parking restrictions go into effect in specific neighborhoods. To subscribe test LBR",
+          "score": 0.7217432,
+          "id": "cb5c90-02",
+          "images": []
+        },
+        {
+          "title": "Alert & Warning Systems | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/live-here/emergency-management/alert-and-warning-system",
+          "content": "# Laguna Beach, CA\nHome\n\nMenu\n\nSign Up for Laguna Beach Text Alerts\n\nThe City of Laguna Beach uses multiple methods to communicate to residents and visitors during an emergency or to relay time-sensitive information. Some, like citywide text alerts, require you to sign up. Others, like Wireless Emergency Alerts and the Outdoor Warning System sirens and speakers, are broadcast to everyone within a certain area. [...] \n\n#### General Alerts\n\nSign up for Laguna Beach citywide emergency alerts and our Community Newsletters. To subscribe, text 92651 to 888-777.\n\n#### Traffic Alerts\n\nAlerts about road closures, traffic accidents, and traffic jams in Laguna Beach. To subscribe, text LBTRAFFIC to 888-777.\n\n#### Business Notifications\n\nAlerts to Laguna Beach business owners about installing floodgates and other business-related alerts. To subscribe, text LBBIZ to 888-777. [...] You can also get these alerts on the Nixle Everbridge App, available at the Apple App Store and the Google Play Store.\n\n## Sign Up for Emergency Alerts\n\nAlert & Warning Systems  \nIn the event of an emergency, the City of Laguna Beach has multiple alert and warning systems in place to communicate with our residents, including an Outdoor Warning System and Wireless Emergency Alerts.",
+          "rawContent": "# Laguna Beach, CA\n\n[Home](https://www.lagunabeachcity.net/home)\n\n[Menu](javascript:void%280%29;)\n\nSign Up for Laguna Beach Text Alerts\n\nThe City of Laguna Beach uses multiple methods to communicate to residents and visitors during an emergency or to relay time-sensitive information. Some, like citywide text alerts, require you to sign up. Others, like Wireless Emergency Alerts and the Outdoor Warning System sirens and speakers, are broadcast to everyone within a certain area.\n\n#### General Alerts\n\nSign up for Laguna Beach citywide emergency alerts and our Community Newsletters. To subscribe, text **92651** to **888-777**.\n\n#### Traffic Alerts\n\nAlerts about road closures, traffic accidents, and traffic jams in Laguna Beach. To subscribe, text **LBTRAFFIC** to **888-777**.\n\n#### Business Notifications\n\nAlerts to Laguna Beach business owners about installing floodgates and other business-related alerts. To subscribe, text **LBBIZ** to **888-777**.\n\n#### Dog Park Notifications\n\nAlerts when the Laguna Canyon Dog Park and Moulton Meadows Dog Play Area close due to wet and muddy conditions. To subscribe, text **LBDOGPARK** to **888-777**.\n\n#### Red Flag Parking Restriction Notifications\n\nAlerts when the National Weather Service (NWS) issues a Red Flag Warning and parking restrictions go into effect in specific neighborhoods. To subscribe, text **LBREDFLAG** to **888-777**.\n\nYou can also get these alerts on the Nixle Everbridge App, available at the [Apple App Store](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fapps.apple.com%2Fus%2Fapp%2Feverbridge%2Fid565859420&____isexternal=true) and the [Google Play Store](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.everbridge.mobile.iv.recipient%26hl%3Den_US%26gl%3DUS&____isexternal=true).\n\n## Sign Up for Emergency Alerts\n\n**Alert & Warning Systems**  \nIn the event of an emergency, the City of Laguna Beach has multiple alert and warning systems in place to communicate with our residents, including an Outdoor Warning System and Wireless Emergency Alerts.",
+          "score": 0.7181004,
+          "id": "ca14a3-03",
+          "images": []
+        },
+        {
+          "title": "Laguna Beach & Emergency Alerts | Laguna Beach, CA",
+          "url": "https://www.lagunabeachcity.net/live-here/emergency-management/nixle-emergency-alerts",
+          "content": "# Laguna Beach, CA\n## Sign Up for Laguna Beach Text Alerts\nYou can also get these alerts on the Nixle Everbridge App, available at the Apple App Store and at the Google Play Store.\n\n## Sign Up for Orange County Emergency Alerts\n\nAlert OC Orange County's regional mass notification system,\n\nAlertOC, is designed to keep those who live or work in Orange County informed of important information during emergency events. This system is geo-targeted so we have the capability of notify just those areas or neighborhoods which are impacted.",
+          "rawContent": "# Laguna Beach, CA\n\n[Home](https://www.lagunabeachcity.net/home)\n\n[Menu](javascript:void%280%29;)\n\n## Sign Up for Laguna Beach Text Alerts\n\n**General Alerts** Sign up for Laguna Beach City-wide emergency alerts and our Community Newsletters. To subscribe, text 92651 to 888-777\n\n**Traffic Alerts** Alerts about road closures, traffic accidents, and traffic jams in Laguna Beach. To subscribe, text LBTRAFFIC to 888-777\n\n**Business Notifications** Alerts to Laguna Beach business owners about installing floodgates and other business-related alerts in Laguna Beach. To subscribe, text LBBIZ to 888-777\n\n**Dog Park Notifications**\n\nAlerts when the Laguna Canyon Dog Park and Moulton Meadows Dog Play Area close due to wet and muddy conditions. To subscribe text LBDOGPARK to 888-777\n\n**Red Flag Parking Restriction Notifications**\n\nYou can also get these alerts on the Nixle Everbridge App, available at the [Apple App Store](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fapps.apple.com%2Fus%2Fapp%2Feverbridge%2Fid565859420&____isexternal=true) and at the [Google Play Store](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.everbridge.mobile.iv.recipient%26hl%3Den_US%26gl%3DUS&____isexternal=true).\n\n## Sign Up for Orange County Emergency Alerts\n\n**Alert OC** Orange County's regional mass notification system,\n\n[AlertOC](https://www.lagunabeachcity.net/?splash=https%3A%2F%2Fmember.everbridge.net%2F453003085613900%2Fnew&____isexternal=true), is designed to keep those who live or work in Orange County informed of important information during emergency events. This system is geo-targeted so we have the capability of notify just those areas or neighborhoods which are impacted.\n\n**Alert & Warning Systems**  \nIn the event of an emergency, the [City of Laguna Beach has multiple alert and warning systems](https://www.lagunabeachcity.net/live-here/emergency-management/alert-and-warning-system) in place to communicate with our residents, including an Outdoor Warning System and Wireless Emergency Alerts.",
+          "score": 0.7053793,
+          "id": "528925-04",
+          "images": []
+        }
+      ],
+      "answer": null,
+      "requestId": "fd3140cf-e518-4beb-bd16-48019005a552"
+    },
+    "tavily high winds Orange County power shutoff road closure evacuation {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\",\"lagunabeachcity.net\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
+      "query": "high winds Orange County power shutoff road closure evacuation",
+      "responseTime": 3.78,
+      "images": [],
+      "results": [
+        {
+          "title": "National Weather Service",
+          "url": "https://forecast.weather.gov/product.php?site=LBF&issuedby=SGX&product=NPW&format=CI&version=5&glossary=1",
+          "content": "Issued by NWS San Diego, CA\n```\n* WHAT...Northeast winds 20 to 30 mph with gusts to 60 mph.\n\n* WHERE...Orange County Inland Areas, San Bernardino County\n  Mountains, San Bernardino and Riverside County Valleys-The Inland\n  Empire, San Gorgonio Pass near Banning, and Santa Ana Mountains and\n  Foothills.\n\n* WHEN...Until 4 PM PST Wednesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\n  limbs could be blown down and a few power outages may result.\n\nPRECAUTIONARY/PREPAREDNESS ACTIONS...\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\n&&\n\n$$",
+          "rawContent": "![National Oceanic and Atmospheric Administration](https://forecast.weather.gov/build/images/header/noaa.d87e0251.png) ![National Weather Service](https://forecast.weather.gov/build/images/header/nws.4e6585d8.png) ![United States Department of Commerce](https://forecast.weather.gov/build/images/header/doc.b38ba91a.png)\n\nNon-Precipitation Warnings / Watches / Advisories  \nIssued by NWS San Diego, CA\n\n```\n726\nWWUS76 KSGX 080516\nNPWSGX\n\nURGENT - WEATHER MESSAGE\nNational Weather Service San Diego \n```\n\nIssued by NWS San Diego, CA\n\n```\n726\nWWUS76 KSGX 080516\nNPWSGX\n\nURGENT - WEATHER MESSAGE\nNational Weather Service San Diego CA\n916 PM PST Mon Dec 7 2026\n\nCAZ048-055-057-065-554-081200-\n/O.CON.KSGX.WI.Y.0029.000000T0000Z-261210T0000Z/\nSan Bernardino and Riverside County Valleys-The Inland Empire-San\nBernardino County Mountains-Santa Ana Mountains and Foothills-San\nGorgonio Pass near Banning-Orange County Inland Areas-\nIncluding the cities of Orange, Garden Grove, Ontario, Irvine,\nFullerton, Crestline, Mission Viejo, Running Springs, Fontana,\nRiverside, Corona, San Bernardino, Anaheim, Moreno Valley,\nWrightwood, Rancho Cucamonga, Big Bear Lake, Lake Arrowhead, Big Bear\nCity, and Santa Ana\n916 PM PST Mon Dec 7 2026\n\n...WIND ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST WEDNESDAY...\n\n* WHAT...Northeast winds 20 to 30 mph with gusts to 60 mph.\n\n* WHERE...Orange County Inland Areas, San Bernardino County\n  Mountains, San Bernardino and Riverside County Valleys-The Inland\n  Empire, San Gorgonio Pass near Banning, and Santa Ana Mountains and\n  Foothills.\n\n* WHEN...Until 4 PM PST Wednesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\n  limbs could be blown down and a few power outages may result.\n\nPRECAUTIONARY/PREPAREDNESS ACTIONS...\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\n&&\n\n$$\n\nCAZ056-058-081200-\n/O.CON.KSGX.WI.Y.0029.000000T0000Z-261210T0000Z/\nRiverside County Mountains-San Diego County Mountains-\nIncluding the cities of Pine Valley, Idyllwild-Pine Cove, and\nJulian\n916 PM PST Mon Dec 7 2026\n\n...WIND ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST WEDNESDAY...\n\n* WHAT...Northeast winds 20 to 30 mph with gusts to 55 mph.\n\n* WHERE...Riverside County Mountains and San Diego County Mountains.\n\n* WHEN...Until 4 PM PST Wednesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\n  limbs could be blown down and a few power outages may result.\n\nPRECAUTIONARY/PREPAREDNESS ACTIONS...\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\n&&\n\n$$\n\n17\n\n\n```",
+          "score": 0.4795494,
+          "publishedDate": "Tue, 08 Dec 2026 13:00:00 GMT",
+          "id": "3404e5-00",
+          "images": []
+        },
+        {
+          "title": "Santa Ana winds to ease as Southern California temperatures climb into the 80s | KTLA",
+          "url": "https://ktla.com/weather/santa-ana-winds-to-ease-as-southern-california-temperatures-climb-into-the-80s",
+          "content": "Forecasters warned that gusty winds could topple tree limbs, cause isolated power outages and create hazardous driving conditions, particularly for high-profile vehicles.\n\nWinds were already beginning to weaken across the Inland Empire and Orange County Wednesday afternoon, with much of the remaining activity concentrated in Los Angeles and Ventura counties.\n\nThe winds are expected to become increasingly confined to mountain communities overnight before the Santa Ana wind event comes to an end Thursday.\n\nWeak offshore flow will help keep temperatures above seasonal averages Thursday, with inland Orange County expected to reach 81 degrees and the Santa Clarita Valley climbing into the mid-70s, Goldberg said.",
+          "rawContent": "Southern California is in for another round of unseasonably warm weather Thursday as Santa Ana winds gradually subside, though cooler temperatures and dangerous coastal conditions are expected heading into the weekend.\n\nSunny skies and dry conditions dominated the region Wednesday afternoon, with temperatures reaching the mid-70s from Riverside to Santa Monica and 77 degrees in Oxnard, according to KTLA meteorologist Kaj Goldberg.\n\nWind advisories remain in effect until 4 p.m. Wednesday across portions of Los Angeles, Ventura, Orange, Riverside and San Bernardino counties, with gusts of up to 45 mph possible in some areas, according to the National Weather Service.\n\nForecasters warned that gusty winds could topple tree limbs, cause isolated power outages and create hazardous driving conditions, particularly for high-profile vehicles.\n\nWinds were already beginning to weaken across the Inland Empire and Orange County Wednesday afternoon, with much of the remaining activity concentrated in Los Angeles and Ventura counties.\n\nThe winds are expected to become increasingly confined to mountain communities overnight before the Santa Ana wind event comes to an end Thursday.\n\nWeak offshore flow will help keep temperatures above seasonal averages Thursday, with inland Orange County expected to reach 81 degrees and the Santa Clarita Valley climbing into the mid-70s, Goldberg said.\n\nA shift to onshore flow late Thursday into Friday will usher in cooler, milder conditions that are expected to persist throughout the weekend.\n\nTemperatures are forecast to climb again early next week, with highs returning to the low to mid-70s along the coast and in some inland communities.\n\n## **Dangerous surf to persist into the weekend**\n\nDespite the pleasant weather on land, potentially dangerous conditions will continue along portions of the Southern California coastline.\n\nThe National Weather Service has issued several coastal advisories, including:\n\n- Ventura County beaches: A high surf advisory remains in effect until 9 a.m. Saturday, with breaking waves of 5 to 8 feet and dangerous rip currents.\n- Santa Barbara and San Luis Obispo counties’ Central Coast beaches: A high surf advisory remains in effect until 9 p.m. Saturday, with breaking waves of 10 to 16 feet and localized sets reaching 18 feet Wednesday.\n- Los Angeles County beaches, Malibu, Palos Verdes and portions of the Santa Barbara County coast: A beach hazards statement remains in effect until 3 p.m. Wednesday, with waves of 3 to 6 feet and localized sets reaching 7 feet along west-facing beaches.\n\nMinor coastal flooding is possible around morning high tides in Ventura County and along the Central Coast, where forecasters also warned of beach erosion and seawater inundating vulnerable parking lots, bike paths and harbor walkways.\n\nAdditional beach hazards statements or high surf advisories could be issued for Friday.\n\nBeachgoers are urged to stay out of the water and avoid rock jetties, as powerful waves and rip currents can sweep people out to sea.",
+          "score": 0.389310375004185,
+          "publishedDate": "Wed, 09 Dec 2026 23:55:50 GMT",
+          "id": "a099a5-01",
+          "images": []
+        },
+        {
+          "title": "Wind Advisory issued December 8 at 9:49PM PST until December 9 at 4:00PM PST by NWS San Diego CA - KESQ",
+          "url": "https://kesq.com/weather/alerts-weather/2026/12/08/wind-advisory-issued-december-8-at-949pm-pst-until-december-9-at-400pm-pst-by-nws-san-diego-ca",
+          "content": "# Wind Advisory issued December 8 at 9:49PM PST until December 9 at 4:00PM PST by NWS San Diego CA\n\\ WHAT…Northeast winds 25 to 35 mph with gusts 45 to 55 mph.\n\n\\ WHERE…Orange County Inland Areas, San Bernardino County  \nMountains, San Bernardino and Riverside County Valleys-The Inland  \nEmpire, San Gorgonio Pass near Banning, and Santa Ana Mountains and  \nFoothills.\n\n\\ WHEN…Until 4 PM PST Wednesday.\n\n\\ IMPACTS…Gusty winds will blow around unsecured objects. Hazardous  \ndriving conditions for high profile vehicles.  \nWinds this strong can make driving difficult, especially for high  \nprofile vehicles. Use extra caution.",
+          "rawContent": "# Wind Advisory issued December 8 at 9:49PM PST until December 9 at 4:00PM PST by NWS San Diego CA\n\n\\* WHAT…Northeast winds 25 to 35 mph with gusts 45 to 55 mph.\n\n\\* WHERE…Orange County Inland Areas, San Bernardino County  \nMountains, San Bernardino and Riverside County Valleys-The Inland  \nEmpire, San Gorgonio Pass near Banning, and Santa Ana Mountains and  \nFoothills.\n\n\\* WHEN…Until 4 PM PST Wednesday.\n\n\\* IMPACTS…Gusty winds will blow around unsecured objects. Hazardous  \ndriving conditions for high profile vehicles.  \nWinds this strong can make driving difficult, especially for high  \nprofile vehicles. Use extra caution.",
+          "score": 0.368867248671544,
+          "publishedDate": "Wed, 09 Dec 2026 05:49:00 GMT",
+          "id": "001a85-02",
+          "images": []
+        },
         {
           "title": "National Weather Service",
           "url": "https://forecast.weather.gov/MapClick.php?zoneid=CAZ554",
           "content": "# Hazardous Weather Conditions\n* Wind Advisory in effect from December 12, 07:00 AM PST until December 14, 12:00 PM PST\nCurrent conditions at\n\n## FW0058 Santa Ana Fire (F0058)\n\n Lat:  33.74333° N Lon:  117.86783° W Elev:  108.14 ft.\n\nNA [...] More Information:\n\nLocal Forecast OfficeMore Local Wx3 Day HistoryHourly Weather Forecast\n\nDetailed forecast for\n\n## Orange County Inland\n\nToday\n\nMostly sunny. Highs 67 to 71. Areas of winds east to 10 mph becoming west with gusts to 25 mph this afternoon.\n\nTonight\n\nClear. Lows 48 to 52. Areas of winds northeast 25 to 35 mph. Gusts to 55 mph...becoming 60 mph overnight.\n\nSunday\n\nSunny. Highs around 71 towards the coast to 66 to 70 farther inland. Areas of winds northeast 30 to 40 mph with gusts to 60 mph...becoming 15 to 25 mph with gusts to 45 mph in the afternoon.\n\nSunday Night\n\nClear. Lows 44 to 50. Areas of winds northeast 10 to 15 mph. Gusts to 25 mph in the evening.\n\nMonday\n\nSunny. Highs 71 to 75. Areas of winds northeast to 10 mph in the morning becoming light.\n\nMonday Night [...] \n\nClear. Lows 50 to 54.\n\nTuesday\n\nSunny. Highs 73 to 77.\n\nTuesday Night\n\nMostly clear. Lows 51 to 55.\n\nWednesday\n\nMostly sunny. Highs 73 to 77.\n\nWednesday Night\n\nMostly clear. Lows 51 to 54.\n\nThursday\n\nMostly sunny. Highs 71 to 75.\n\nThursday Night\n\nMostly clear. Lows 49 to 53.\n\nFriday\n\nMostly sunny. Highs 72 to 75.\n\n## Additional Forecasts and Information\n\nZone Area Forecast for Orange County Inland\n* Forecast Discussion\n* Printable Forecast\n* Text Only Forecast\n* Tabular Forecast\n* Hourly Weather Forecast\n* Rainfall\n* Visible Satellite Image (daytime)\n* Local Climate Data\n* Product Quick Select\n* How to use this page\n* User Defined Area",
           "rawContent": "   \n\nNews Headlines\n\n* [**Graphical Hazardous Weather Outlook**](https://www.weather.gov/erh/ghwo?wfo=sgx)\n* [**This Day in History**](https://www.weather.gov/sgx/Today_Weather_History)\n* [**This Day in History - archive for any day**](https://www.weather.gov/sgx/history_form)\n\n### Hazardous Weather Conditions\n\n* [Wind Advisory in effect from December 12, 07:00 AM PST until December 14, 12:00 PM PST](showsigwx.php?warnzone=CAZ554&warncounty=CAC059&firewxzone=CAZ554&local_place1=2 Miles E Tustin CA&product1=Wind+Advisory&lat=33.7234&lon=-117.77)\n\n**Current conditions at**\n\n## FW0058 Santa Ana Fire (F0058)\n\n **Lat:**  33.74333° N **Lon:**  117.86783° W **Elev:**  108.14 ft.\n\nNA\n\nNA\n\n|  |  |\n| --- | --- |\n| **Humidity** | NA |\n| **Wind Speed** | NA NA MPH |\n| **Barometer** | 29.95 in (1014.22 mb) |\n| **Dewpoint** | NA |\n| **Visibility** | NA |\n| **Last update** | NA |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ554)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=F0058&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=33.7234&lon=-117.77&unit=0&lg=english&FcstType=graphical)\n\n**Detailed forecast for**\n\n## Orange County Inland\n\n**Today**\n\nMostly sunny. Highs 67 to 71. Areas of winds east to 10 mph becoming west with gusts to 25 mph this afternoon.\n\n**Tonight**\n\nClear. Lows 48 to 52. Areas of winds northeast 25 to 35 mph. Gusts to 55 mph...becoming 60 mph overnight.\n\n**Sunday**\n\nSunny. Highs around 71 towards the coast to 66 to 70 farther inland. Areas of winds northeast 30 to 40 mph with gusts to 60 mph...becoming 15 to 25 mph with gusts to 45 mph in the afternoon.\n\n**Sunday Night**\n\nClear. Lows 44 to 50. Areas of winds northeast 10 to 15 mph. Gusts to 25 mph in the evening.\n\n**Monday**\n\nSunny. Highs 71 to 75. Areas of winds northeast to 10 mph in the morning becoming light.\n\n**Monday Night**\n\nClear. Lows 50 to 54.\n\n**Tuesday**\n\nSunny. Highs 73 to 77.\n\n**Tuesday Night**\n\nMostly clear. Lows 51 to 55.\n\n**Wednesday**\n\nMostly sunny. Highs 73 to 77.\n\n**Wednesday Night**\n\nMostly clear. Lows 51 to 54.\n\n**Thursday**\n\nMostly sunny. Highs 71 to 75.\n\n**Thursday Night**\n\nMostly clear. Lows 49 to 53.\n\n**Friday**\n\nMostly sunny. Highs 72 to 75.\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for Orange County Inland](MapClick.php?zoneid=CAZ554)\n\n* [Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n* [Printable Forecast](MapClick.php?zoneid=CAZ554&FcstType=text&TextType=2)\n* [Text Only Forecast](MapClick.php?zoneid=CAZ554&FcstType=text&TextType=1)\n\n* [Tabular Forecast](MapClick.php?lat=33.7234&lon=-117.77&unit=0&lg=english&FcstType=digital)\n\n* [Hourly Weather Forecast](MapClick.php?lat=33.7234&lon=-117.77&unit=0&lg=english&FcstType=graphical)\n\n* [Rainfall](https://www.weather.gov/sgx/Hydro)\n* [Visible Satellite Image (daytime)](https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G18&sector=psw&band=GEOCOLOR&length=24)\n\n* [Local Climate Data](http://www.weather.gov/climate/index.php?wfo=sgx)\n* [Product Quick Select](http://www.wrh.noaa.gov/sgx/quick.php)\n\n* [How to use this page](https://www.weather.gov/sgx/tfp_decode)\n* [User Defined Area](http://www.nws.noaa.gov/wtf/udaf/area/?site=sgx)\n\nBasemap Options\n\nClick map to change the forecast location\n\nLoading map...\n\nForecast Area\n\n[Disclaimer](https://www.weather.gov/disclaimer#esri)\n\nTiles ©[ESRI](https://www.esri.com/)\n\n[Last Update](//www.weather.gov/glossary/index.php?word=Last+update):\n\n1212 AM PST Sat Dec 12 2026\n\n[Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthw\n\n[trimmed in recording]",
-          "score": 0.20481864,
+          "score": 0.32507361079066543,
           "publishedDate": "Wed, 09 Dec 2026 16:00:00 GMT",
-          "id": "9a8f86-00",
+          "id": "3f76d7-03",
           "images": []
         },
         {
@@ -3569,68 +3926,58 @@
           "url": "https://forecast.weather.gov/MapClick.php?zoneid=CAZ552",
           "content": "# John Wayne-Orange County Airport (KSNA)\n18°C\n|  |  |\n| --- | --- |\n| Humidity | 55% |\n| Wind Speed | N 0 MPH |\n| Barometer | 29.97 in (1014.9 mb) |\n| Dewpoint | 48°F (9°C) |\n| Visibility | 10.00 mi |\n| Last update | 12 Dec 10:35 AM PST | [...] \nMore Information:\n\nLocal Forecast OfficeMore Local Wx3 Day HistoryHourly Weather Forecast\n\nDetailed forecast for\n\n## Orange County Coastal\n\nToday\n\nMostly sunny. Highs around 70. Areas of winds east to 10 mph this morning becoming light.\n\nTonight\n\nClear. Lows 47 to 52. Areas of winds northeast 15 to 25 mph. Gusts to 35 mph...becoming 40 mph overnight.\n\nSunday\n\nSunny. Highs around 70. Areas of winds northeast 15 to 25 mph. Gusts to 40 mph...becoming 30 mph in the afternoon.\n\nSunday Night\n\nClear. Lows 43 to 50. Areas of winds northeast 10 mph.\n\nMonday\n\nSunny. Highs 71 to 74. Light winds.\n\nMonday Night\n\nClear. Lows 49 to 54.\n\nTuesday\n\nMostly sunny. Highs 72 to 76.\n\nTuesday Night\n\nMostly clear. Lows 51 to 55.\n\nWednesday\n\nMostly sunny in the morning...becoming partly cloudy. Highs 72 to 76. [...] Wednesday Night\n\nMostly clear. Lows 51 to 55.\n\nThursday\n\nMostly sunny. Highs 70 to 74.\n\nThursday Night\n\nMostly clear. Lows 48 to 53.\n\nFriday\n\nMostly sunny. Highs 71 to 74.\n\n## Additional Forecasts and Information\n\nZone Area Forecast for Orange County Coastal\n* Forecast Discussion\n* Printable Forecast\n* Text Only Forecast\n* Tabular Forecast\n* Hourly Weather Forecast\n* Rainfall\n* Visible Satellite Image (daytime)\n* Local Climate Data\n* Product Quick Select\n* How to use this page\n* User Defined Area",
           "rawContent": "   \n\nNews Headlines\n\n* [**Graphical Hazardous Weather Outlook**](https://www.weather.gov/erh/ghwo?wfo=sgx)\n* [**This Day in History**](https://www.weather.gov/sgx/Today_Weather_History)\n* [**This Day in History - archive for any day**](https://www.weather.gov/sgx/history_form)\n\n**Current conditions at**\n\n## John Wayne-Orange County Airport (KSNA)\n\n **Lat:**  33.6798° N **Lon:**  117.8674° W **Elev:**  39.0 ft.\n\nPartly Cloudy\n\n64°F\n\n18°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 55% |\n| **Wind Speed** | N 0 MPH |\n| **Barometer** | 29.97 in (1014.9 mb) |\n| **Dewpoint** | 48°F (9°C) |\n| **Visibility** | 10.00 mi |\n| **Last update** | 12 Dec 10:35 AM PST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/sgx \"San Diego, CA\")[More Local Wx](https://www.weather.gov/wrh/LocalWeather?zone=CAZ552)[3 Day History](https://www.weather.gov/mesowest/getobext.php?wfo=sgx&sid=KSNA&num=72&raw=0)[Hourly Weather Forecast](MapClick.php?lat=33.6196&lon=-117.866&unit=0&lg=english&FcstType=graphical)\n\n**Detailed forecast for**\n\n## Orange County Coastal\n\n**Today**\n\nMostly sunny. Highs around 70. Areas of winds east to 10 mph this morning becoming light.\n\n**Tonight**\n\nClear. Lows 47 to 52. Areas of winds northeast 15 to 25 mph. Gusts to 35 mph...becoming 40 mph overnight.\n\n**Sunday**\n\nSunny. Highs around 70. Areas of winds northeast 15 to 25 mph. Gusts to 40 mph...becoming 30 mph in the afternoon.\n\n**Sunday Night**\n\nClear. Lows 43 to 50. Areas of winds northeast 10 mph.\n\n**Monday**\n\nSunny. Highs 71 to 74. Light winds.\n\n**Monday Night**\n\nClear. Lows 49 to 54.\n\n**Tuesday**\n\nMostly sunny. Highs 72 to 76.\n\n**Tuesday Night**\n\nMostly clear. Lows 51 to 55.\n\n**Wednesday**\n\nMostly sunny in the morning...becoming partly cloudy. Highs 72 to 76.\n\n**Wednesday Night**\n\nMostly clear. Lows 51 to 55.\n\n**Thursday**\n\nMostly sunny. Highs 70 to 74.\n\n**Thursday Night**\n\nMostly clear. Lows 48 to 53.\n\n**Friday**\n\nMostly sunny. Highs 71 to 74.\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for Orange County Coastal](MapClick.php?zoneid=CAZ552)\n\n* [Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n* [Printable Forecast](MapClick.php?zoneid=CAZ552&FcstType=text&TextType=2)\n* [Text Only Forecast](MapClick.php?zoneid=CAZ552&FcstType=text&TextType=1)\n\n* [Tabular Forecast](MapClick.php?lat=33.6196&lon=-117.866&unit=0&lg=english&FcstType=digital)\n\n* [Hourly Weather Forecast](MapClick.php?lat=33.6196&lon=-117.866&unit=0&lg=english&FcstType=graphical)\n\n* [Rainfall](https://www.weather.gov/sgx/Hydro)\n* [Visible Satellite Image (daytime)](https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G18&sector=psw&band=GEOCOLOR&length=24)\n\n* [Local Climate Data](http://www.weather.gov/climate/index.php?wfo=sgx)\n* [Product Quick Select](http://www.wrh.noaa.gov/sgx/quick.php)\n\n* [How to use this page](https://www.weather.gov/sgx/tfp_decode)\n* [User Defined Area](http://www.nws.noaa.gov/wtf/udaf/area/?site=sgx)\n\nBasemap Options\n\nClick map to change the forecast location\n\nLoading map...\n\nForecast Area\n\n[Disclaimer](https://www.weather.gov/disclaimer#esri)\n\nTiles ©[ESRI](https://www.esri.com/)\n\n[Last Update](//www.weather.gov/glossary/index.php?word=Last+update):\n\n1212 AM PST Sat Dec 12 2026\n\n[Forecast Discussion](product.php?site=SGX&issuedby=SGX&product=AFD&format=CI&version=1&glossary=1)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\n[High Temperature](//graphical.weather.gov/sectors/pacsouthwest.php?element=MaxT)\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/pacsouthwest.php?element=Wx)\n\n  ",
-          "score": 0.20146739037615943,
+          "score": 0.3098038899165479,
           "publishedDate": "Fri, 11 Dec 2026 23:00:00 GMT",
-          "id": "7b1f9f-01",
-          "images": []
-        },
-        {
-          "title": "Zone Area Forecast for Orange County - National Weather Service",
-          "url": "https://forecast.weather.gov/MapClick.php?zoneid=NYZ067",
-          "content": "Orange County. Today. Mostly sunny. Highs in the lower 40s. West winds 10 to 15 mph. Tonight. Mostly clear in the evening, then becoming mostly cloudy. Lows in",
-          "rawContent": null,
-          "score": 0.15158295142211037,
-          "publishedDate": null,
-          "id": "bc28c2-02",
-          "images": []
-        },
-        {
-          "title": "Szabo: Climate Change Is Real. So Is Our Mistake of Building Too Close to the Orange County Coast",
-          "url": "https://voiceofoc.org/2026/12/szabo-climate-change-is-real-so-is-our-mistake-of-building-too-close-to-the-orange-county-coast",
-          "content": "# Szabo: Climate Change Is Real. So Is Our Mistake of Building Too Close to the Orange County Coast\n## Share this:\nVoice of OC Collegiate News Service logo\n\nThis story is part of the Voice of OC Collegiate News Service, a partnership with Chapman University that trains student journalists to cover public policy across Orange County. Have a student project or a response to this work? Email admin@voiceofoc.org.\n\nMy recent column on climate change in Orange County generated many comments challenging whether we should have ever built so close to the coast and tried to alter and tame the ocean.\n\nWe can accept climate science, recognize the urgent need to combat climate change, and still acknowledge the uncomfortable truth that places we built along the Orange County coastline should never have been developed. [...] None of this diminishes the science of climate change. Rising seas are making already vulnerable communities more vulnerable. It can be true that we both built in places we should have thought twice about inhabiting, and human-caused climate change is making those mistakes more consequential.\n\nBut climate change is much bigger than beachfront real estate. It threatens all of Orange County through extreme heat, wildfire, water insecurity and other environmental and economic consequences. Protecting our future means looking beyond the seawalls of Newport Beach and the eroding beaches of San Clemente. [...] \n## Adoptable pets at OC Animal Care\nHuntington Beach’s Outgoing Mayor Advertises Family Business With City Resources\nProposed Sand Mining Operation in Huntington Beach Averted\nNewport Beach Declares a State of Emergency Ahead of December King Tides\nDana Point Officials Keep Coastal Trees After Resident Outcry\nResidents Raise Noise Concerns Over Events at San Juan Capistrano’s Northwest Open Space\nAnother South OC City Moves to Ease Gridlock\n\nVoice of OC is Orange County’s nonprofit and nonpartisan newsroom, covering local government, public money and the decisions that shape our communities.\n\nVoice of OC is a 501(c)(3) nonprofit. Tax ID 27-0550219.  \nPost Office Box 10020, Santa Ana, CA 92711  \n714-558-8642",
-          "rawContent": "![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-donation-meter.png)\n![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter-mobile-1080x360-1.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-desktop-and-mobile-scaled.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-mobile-1080x360-1.png)\n![Voice of OC](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2020/02/VoiceofOC.png?fit=3010%2C1024&ssl=1)\n\n[Voice of OC](https://voiceofoc.org/)\n\nOrange County's Nonprofit Newsroom\n\n# Szabo: Climate Change Is Real. So Is Our Mistake of Building Too Close to the Orange County Coast\n\n![](https://secure.gravatar.com/avatar/?s=80&d=mm&r=g)\n\n### Share this:\n\nOpinion\n\nThis is a community opinion piece. The views are the author’s, not Voice of OC’s. We’re interested in hearing different perspectives and voices. Want to weigh in on this or another issue? Email [opinions@voiceofoc.org](mailto:opinions@voiceofoc.org).\n\nPress release\n\nThe following is a press release from an organization unaffiliated with Voice of OC. The views expressed here are not those of Voice of OC.\n\nWe post press releases as submitted, without editing. To submit one, email [pressreleases@voiceofoc.org](mailto:pressreleases@voiceofoc.org).\n\nGet Orange County’s news in your inbox with our free [Morning Report newsletter](/subscribe/), Monday through Saturday. And [add Voice of OC as a preferred source on Google](https://www.google.com/preferences/source?q=voiceofoc.org) to see more of our reporting in search.\n\n![Voice of OC Collegiate News Service logo](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2021/02/VOCCNS.png?resize=140%2C140&ssl=1)\n\nThis story is part of the Voice of OC [Collegiate News Service](/category/news/collegiate-news-service/), a partnership with Chapman University that trains student journalists to cover public policy across Orange County. Have a student project or a response to this work? Email [admin@voiceofoc.org](mailto:admin@voiceofoc.org).\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/12/John-Szabo-scaled.jpeg?fit=780%2C1040&ssl=1)\n\nMy recent [column on climate change](https://voiceofoc.org/2026/10/szabo-orange-countys-climate-wake-up-call/) in Orange County generated many comments challenging whether we should have ever built so close to the coast and tried to alter and tame the ocean.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Facebook.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Instagram.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/09/BlueSky-newsletter-ad.png?resize=771%2C434&ssl=1)\n\nWe can accept climate science, recognize the urgent need to combat climate change, and still acknowledge the uncomfortable truth that places we built along the Orange County coastline should never have been developed.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/10/NewsMatch-2026-Inline.png?resize=771%2C135&ssl=1)\n\nConsider Balboa Island in Newport Beach. Originally a low-lying mudflat and marshland, it was transformed through dredging and land reclamation into a residential island manufacturing valuable real estate where nature had never intended permanent neighborhoods. Today, we spend millions protecting that artificial landscape from the very waters it once occupied.\n\nThe nearby Newport Beach Peninsula presents a similar problem. Much of it sits barely above sea level, on a narrow strip of sand between the Pacific Ocean and Newp\n\n[trimmed in recording]",
-          "score": 0.1374066017040481,
-          "publishedDate": "Tue, 08 Dec 2026 14:43:20 GMT",
-          "id": "8f38e6-03",
-          "images": []
-        },
-        {
-          "title": "National Weather Service",
-          "url": "https://forecast.weather.gov/MapClick.php?zoneid=FLZ045",
-          "content": "National Oceanic and Atmospheric Administration\nNational Weather Service\nUnited States Department of Commerce\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### Melbourne, FL\n\n## Orlando Executive Airport (KORL)\n\nA Few Clouds\n\n75°F [...] 24°C\n|  |  |\n| --- | --- |\n| Humidity | 48% |\n| Wind Speed | E 10 mph |\n| Barometer | 30.20 in (1022.9 mb) |\n| Dewpoint | 54°F (12°C) |\n| Visibility | 10.00 mi |\n| Last update | 12 Dec 2:53 pm EST | [...] \nMore Information:\n\nLocal Forecast OfficeMore Local Wx3 Day HistoryHourly Weather Forecast\n\n## Orange County\n\n## Additional Forecasts and Information\n\nZone Area Forecast for Orange County\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\nLink to Local Radar Data\nLink to Satellite Data\n\n#### Hourly Weather Forecast\n\n#### National Digital Forecast Database\n\nNational Digital Forecast Database Maximum Temperature Forecast\n\nHigh Temperature\n\nNational Digital Forecast Database Weather Element Forecast\n\nChance of Precipitation\n\nusa.gov",
-          "rawContent": "![National Oceanic and Atmospheric Administration](/build/images/header/noaa.d87e0251.png)\n![National Weather Service](/build/images/header/nws.4e6585d8.png)\n![United States Department of Commerce](/build/images/header/doc.b38ba91a.png)\n\nNWS\n\nAll NOAA\n\nYour local forecast office is\n\n### [Melbourne, FL](https://www.weather.gov/mlb)\n\n![](images/track_land_zone.png)\n\n## Orlando Executive Airport (KORL)\n\n![](/images/wtf/large/few.png)\n\nA Few Clouds\n\n75°F\n\n24°C\n\n|  |  |\n| --- | --- |\n| **Humidity** | 48% |\n| **Wind Speed** | E 10 mph |\n| **Barometer** | 30.20 in (1022.9 mb) |\n| **Dewpoint** | 54°F (12°C) |\n| **Visibility** | 10.00 mi |\n| **Last update** | 12 Dec 2:53 pm EST |\n\n**More Information:**\n\n[Local Forecast Office](https://www.weather.gov/mlb \"Melbourne, FL\")[More Local Wx](http://forecast.weather.gov/obslocal.php?warnzone=FLZ045&local_place=2%20Miles%20S%20Orlando%20Executive%20Airport%20FL&zoneid=EST&offset=18000)[3 Day History](http://forecast.weather.gov/data/obhistory/KORL.html)[Hourly Weather Forecast](MapClick.php?lat=28.5148&lon=-81.3238&unit=0&lg=english&FcstType=graphical)\n\n## Orange County\n\n## Additional Forecasts and Information\n\n[Zone Area Forecast for Orange County](MapClick.php?zoneid=FLZ045)\n\n![](/images/wtf/maplegend_forecast-area.png)\n\n## Additional Resources\n\n#### Radar & Satellite Image\n\n![Link to Local Radar Data](https://radar.weather.gov/ridge/standard/KMLB_0.gif \"Link to Local Radar Data\")\n![Link to Satellite Data](https://cdn.star.nesdis.noaa.gov/GOES16/ABI/CONUS/GEOCOLOR/625x375.jpg \"Link to Satellite Data\")\n\n#### Hourly Weather Forecast\n\n![](newimages/medium/hourlyweather.png)\n\n#### National Digital Forecast Database\n\n![National Digital Forecast Database Maximum Temperature Forecast](//graphical.weather.gov/images/thumbnail/latest_MaxMinT_southeast_thumbnail.png \"National Digital Forecast Database Maximum Temperature Forecast\")\n\n[High Temperature](//graphical.weather.gov/sectors/southeast.php?element=MaxT)\n\n![National Digital Forecast Database Weather Element Forecast](//graphical.weather.gov/images/thumbnail/latest_Wx_southeast_thumbnail.png \"National Digital Forecast Database Weather Element Forecast\")\n\n[Chance of Precipitation](//graphical.weather.gov/sectors/southeast.php?element=Wx)\n\n![usa.gov](/css/images/usa_gov.png)",
-          "score": 0.10028297435206822,
-          "publishedDate": null,
-          "id": "720838-04",
+          "id": "3c97f2-04",
           "images": []
         }
       ],
       "answer": null,
-      "requestId": "ee3dcbb0-394f-49e5-b192-e80ee042d858"
+      "requestId": "7b689258-e895-4e4e-a56f-b220dab5153d"
     },
-    "tavily Main Beach, Laguna Beach Orange County road closure evacuation power shutoff wildfire flooding {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
+    "tavily Main Beach, Laguna Beach Orange County road closure evacuation power shutoff wildfire flooding {\"searchDepth\":\"advanced\",\"maxResults\":5,\"includeRawContent\":\"markdown\",\"includeDomains\":[\"weather.gov\",\"noaa.gov\",\"usgs.gov\",\"airnow.gov\",\"fema.gov\",\"tsunami.gov\",\"*.ca.gov\",\"*.ca.us\",\"lacounty.gov\",\"ocgov.com\",\"ocsheriff.gov\",\"ocfa.org\",\"readyoc.org\",\"rivco.org\",\"rivcoready.org\",\"sbcounty.gov\",\"sbcfire.org\",\"sandiegocounty.gov\",\"sdcountyemergency.com\",\"ventura.org\",\"vcemergency.com\",\"countyofsb.org\",\"readysbc.org\",\"imperialcounty.org\",\"kerncounty.com\",\"aqmd.gov\",\"sdapcd.org\",\"ocbeachinfo.com\",\"sce.com\",\"sdge.com\",\"ladwp.com\",\"socalgas.com\",\"latimes.com\",\"laist.com\",\"dailynews.com\",\"presstelegram.com\",\"ocregister.com\",\"voiceofoc.org\",\"sandiegouniontribune.com\",\"kpbs.org\",\"pe.com\",\"sbsun.com\",\"dailybulletin.com\",\"desertsun.com\",\"vcstar.com\",\"noozhawk.com\",\"independent.com\",\"ivpressonline.com\",\"bakersfield.com\",\"abc7.com\",\"ktla.com\",\"nbclosangeles.com\",\"nbcsandiego.com\",\"kesq.com\",\"patch.com\",\"lagunabeachcity.net\"],\"includePublishedDate\":true,\"timeRange\":\"week\",\"maxAgeHours\":6}": {
       "query": "Main Beach, Laguna Beach Orange County road closure evacuation power shutoff wildfire flooding",
-      "responseTime": 4.09,
+      "responseTime": 4.42,
       "images": [],
       "results": [
         {
-          "title": "Beachfront property owners are armoring the coast with boulders ...",
-          "url": "https://www.kpbs.org/news/environment/2026/12/10/beachfront-property-owners-are-armoring-the-coast-with-boulders-who-makes-sure-the-rocks-come-out",
-          "content": "... Laguna Beach in Orange County. Powerful surf batters the Long Beach Peninsula, damaging several beachfront homes on Oct. 9. Ted Soqui.",
-          "rawContent": null,
-          "score": 0.18359363,
-          "publishedDate": null,
-          "id": "7e8c3a-00",
+          "title": "Weather whiplash",
+          "url": "https://laist.com/brief/news/climate-environment/weather-whiplash-socal-rain-cooldown-tides-waves",
+          "content": "NOAA forecast map shows Tropical Storm Rachel's cone tracking northeast from Baja California toward Arizona, with watches and warnings along the coast.\n\nCoastal impacts: Waves are already battering the Southern California coast as surging surf from Rachel combines with elevated sea levels from an El Niño-driven Kelvin wave. Newport Beach and Laguna Beach saw flooding Friday, according to news reports. Coastal flood warnings and advisories are in place through Tuesday for L.A., Orange and Ventura county coastlines. The flood risk will remain high throughout the weekend and early next week, but will be worse on Sunday and during high tides. Beaches will also see dangerous waves and rip currents.",
+          "rawContent": "**Topline:**\n\n> Southern California is in for a dose of rain this weekend from Tropical Storm Rachel, plus a cooldown, right on the heels of the latest sweltering heat wave. The storm is also driving elevated sea levels, coastal erosion and dangerous surf.\n\n**Rain:** Forecasters say the rain will start late Saturday. The chance of showers will be highest on Sunday and Monday, but will continue through Tuesday. Most of L.A. and Ventura counties could get up to a half inch of rain. Orange County and the region’s mountains could get up to an inch. The rain is being driven by Tropical Storm Rachel, which will pass over the San Diego area and northern Baja California late Saturday night and early Sunday.\n\n![NOAA forecast map shows Tropical Storm Rachel's cone tracking northeast from Baja California toward Arizona, with watches and warnings along the coast.](https://scpr.brightspotcdn.com/dims4/default/1edd591/2147483647/strip/true/crop/1438x1146+0+0/resize/672x536!/quality/90/?url=http%3A%2F%2Fscpr-brightspot.s3.us-west-2.amazonaws.com%2F93%2F35%2F5b90e11648b382a30cb1037cfe48%2Fexpcone-1.png)\n\n**Coastal impacts:** Waves are already battering the Southern California coast as surging surf from Rachel combines with [elevated sea levels](https://www.scientificamerican.com/article/the-kelvin-wave-hitting-california-is-a-potent-warning-about-sea-level-rise/) from an El Niño-driven Kelvin wave. Newport Beach and Laguna Beach saw flooding Friday, [according to news reports](https://www.ocregister.com/2026/10/09/ocean-floods-into-newport-beach-streets-fill-with-salt-water/). Coastal flood warnings and advisories are in place through Tuesday for L.A., Orange and Ventura county coastlines. The flood risk will remain high throughout the weekend and early next week, but will be worse on Sunday and during high tides. Beaches will also see dangerous waves and rip currents.\n\n**On the Long Beach Peninsula:** LAist correspondent Jill Replogle reported from the boardwalk on Friday that workers were piling sand to try to keep the waves from coming through and causing further damage. But tides were high earlier in the day and are expected to be over 7 feet this weekend. All the [recent erosion, flooding and other damage](https://laist.com/news/climate-environment/high-tides-rising-sea-levels-long-beach) raises questions about the [long-term future of the peninsula](https://laist.com/news/climate-environment/long-beachs-peninsula-keeps-washing-away-the-fix-could-cost-hundreds-of-millions).\n\n**The cooldown:** Temperatures are expected to drop significantly over the weekend. By Monday, highs across L.A. and Orange counties will range from the mid-60s to the low 70s.",
+          "score": 0.3967107,
+          "publishedDate": "Wed, 09 Dec 2026 02:00:00 GMT",
+          "id": "b3da38-00",
+          "images": []
+        },
+        {
+          "title": "Big Waves Hit Laguna Beach This Week: Beach Hazards Advisory | Laguna Beach, CA Patch",
+          "url": "https://patch.com/california/lagunabeach/big-waves-hit-laguna-beach-week-beach-hazards-advisory",
+          "content": "Patch News\n\n### Nearby Communities\n\n### State Edition\n\n### National Edition\n\nThanks to our Patch Local Partner:\n\n###### Weather\n\n# Big Waves Hit Laguna Beach This Week: Beach Hazards Advisory\n\n## Laguna Beach residents can expect tides of up to seven feet during the Beach Hazards Statement, according to the National Weather Service.\n\nMiranda Ceja's profile picture\nMiranda Ceja's profile picture\n\n###### Miranda Ceja, Patch StaffVerified Patch Staff BadgeVerified Patch Staff Badge\n\nVerified Patch Staff Badge\nVerified Patch Staff Badge\n\nLAGUNA BEACH, CA — Higher-than-average tides are projected to hit the Orange County coast this week, including Laguna Beach.\n\nThe National Weather Service issued a Beach Hazards Statement starting Monday and lasting until Wednesday morning. [...] According to the service, Laguna Beach residents can expect an elevated tide of around seven feet during the morning between 7 a.m. and 8:30 a.m. Tuesday and Wednesday.\n\n## Find out what's happening in Laguna Beachfor free with the latest updates from Patch.\n\n\"A beach hazards statement for minor tidal overflow means that high astronomical tides possibly in combination with above normal surf will likely produce minor flooding of low-lying areas along the beach,\" the service said. \"Coastal officials should take the necessary precautionary measures to safeguard their beaches.\"\n\nThe advisory impacts both San Diego and Orange County coastal areas.\n\n## Find out what's happening in Laguna Beachfor free with the latest updates from Patch.\n\nNo further information was immediately available.",
+          "rawContent": "![Patch News](https://cdn.patchcdn.com/assets/layout/icons/logo/logo.svg \"Patch News\")\n\n### Nearby Communities\n\n### State Edition\n\n### National Edition\n\nThanks to our Patch Local Partner:\n\n###### [Weather](/california/lagunabeach/weather)\n\n# Big Waves Hit Laguna Beach This Week: Beach Hazards Advisory\n\n## Laguna Beach residents can expect tides of up to seven feet during the Beach Hazards Statement, according to the National Weather Service.\n\n![Miranda Ceja's profile picture](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=)\n![Miranda Ceja's profile picture](https://patch.com/img/cdn20/users/25354323/profile_pics/img-2160-1___25212949631.jpg?width=64)\n\n###### [**Miranda Ceja**,](/users/miranda-ceja) Patch StaffVerified Patch Staff BadgeVerified Patch Staff Badge\n\n![Verified Patch Staff Badge](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=)\n![Verified Patch Staff Badge](https://patch.com/img/cdn/assets/layout/badges/verified-patch-staff.svg)\n\nLAGUNA BEACH, CA — Higher-than-average tides are projected to hit the Orange County coast this week, including Laguna Beach.\n\nThe National Weather Service issued a Beach Hazards Statement starting Monday and lasting until Wednesday morning.\n\nAccording to the service, Laguna Beach residents can expect an elevated tide of around seven feet during the morning between 7 a.m. and 8:30 a.m. Tuesday and Wednesday.\n\n## Find out what's happening in Laguna Beachfor free with the latest updates from Patch.\n\n\"A beach hazards statement for minor tidal overflow means that high astronomical tides possibly in combination with above normal surf will likely produce minor flooding of low-lying areas along the beach,\" the service said. \"Coastal officials should take the necessary precautionary measures to safeguard their beaches.\"\n\nThe advisory impacts both San Diego and Orange County coastal areas.\n\n## Find out what's happening in Laguna Beachfor free with the latest updates from Patch.\n\nNo further information was immediately available.\n\n## More from Laguna Beach\n\n## [Laguna Beach City May Change City Treasurer's Role After Abrupt Resignation](/california/lagunabeach/laguna-beach-city-may-change-city-treasurers-role-after-abrupt-resignation \"Laguna Beach City May Change City Treasurer's Role After Abrupt Resignation\")\n\n![Laguna Beach City May Change City Treasurer's Role After Abrupt Resignation](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=)\n![Laguna Beach City May Change City Treasurer's Role After Abrupt Resignation](https://patch.com/img/cdn20/shutterstock/25354323/20261211/035238/styles/patch_image/public/shutterstock-729998677-1___11155220976.jpg)\n\n## [City Treasurer Resigns In Protest: 'I﻿ Am Unwilling To Compromise My Professional Integrity'](/california/lagunabeach/city-treasurer-resigns-protest-i-am-unwilling-compromise-my-professional \"City Treasurer Resigns In Protest: 'I﻿ Am Unwilling To Compromise My Professional Integrity'\")\n\n![City Treasurer Resigns In Protest:  'I﻿ Am Unwilling To Compromise My Professional Integrity'](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=)\n![City Treasurer Resigns In Protest:  'I﻿ Am Unwilling To Compromise My Professional Integrity'](https://patch.com/img/cdn20/users/25354323/20261210/075816/styles/patch_image/public/parisicouncil___10195510022.png)\n\n## [City Removes Lifeguard Tower At St. Ann's Beach After Vicious Surf](/california/lagunabeach/city-removes-lifeguard-tower-st-anns-beach-after-vicious-surf \"City Removes Lifeguard Tower At St. Ann's Beach After Vicious Surf\")\n\n![City Removes Lifeguard Tower At St. Ann's Beach After Vicious Surf](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=)\n![City Removes Lifeguard Tower At St. Ann\n\n[trimmed in recording]",
+          "score": 0.3850891168023314,
+          "publishedDate": "Tue, 08 Dec 2026 02:02:48 GMT",
+          "id": "612338-01",
           "images": []
         },
         {
           "title": "Another South OC City Moves to Ease Gridlock",
           "url": "https://voiceofoc.org/2026/12/another-south-oc-moves-to-ease-gridlock",
-          "content": "# Another South OC City Moves to Ease Gridlock\n## Share this:\nCommuters driving through Aliso Viejo, Laguna Niguel and Laguna Woods may see reduced traffic as Aliso Viejo officials apply for grant funding from Orange County Transportation Authority to synchronize traffic lights.\n\nAliso Viejo is the latest city in OC looking to ease gridlock through funding to synchronize traffic signals as officials in neighboring cities across the region are looking to align their stop lights in places like Irvine and Newport Beach as well as Laguna Beach and Dana Point.\n\nOfficials in Aliso Viejo have already received funding for similar projects along La Paz road, Alicia Parkway and Pacific Park Drive/Glenwood Drive with officials in Laguna Niguel reporting earlier this year that Alicia Parkway and La Paz Road corridor projects are in progress. [...] The grant funding comes from Measure M2, a local transportation sales tax that takes a half-cent of every sales tax dollar. The tax was passed by voters in 2006 to run for 30 years from 2011 through 2041, according to Orange County Transportation Authority’s website.\n\n“The Regional Traffic Synchronization Program (Project P) provides funds to improve traffic flow, reduce congestion and reduce greenhouse gas emissions along key corridors and across multiple jurisdictions in Orange County,” the Aliso Viejo staff report reads.\n\nAccording to the Aliso Viejo staff report. Orange County Transportation Authority will be distributing Measure M2 funds on a formula basis or through a competitive process.\n\nIt comes as a host of other cities are looking to reduce traffic times. [...] In November 2026, Irvine and Newport Beach officials approved to apply to fund the Campus Drive/Irvine Avenue Project, which would synchronize 28 intersections.\n\nSimilarly, Laguna Beach officials also approved to apply for funding to synchronize 40 traffic lights along the Pacific Coast Highway in partnership with Dana Point in October 2026.\n\nEarlier this summer, Anaheim approved plans to synchronize 58 intersections in partnership with Brea, Fullerton and Orange in the Campus Avenue/Irvine Avenue Project.\n\n### Your gift of up to $1,000 goes twice as far through Dec. 31 thanks to NewsMatch.\n\nDuring NewsMatch, all gifts to Voice of OC will be doubled. Includes both one-time and recurring gifts up to $1,000.\n\nNo paywalls. No spin. Just the truth.\n\n### Related\n\nAbout this story",
-          "rawContent": "![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-donation-meter.png)\n![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter-mobile-1080x360-1.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-desktop-and-mobile-scaled.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-mobile-1080x360-1.png)\n![Voice of OC](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2020/02/VoiceofOC.png?fit=3010%2C1024&ssl=1)\n\n[Voice of OC](https://voiceofoc.org/)\n\nOrange County's Nonprofit Newsroom\n\n# Another South OC City Moves to Ease Gridlock\n\n![](https://voiceofoc.org/wp-content/uploads/2025/03/Lauren-Contreras-140x140.jpg?crop=1)\n\n### Share this:\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/12/TrafficCamera-Brea-2026-Randazzo_-10-1-copy.jpg?fit=1200%2C800&ssl=1)\n\nOpinion\n\nThis is a community opinion piece. The views are the author’s, not Voice of OC’s. We’re interested in hearing different perspectives and voices. Want to weigh in on this or another issue? Email [opinions@voiceofoc.org](mailto:opinions@voiceofoc.org).\n\nPress release\n\nThe following is a press release from an organization unaffiliated with Voice of OC. The views expressed here are not those of Voice of OC.\n\nWe post press releases as submitted, without editing. To submit one, email [pressreleases@voiceofoc.org](mailto:pressreleases@voiceofoc.org).\n\nGet Orange County’s news in your inbox with our free [Morning Report newsletter](/subscribe/), Monday through Saturday. And [add Voice of OC as a preferred source on Google](https://www.google.com/preferences/source?q=voiceofoc.org) to see more of our reporting in search.\n\n![Voice of OC Collegiate News Service logo](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2021/02/VOCCNS.png?resize=140%2C140&ssl=1)\n\nThis story is part of the Voice of OC [Collegiate News Service](/category/news/collegiate-news-service/), a partnership with Chapman University that trains student journalists to cover public policy across Orange County. Have a student project or a response to this work? Email [admin@voiceofoc.org](mailto:admin@voiceofoc.org).\n\nCommuters driving through Aliso Viejo, Laguna Niguel and Laguna Woods may see reduced traffic as Aliso Viejo officials apply for grant funding from Orange County Transportation Authority to synchronize traffic lights.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Facebook.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Instagram.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/09/BlueSky-newsletter-ad.png?resize=771%2C434&ssl=1)\n\nAliso Viejo is the latest city in OC looking to ease gridlock through funding to synchronize traffic signals as officials in neighboring cities across the region are looking to align their stop lights in places like [Irvine and Newport Beach](https://voiceofoc.org/2026/11/driving-through-irvine-and-newport-beach-could-get-faster/) as well as [Laguna Beach and Dana Point](https://voiceofoc.org/2026/11/pacific-coast-highway-traffic-could-soon-flow-a-little-faster-in-dana-point-and-laguna-beach/).\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/10/NewsMatch-2026-Inline.png?resize=771%2C135&ssl=1)\n\nOfficials in Aliso Viejo have already received funding for similar projects along La Paz road, Alicia Parkway and Pacific Park Drive/Glenwood Drive with officials in Laguna Niguel [reporting earlier this year](https://www.cityoflagunaniguel.org/Search?searchPhrase=Traffic%20Sign\n\n[trimmed in recording]",
-          "score": 0.1575835484171033,
+          "content": "Commuters driving through Aliso Viejo, Laguna Niguel and Laguna Woods may see reduced traffic as Aliso Viejo officials apply for grant funding from Orange County Transportation Authority to synchronize traffic lights.\n\nAliso Viejo is the latest city in OC looking to ease gridlock through funding to synchronize traffic signals as officials in neighboring cities across the region are looking to align their stop lights in places like Irvine and Newport Beach as well as Laguna Beach and Dana Point.\n\nOfficials in Aliso Viejo have already received funding for similar projects along La Paz road, Alicia Parkway and Pacific Park Drive/Glenwood Drive with officials in Laguna Niguel reporting earlier this year that Alicia Parkway and La Paz Road corridor projects are in progress. [...] “The project includes implementation of radar vehicle detection, battery back-up upgrades and vehicle pre-emption improvements,” the Aliso Viejo staff report reads.\n\nThe grant funding comes from Measure M2, a local transportation sales tax that takes a half-cent of every sales tax dollar. The tax was passed by voters in 2006 to run for 30 years from 2011 through 2041, according to Orange County Transportation Authority’s website.\n\n“The Regional Traffic Synchronization Program (Project P) provides funds to improve traffic flow, reduce congestion and reduce greenhouse gas emissions along key corridors and across multiple jurisdictions in Orange County,” the Aliso Viejo staff report reads. [...] According to the Aliso Viejo staff report. Orange County Transportation Authority will be distributing Measure M2 funds on a formula basis or through a competitive process.\n\nIt comes as a host of other cities are looking to reduce traffic times.\n\nIn November 2026, Irvine and Newport Beach officials approved to apply to fund the Campus Drive/Irvine Avenue Project, which would synchronize 28 intersections.\n\nSimilarly, Laguna Beach officials also approved to apply for funding to synchronize 40 traffic lights along the Pacific Coast Highway in partnership with Dana Point in October 2026.\n\nEarlier this summer, Anaheim approved plans to synchronize 58 intersections in partnership with Brea, Fullerton and Orange in the Campus Avenue/Irvine Avenue Project.",
+          "rawContent": "Commuters driving through Aliso Viejo, Laguna Niguel and Laguna Woods may see reduced traffic as Aliso Viejo officials apply for grant funding from Orange County Transportation Authority to synchronize traffic lights.\n\nAliso Viejo is the latest city in OC looking to ease gridlock through funding to synchronize traffic signals as officials in neighboring cities across the region are looking to align their stop lights in places like [Irvine and Newport Beach](https://voiceofoc.org/2026/11/driving-through-irvine-and-newport-beach-could-get-faster/) as well as [Laguna Beach and Dana Point](https://voiceofoc.org/2026/11/pacific-coast-highway-traffic-could-soon-flow-a-little-faster-in-dana-point-and-laguna-beach/).\n\nOfficials in Aliso Viejo have already received funding for similar projects along La Paz road, Alicia Parkway and Pacific Park Drive/Glenwood Drive with officials in Laguna Niguel [reporting earlier this year](https://www.cityoflagunaniguel.org/Search?searchPhrase=Traffic%20Signal%20Synchronization&pageNumber=1&perPage=10&departmentId=-1#docaccess-9b85efeb265c6bf1e372b5d48761e930) that Alicia Parkway and La Paz Road corridor projects are in progress.\n\nIf their latest request is approved by Orange County Transportation Authority, the [Aliso Creek Road Project](https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4511246/Aliso_Creek_Map.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T182239Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=b91d700709c32d13a3321556c0e1405a656160f38293d7d0424835c4eacfd262) will bring 23 synchronized intersections along Aliso Creek Road between El Toro Road and Moulton Parkway, stretching about 5.4 miles long.\n\nOf the 23 intersections, 17 intersections will be located in Aliso Viejo. Laguna Niguel will get five synchronized intersections, with the one remaining intersection falling in Laguna Woods.\n\nLaguna Niguel will serve as the lead agency for the project application, according to the Aliso Viejo staff report.\n\nAliso Viejo’s share of the project will cost the city about $344,000, matching funds by 20%.\n\nThe project also includes implementing technological improvements in Aliso viejo in addition to synchronizing intersections.\n\n“The project includes implementation of radar vehicle detection, battery back-up upgrades and vehicle pre-emption improvements,” the Aliso Viejo staff report reads.\n\nThe grant funding comes from Measure M2, a local transportation sales tax that takes a half-cent of every sales tax dollar. The tax was passed by voters in 2006 to run for 30 years from 2011 through 2041, [according to Orange County Transportation Authority’s website](https://octa.net/programs-projects/programs/measure-m/about-measure-m/renewed-measure-m-2011-2041).\n\n“The Regional Traffic Synchronization Program (Project P) provides funds to improve traffic flow, reduce congestion and reduce greenhouse gas emissions along key corridors and across multiple jurisdictions in Orange County,” the Aliso Viejo staff report reads.\n\nAccording to the Aliso Viejo staff report. Orange County Transportation Authority will be distributing Measure M2 funds on a formula basis or through a competitive process.\n\nIt comes as a host of other cities are looking to reduce traffic times.\n\nIn November 2026, Irvine and Newport Beach officials approved to apply to fund the Campus Drive/Irvine Avenue Project, which would synchronize 28 intersections.\n\nSimilarly, Laguna Beach officials also approved to apply for funding to synchronize 40 traffic lights along the Pacific Coast Highway in partnership with Dana Point in October 2026.\n\nEarlier this summer, [Anaheim approved plans to synchronize 58 intersections](https://voiceofoc.org/2026/11/driving-through-irvine-and-newport-beach-could-get-faster/) in partnership with Brea, Fullerton and Orange in the Campus Avenue/Irvine Avenue Project.",
+          "score": 0.32301704249947283,
           "publishedDate": "Mon, 07 Dec 2026 21:00:00 GMT",
-          "id": "6311a2-01",
+          "id": "57dc7a-02",
+          "images": []
+        },
+        {
+          "title": "Traffic nightmare unfolds after pipe bursts, flooding 60 Freeway in Diamond Bar | KTLA",
+          "url": "https://ktla.com/news/local-news/pipe-bursts-60-freeway-diamond-bar",
+          "content": "# Primary Menu\n- News\n  - NYE Coast to Coast\n  - Live News 📺\n  - Video\n  - Los Angeles News\n  - Inland Empire\n  - Orange County\n  - Ventura County\n  - California News\n  - US & World News\n  - Entertainment\n  - Consumer News\n  - Rich on Tech\n  - Inside California Politics\n  - Los Angeles Dodgers\n  - Disneyland\n  - Strange News\n  - Auto and EV News\n  - The Hill\n  - Earthquakes\n  - KTLA Updates on Google\n  - LA 2028 Olympics\n  - America’s Fentanyl Crisis\n  - Sports\n  - Clippers on KTLA\n  - Regional News Partners\n  - BestReviews\n- Los Angeles\n- Inland Empire\n- Orange County\n- Ventura County\n- California\n- Weather [...] - Live Interactive Radar\n  - Severe Weather Alerts\n  - California Wildfire Map & News\n  - California El Niño Tracker\n  - Recent Earthquakes in California\n  - Traffic\n  - Los Angeles Air Quality Map\n- KTLA+\n- AM News\n  - Gayle on the Go\n  - KTLA 5 Weekend Morning News\n  - Inland Empire Insider\n  - Saving Our Seas\n  - Remarkable Women\n  - Driving Tips with KTLA’s Ginger Chan [...] \n# Traffic nightmare unfolds after pipe bursts, flooding 60 Freeway in Diamond Bar\nThe incident has caused a traffic nightmare on both the eastbound 60 Freeway, which is backed up all the way to Hacienda Boulevard, and the northbound 57 Freeway, which is backed up to Lambert Road, according to Sky5’s Gil Leyvas.\n- ![60 Freeway flooding](",
+          "rawContent": "[Skip to content](#content)\n\n[KTLA](https://ktla.com/)\n\n[Los Angeles 65°](https://ktla.com/weather/)\n\n[](https://ktla.com/on-air/live-streaming/)\n\n[LA Unscripted](https://ktla.com/on-air/live-streaming/ \"LA Unscripted\")\n\n[](https://ktla.com/)\n\n[Account](#)\n\n- [Profile](#)\n- [Log Out](#)\n\n[Los Angeles 65°](https://ktla.com/weather/)\n\nSponsored By\n\nToggle Menu Open Navigation Close Navigation\n\nSearch\n\nPlease enter a search term.\n\n## Primary Menu\n\n- [News](https://ktla.com/news/)\n  \n  - [NYE Coast to Coast](https://ktla.com/nyecoasttocoast/)\n  - [Live News 📺](/on-air/live-streaming/)\n  - [Video](/video)\n  - [Los Angeles News](https://ktla.com/news/local-news/)\n  - [Inland Empire](https://ktla.com/news/inland-empire/)\n  - [Orange County](https://ktla.com/news/orange-county/)\n  - [Ventura County](https://ktla.com/news/ventura-county/)\n  - [California News](https://ktla.com/news/california/)\n  - [US & World News](https://ktla.com/news/nationworld/)\n  - [Entertainment](https://ktla.com/entertainment/)\n  - [Consumer News](https://ktla.com/news/consumer-business/)\n  - [Rich on Tech](https://ktla.com/morning-news/rich-on-tech/)\n  - [Inside California Politics](https://ktla.com/news/politics/inside-california-politics/)\n  - [Los Angeles Dodgers](https://ktla.com/sports/dodgers/)\n  - [Disneyland](https://ktla.com/news/theme-parks/disneyland/)\n  - [Strange News](https://ktla.com/news/ap-strange-news/)\n  - [Auto and EV News](https://ktla.com/automotive/)\n  - [The Hill](https://ktla.com/hill-politics/)\n  - [Earthquakes](https://ktla.com/news/earthquakes/)\n  - [KTLA Updates on Google](https://news.google.com/search?q=KTLA&hl=en-US&gl=US&ceid=US%3Aen)\n  - [LA 2028 Olympics](https://ktla.com/news/los-angeles-olympics-2028/)\n  - [America’s Fentanyl Crisis](https://ktla.com/fentanyl-crisis/)\n  - [Sports](https://ktla.com/sports/)\n  - [Clippers on KTLA](https://ktla.com/sports/clippers/)\n  - [Regional News Partners](https://ktla.com/regional-news-partners/)\n  - [BestReviews](https://ktla.com/reviews/br/)\n- [Los Angeles](https://ktla.com/news/local-news/)\n- [Inland Empire](https://ktla.com/news/inland-empire/)\n- [Orange County](https://ktla.com/news/orange-county/)\n- [Ventura County](https://ktla.com/news/ventura-county/)\n- [California](https://ktla.com/news/california/)\n- [Weather](https://ktla.com/los-angeles-weather/)\n  \n  - [Live Interactive Radar](https://ktla.com/southern-california-weather-radar/)\n  - [Severe Weather Alerts](/weather/weather-alerts/)\n  - [California Wildfire Map & News](https://ktla.com/california-wildfire-map/)\n  - [California El Niño Tracker](https://ktla.com/los-angeles-weather/el-nino/)\n  - [Recent Earthquakes in California](https://ktla.com/california-earthquake-map/)\n  - [Traffic](https://ktla.com/traffic/)\n  - [Los Angeles Air Quality Map](https://ktla.com/los-angeles-weather/los-angeles-metro-air-quality-map/)\n- [KTLA+](https://ktla.com/watch-ktla-on-roku-apple-tv-amazon-fire-tv/)\n- [AM News](https://ktla.com/morning-news/)\n  \n  - [Gayle on the Go](https://ktla.com/morning-news/gayle-on-the-go/)\n  - [KTLA 5 Weekend Morning News](https://ktla.com/morning-news/weekends/)\n  - [Inland Empire Insider](https://ktla.com/inland-empire-insider/)\n  - [Saving Our Seas](https://ktla.com/saving-our-seas/)\n  - [Remarkable Women](https://ktla.com/remarkable-women-contest/)\n  - [Driving Tips with KTLA’s Ginger Chan](https://ktla.com/drivingtips/)\n  \n  ### Top Stories\n  \n  [](https://ktla.com/morning-news/school-spirit-spotlight-santiago-high-school/)\n  \n  #### [School Spirit Spotlight: Santiago High School](https://ktla.com/morning-news/school-spirit-spotlight-santiago-high-school/)\n  \n  [![](https://i0.wp.com/ktla.com/wp-content/uploads/sites/4/2026/12/download_a8fe60.png?w=2000&ssl=1)  \n  \\\n  Video](https://ktla.com/morning-news/school-spirit-spotlight-santiago-high-school/)\n  \n  ### Top Stories\n  \n  [](https://ktla.com/news/carlos-mencia-opens-up-about-tax-evasion-arrest-and-time-in-jail-you-have-no-idea-what-freedom-is-until-th\n\n[trimmed in recording]",
+          "score": 0.25897746508733843,
+          "publishedDate": "Wed, 09 Dec 2026 23:26:33 GMT",
+          "id": "ff1713-03",
           "images": []
         },
         {
@@ -3638,34 +3985,17 @@
           "url": "https://ocbeachinfo.com",
           "content": "# Updates by phone: (714) 433-6400\n##### ADVISORIES\n\nblueline\n\nblueline\n\nOcean or bay water advisories are issued to alert the public of real or possible elevated bacteria levels associated with urban and storm runoff at outlets, such as storm drains, creeks and rivers that can impact ocean and bay waters. Click an advisory when displayed to see the outlet location where ocean bacterial levels have exceeded health standards in the mixing zone between the runoff and the receiving ocean water.\n\nNo ocean, harbor, or bay water advisory warnings are currently in effect. [...] The Environmental Health staff advises swimmers that bacterial levels can rise significantly in ocean and bay waters adjacent to storm drains, creeks, and rivers during and after rainstorms. The elevated levels of bacteria can continue for a period of at least 3 days depending upon the intensity of the rain and the volume of the runoff. Swimmers should avoid coastal waters impacted by discharging storm drains, creeks and rivers, and beach users should avoid contact with any runoff on the beach during dry or wet weather conditions. [...] \n\n# The Latest Water Quality Report\n### This report provides an updated analysis of bacteriological water quality data for Orange County’s recreational waters and includes data on sewage spills and related ocean, harbor and bay water closures.\n\nCounty of Orange Health Care Agency - logo and seal\n\nCounty of Orange Health Care Agency - logo and seal\n\n### County of Orange\n\n### County Homepage Health Care Agency Public Health Services Environmental Health Water Quality Program\n\n### OC Beach Menu\n\n### About Our Program Data FAQ Links Reports and Graphs Shellfish Toxins Fish Advisory\n\n### Seal Beach Huntington Beach Newport Beach Laguna Beach Dana Point San Clemente\n\n### How to Contact Us\n\nTo report a sewage spill during normal business hours (8:00 am to 5:00 pm), call: (714) 433-6000",
           "rawContent": "![](https://ocbeachinfo.com/wp-content/uploads/ochca_logo.png)\n![](https://ocbeachinfo.com/wp-content/uploads/ochca_logo.png)\n![](https://ocbeachinfo.com/wp-content/uploads/ochca_logo.png)\n![](https://ocbeachinfo.com/wp-content/uploads/ochca_logo.png)\n![](https://ocbeachinfo.com/wp-content/uploads/ochca_logo.png)\n![](https://ocbeachinfo.com/wp-content/uploads/ochca_logo.png)\n\n### Ocean water bacteria levels meet state health standards.\n\n![](https://ocbeachinfo.com/wp-content/uploads/green-2024-e1708975216956.png)\n\n### Ocean water bacteria levels exceed state health standards and may cause illness. **[More Information](https://ocbeachinfo.com/faq/)**\n\n![](https://ocbeachinfo.com/wp-content/uploads/yellow-2024-1-e1708975357894.png)\n\n### Ocean water is closed due to sewage or contaminated water.\n\n![](https://ocbeachinfo.com/wp-content/uploads/red-2024-e1708976030168.png)\n\n### No recent data.\n\n![](https://ocbeachinfo.com/wp-content/uploads/grey-2024-e1711470570126.png)\n\n### The information reported on this site is updated when a change of status occurs.\n\n### For the most accurate and up-to date information, please refresh the page frequently.\n\n### Updates by phone: (714) 433-6400\n\n![](https://ocbeachinfo.com/wp-content/uploads/2014/01/keepout-194x300.gif)\n\n##### CLOSURES:\n\n![blueline](https://ocbeachinfo.com/wp-content/uploads/2014/01/blueline.png)\n\n![blueline](https://ocbeachinfo.com/wp-content/uploads/2014/01/blueline.png)\n\nOcean and bay waters are closed when an immediate health hazard is identified. Click a closure when displayed to see the location.\n\n**No ocean, harbor, or bay water closures are currently in effect.**\n\n![](https://ocbeachinfo.com/wp-content/uploads/2014/01/aviso-red-black-193x300.gif)\n\n##### WARNINGS:\n\n![blueline](https://ocbeachinfo.com/wp-content/uploads/2014/01/blueline.png)\n\n![blueline](https://ocbeachinfo.com/wp-content/uploads/2014/01/blueline.png)\n\nOcean and bay waters are posted with warning signs when **bacterial levels** in ocean or bay waters exceed health standards. Click a posting when displayed to see the location.\n\n**[Seal Beach – 150 feet upcoast and 150 feet downcoast of 14th Street (posted on 12/9/2026)](https://ocbeachinfo.com/seal/)**\n\n**[Dana Point – From Puerto Place to 300 feet downcoast of Puerto Place at Doheny State Beach (updated on 12/11/2026)](https://ocbeachinfo.com/danapoint/)**\n\n![](https://ocbeachinfo.com/wp-content/uploads/2014/01/aviso-194x300.gif)\n\n##### ADVISORIES\n\n![blueline](https://ocbeachinfo.com/wp-content/uploads/2014/01/blueline.png)\n\n![blueline](https://ocbeachinfo.com/wp-content/uploads/2014/01/blueline.png)\n\nOcean or bay water advisories are issued to alert the public of real or possible elevated **bacteria levels** associated with urban and storm runoff at outlets, such as storm drains, creeks and rivers that can impact ocean and bay waters. Click an advisory when displayed to see the outlet location where ocean bacterial levels have exceeded health standards in the mixing zone between the runoff and the receiving ocean water.\n\n**No ocean, harbor, or bay water advisory warnings are currently in effect.**\n\nThe Environmental Health staff advises swimmers that bacterial levels can rise significantly in ocean and bay waters adjacent to storm drains, creeks, and rivers during and after rainstorms. The elevated levels of bacteria can continue for a period of at least 3 days depending upon the intensity of the rain and the volume of the runoff. Swimmers should avoid coastal waters impacted by discharging storm drains, creeks and rivers, and beach users should avoid contact with any runoff on the beach during dry or wet weather conditions.\n\n## The Latest Water Quality Report\n\n### This report provides an updated analysis of bacteriological water quality data for Orange County’s recreational waters and includes data on sewage spills and related ocean, harbor and bay water closures.\n\n[![County of Orange Health Care Agency - logo and seal](https://ocbeachinfo.com/wp-content\n\n[trimmed in recording]",
-          "score": 0.13696697050306061,
+          "score": 0.2361014769209104,
           "publishedDate": null,
-          "id": "19a7d4-02",
-          "images": []
-        },
-        {
-          "title": "Elected Laguna Beach Treasurer Resigns, Alleges City Manager Interfered With Oversight",
-          "url": "https://voiceofoc.org/2026/12/elected-laguna-beach-treasurer-resigns-alleges-city-manager-interfered-with-oversight",
-          "content": "# Elected Laguna Beach Treasurer Resigns, Alleges City Manager Interfered With Oversight\n## Share this:\nVoice of OC Collegiate News Service logo\n\nThis story is part of the Voice of OC Collegiate News Service, a partnership with Chapman University that trains student journalists to cover public policy across Orange County. Have a student project or a response to this work? Email admin@voiceofoc.org.\n\nLaguna Beach’s longtime treasurer Laura Parisi resigned on Tuesday night, saying City Manager Dave Kiff had interfered with her ability to independently oversee the city’s millions of dollars of investments. [...] \n#### Making noise where it matters.\n\nYou've read  articles. Keep cranking up the volume on what's happening behind the scenes in Orange County with the Morning Report newsletter. Join 23,000 OC residents who rely on it.\n\n#### Did you catch that?\n\nFrom local politics to the people and policies shaping our daily lives—it’s all in The Morning Report newsletter. Join 23,000 OC residents who rely on it.\n\nBut starting in 2023, city council members began talking about pulling back on Parisi’s oversight of the city’s investment fund, shifting to an outside investment firm in April 2024 called Meeder Public Trust that was asked to manage all the city’s surplus investments. [...] \n## Adoptable pets at OC Animal Care\nHuntington Beach’s Outgoing Mayor Advertises Family Business With City Resources\nProposed Sand Mining Operation in Huntington Beach Averted\nNewport Beach Declares a State of Emergency Ahead of December King Tides\nDana Point Officials Keep Coastal Trees After Resident Outcry\nResidents Raise Noise Concerns Over Events at San Juan Capistrano’s Northwest Open Space\nAnother South OC City Moves to Ease Gridlock\n\nVoice of OC is Orange County’s nonprofit and nonpartisan newsroom, covering local government, public money and the decisions that shape our communities.\n\nVoice of OC is a 501(c)(3) nonprofit. Tax ID 27-0550219.  \nPost Office Box 10020, Santa Ana, CA 92711  \n714-558-8642",
-          "rawContent": "![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-donation-meter.png)\n![Nobody knows OC like Voice does. Double your donation up to $1,000. NewsMatch progress meter toward a $100,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter-mobile-1080x360-1.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-desktop-and-mobile-scaled.png)\n![It's Giving Tuesday. Help us raise $5,000. Progress meter toward a $5,000 goal.](https://voiceofoc.org/wp-content/uploads/2026/11/NM26-Donation-Meter_-mobile-1080x360-1.png)\n![Voice of OC](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2020/02/VoiceofOC.png?fit=3010%2C1024&ssl=1)\n\n[Voice of OC](https://voiceofoc.org/)\n\nOrange County's Nonprofit Newsroom\n\n# Elected Laguna Beach Treasurer Resigns, Alleges City Manager Interfered With Oversight\n\n![Avatar photo](https://voiceofoc.org/wp-content/uploads/2021/02/Noahsquare-80x80.png)\n\n### Share this:\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2026/10/LagunaBeach-flooding-2026-Ortiz-48.jpg?fit=1200%2C800&ssl=1)\n\nOpinion\n\nThis is a community opinion piece. The views are the author’s, not Voice of OC’s. We’re interested in hearing different perspectives and voices. Want to weigh in on this or another issue? Email [opinions@voiceofoc.org](mailto:opinions@voiceofoc.org).\n\nPress release\n\nThe following is a press release from an organization unaffiliated with Voice of OC. The views expressed here are not those of Voice of OC.\n\nWe post press releases as submitted, without editing. To submit one, email [pressreleases@voiceofoc.org](mailto:pressreleases@voiceofoc.org).\n\nGet Orange County’s news in your inbox with our free [Morning Report newsletter](/subscribe/), Monday through Saturday. And [add Voice of OC as a preferred source on Google](https://www.google.com/preferences/source?q=voiceofoc.org) to see more of our reporting in search.\n\n![Voice of OC Collegiate News Service logo](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2021/02/VOCCNS.png?resize=140%2C140&ssl=1)\n\nThis story is part of the Voice of OC [Collegiate News Service](/category/news/collegiate-news-service/), a partnership with Chapman University that trains student journalists to cover public policy across Orange County. Have a student project or a response to this work? Email [admin@voiceofoc.org](mailto:admin@voiceofoc.org).\n\nLaguna Beach’s longtime treasurer Laura Parisi resigned on Tuesday night, saying City Manager Dave Kiff had interfered with her ability to independently oversee the city’s millions of dollars of investments.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Facebook.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/10/You-Found-Us-Instagram.png?resize=771%2C434&ssl=1)\n![](https://i0.wp.com/voiceofoc.org/wp-content/uploads/2025/09/BlueSky-newsletter-ad.png?resize=771%2C434&ssl=1)\n\n“It’s with my profound disappointment I’m going to announce my decision to resign and retire from the position of city treasurer of Laguna Beach under protest, effective Dec. 30,” Parisi said at the meeting. “I believe independent financial oversight is an essential component of good government.”\n\nNone of the city council members present at Tuesday’s public meeting commented on Parisi’s complaints, with several making short statements wishing her well in retirement.\n\nShe’s the second elected public treasurer in recent memory to have their powers trimmed by elected and appointed leaders after county supervisors [stripped away](https://voiceofoc.org/2025/02/oc-supervisors-break-silence-publicly-blast-treasurers-alleged-workplace-hostility/) much of county Treasurer Shari Freidenrich’s investment authority last year.\n\n![](https://i0.wp.com/voiceofoc.org/wp-content/\n\n[trimmed in recording]",
-          "score": 0.0969997769031122,
-          "publishedDate": "Fri, 11 Dec 2026 16:29:51 GMT",
-          "id": "9e5e22-03",
-          "images": []
-        },
-        {
-          "title": "Top Stories – Page 543 of 1020 - Voice of OC",
-          "url": "https://voiceofoc.org/category/voice-of-oc/top-stories/page/543?campaign=859477",
-          "content": "Orange County top stories from Voice of OC ... Elected Laguna Beach Treasurer Resigns, Alleges City Manager Interfered With Oversight Dec 11, 2026",
-          "rawContent": null,
-          "score": 0.08584960740148675,
-          "publishedDate": null,
-          "id": "edf28a-04",
+          "id": "d77a63-04",
           "images": []
         }
       ],
       "answer": null,
-      "requestId": "89cc379a-c08e-4284-bb84-4e0e04c38599"
+      "requestId": "dbf28996-d52e-4668-8ee9-b06b205cdbc0"
+    },
+    "claude extract claude-opus-5-5 v1 c6931a47562b9c7d": {
+      "items": []
     }
   },
   "command": "npm run check -- trips/oc-coast.json --depart \"tomorrow 08:30\""
