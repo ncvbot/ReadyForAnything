@@ -1,7 +1,7 @@
 name: Deploy to Firebase Hosting
 
 # Builds the front-end prototype (frontend/, static demo with sample data) and deploys it to
-# https://ready4any.web.app (site "ready4any" in Firebase project ncweblink).
+# https://ready4any.web.app and https://wpwt.web.app (sites "ready4any" and "wpwt" in Firebase project ncweblink).
 # Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key).
 # Hosting only for now: the translate Cloud Function and Firestore rules need the Blaze plan and
 # extra roles first (README "Translation setup"); then add functions,firestore:rules to --only.
@@ -53,6 +53,18 @@ jobs:
           KEY_PROJECT=$(jq -r .project_id "$RUNNER_TEMP/sa.json")
           echo "::notice::Key project: $KEY_PROJECT, target project: $PROJECT_ID"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Create Hosting sites if missing
+        run: |
+          set -o pipefail
+          for SITE in $(jq -r '.hosting[].site' firebase.json); do
+            if npx --yes firebase-tools@latest hosting:sites:get "$SITE" --project "$PROJECT_ID" --non-interactive >/dev/null 2>&1; then
+              echo "Site $SITE exists"
+            elif ! npx --yes firebase-tools@latest hosting:sites:create "$SITE" --project "$PROJECT_ID" --non-interactive 2>&1 | tee site.log; then
+              grep -v 'npm warn' site.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
+              exit 1
+            fi
+          done
 
       - name: Deploy
         run: |
