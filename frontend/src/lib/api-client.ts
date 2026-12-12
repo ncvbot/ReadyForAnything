@@ -18,7 +18,16 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return json as T;
 }
 
-export const api = {
+// Static demo build (Firebase Hosting, no server): run the mock in the browser.
+const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+const demo = () => import("./static-backend");
+
+export const api = STATIC_DEMO ? {
+  overview: async (lang: Lang) => (await demo()).overview(lang),
+  check: async (body: CheckRequest) => (await demo()).check(body),
+  trip: async (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
+    (await demo()).trip({ nearby_radius_miles: 15, ...body }),
+} : {
   overview: (lang: Lang) => request<OverviewResponse>(`/api/overview?lang=${lang}`),
   check: (body: CheckRequest) => request<CheckResponse>("/api/check", { method: "POST", body: JSON.stringify(body) }),
   trip: (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
