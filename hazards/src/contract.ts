@@ -2,8 +2,8 @@
 // feat/web-prototype (commit 34d203c). Keep in step with that file; test/contract.test.ts checks this output
 // against a copy of its schema.
 //
-// Not filled here (later steps): translated title/summary (lang), alert polygons (geometry is set for point
-// hazards only). The summary is plain English built from the advisories, in the PRD's own wording.
+// Not filled here (later steps): translated title/summary (lang), alert polygons. Point hazards (fires,
+// quakes) map at their own spot; zone-based alerts map at the first route point where the traveler meets them. The summary is plain English built from the advisories, in the PRD's own wording.
 import { haversineKm } from "./geo.js";
 import type { CheckResult, FindingOut } from "./hazards.js";
 import { toLocalIso } from "./time.js";
@@ -68,9 +68,16 @@ export function toTripResponse(r: Omit<CheckResult, "trip_response">): TripRespo
     .filter((f) => f.relation !== "near_route")
     .sort((a, b) => (a.first_at ?? "~").localeCompare(b.first_at ?? "~"));
   const near = r.findings.filter((f) => f.relation === "near_route");
+  const pointOf = (f: FindingOut): [number, number] | null => {
+    if ("lat" in f.area) return [f.area.lon, f.area.lat];
+    const p = r.points.find((pt) => pt.findings_in_effect.includes(f.id));
+    if (p) return [p.lon, p.lat];
+    // Local reports name a place, not zones; they are searched around the destination.
+    return [dest.lon, dest.lat];
+  };
   const advisories = [
-    ...onRoute.map((f, i) => toAdvisory(f, r.checked_at, "on_route", i + 1)),
-    ...near.map((f) => toAdvisory(f, r.checked_at, "near_route", null)),
+    ...onRoute.map((f, i) => toAdvisory(f, r.checked_at, "on_route", i + 1, pointOf(f))),
+    ...near.map((f) => toAdvisory(f, r.checked_at, "near_route", null, pointOf(f))),
   ];
 
   return {
@@ -92,7 +99,13 @@ export function toTripResponse(r: Omit<CheckResult, "trip_response">): TripRespo
   };
 }
 
-function toAdvisory(f: FindingOut, checkedAt: string, relation: Advisory["relation"], order: number | null): Advisory {
+function toAdvisory(
+  f: FindingOut,
+  checkedAt: string,
+  relation: Advisory["relation"],
+  order: number | null,
+  point: [number, number] | null,
+): Advisory {
   const raw = f.raw as Record<string, any> | null;
   const issued = typeof raw?.sent === "string" ? raw.sent : raw?.page?.published ? toLocalIso(new Date(raw.page.published)) : null;
   const excerpt = f.details ?? f.summary;
@@ -114,7 +127,7 @@ function toAdvisory(f: FindingOut, checkedAt: string, relation: Advisory["relati
     route_order: order,
     location_label: f.where.length ? f.where.join("; ") : null,
     distance_miles: f.distance_miles,
-    geometry: "lat" in f.area ? { type: "Point", coordinates: [f.area.lon, f.area.lat] } : null,
+    geometry: point ? { type: "Point", coordinates: point } : null,
     sources: [{ name: f.source.name, url: f.source.url, retrieved_at: checkedAt }],
   };
 }

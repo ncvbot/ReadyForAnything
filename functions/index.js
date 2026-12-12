@@ -88,3 +88,31 @@ exports.translate = onRequest({ cors: false, memory: '256MiB', timeoutSeconds: 3
     res.set('Cache-Control', 'no-store').status(status).json({ error: e.message });
   }
 });
+
+// POST /trip: the trip hazard check (hazards/, bundled into build/trip.mjs by `npm run build:trip`).
+// Routing + weather.gov/CAL FIRE/USGS/NOAA + Tavily local reports read and verified by Claude.
+// Keys come from Google Secret Manager (set once, see README "Hazard check keys").
+const { defineSecret } = require('firebase-functions/params');
+const TAVILY_API_KEY = defineSecret('TAVILY_API_KEY');
+const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
+const ORS_API_KEY = defineSecret('ORS_API_KEY');
+const ALLOWED_ORIGINS = ['https://ready4any.web.app', 'https://wpwt.web.app', 'http://localhost:3000'];
+const hits = new Map(); // per-instance rate limit: 10 checks per IP per 10 minutes (each costs Claude + Tavily calls)
+
+exports.trip = onRequest(
+  { secrets: [TAVILY_API_KEY, ANTHROPIC_API_KEY, ORS_API_KEY], timeoutSeconds: 120, memory: '512MiB', maxInstances: 3, cors: ALLOWED_ORIGINS },
+  async (req, res) => {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'bad_request', message: 'Use POST.' });
+    const ip = req.ip || 'unknown';
+    const now = Date.now();
+    const recent = (hits.get(ip) || []).filter((t) => now - t < 600_000);
+    if (recent.length >= 10) return res.status(429).json({ error: 'upstream_unavailable', message: 'Too many checks. Please wait a few minutes.' });
+    hits.set(ip, [...recent, now]);
+    process.env.TAVILY_API_KEY = TAVILY_API_KEY.value();
+    process.env.ANTHROPIC_API_KEY = ANTHROPIC_API_KEY.value();
+    process.env.ORS_API_KEY = ORS_API_KEY.value();
+    const { handleTrip } = await import('./build/trip.mjs');
+    const { status, body } = await handleTrip(req.body || {}, { fast: req.query.fast === '1' });
+    res.set('Cache-Control', 'no-store').status(status).json(body);
+  },
+);

@@ -64,3 +64,14 @@ test("test/frontend-contract.ts is an exact copy of frontend/src/lib/contract.ts
   const real = await readFile(path.join(ROOT, "..", "frontend", "src", "lib", "contract.ts"), "utf8");
   assert.equal(body(copy), body(real), "front-end contract changed: copy frontend/src/lib/contract.ts into test/frontend-contract.ts");
 });
+
+test("every advisory has a map spot: its own point, or where the route first meets a zone alert", async () => {
+  for (const name of ["la-palm-springs", "malibu-canyon", "route-map-sample"] as const) {
+    const r = await replay(await load(name), name);
+    for (const a of r.trip_response.advisories) {
+      assert.equal(a.geometry?.type, "Point", `${name}: ${a.official_name} has no map spot`);
+      const [lon, lat] = a.geometry!.coordinates as [number, number];
+      assert.ok(lon < -114 && lon > -121 && lat > 32 && lat < 35.5, `${name}: ${a.official_name} spot is in SoCal`);
+    }
+  }
+});
