@@ -1,5 +1,7 @@
-// Page logic: read the start and destination, ask our own server for the
-// route, then draw it on the map and summarise it.
+// Page logic: build a trip request (start, end, start time) from the form or
+// from a loaded file, send it to our own server, then draw the returned route
+// on the map and summarise it. The trip request is the format described in
+// trip_request_format.txt; trips are always by car.
 //
 // The page talks only to this app's server (POST /api/route). The start and
 // destination travel in the request body, never in the web address, and
@@ -16,12 +18,12 @@ const form = document.getElementById('route-form');
 const fromInput = document.getElementById('from');
 const toInput = document.getElementById('to');
 const departInput = document.getElementById('depart');
-const modeInput = document.getElementById('mode');
 const submitButton = document.getElementById('submit');
 const locationButton = document.getElementById('use-location');
 const statusLine = document.getElementById('status');
 const resultBox = document.getElementById('result');
 const downloadButton = document.getElementById('download');
+const fileInput = document.getElementById('request-file');
 
 let currentTrip = null; // the last trip shown, kept only for the download button
 let markers = [];       // start and destination pins currently on the map
@@ -194,27 +196,24 @@ function setStatus(message, isError = false) {
 
 departInput.value = nowForInput();
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const from = fromInput.value.trim();
-  const to = toInput.value.trim();
-  if (!from || !to) {
-    setStatus('Enter a start and a destination.', true);
-    return;
-  }
+// Turns the text in a place field into the "start" or "end" part of a trip
+// request. Text of the form "lat,lon" becomes coordinates (no lookup needed);
+// anything else is sent as a name for the server to look up.
+function placeFromText(text) {
+  const match = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text);
+  if (match) return { name: text, lat: Number(match[1]), lon: Number(match[2]) };
+  return { name: text };
+}
 
+// Sends a trip request to the server and shows the route it returns.
+async function showRouteFor(request) {
   submitButton.disabled = true;
   setStatus('Finding route…');
   try {
     const response = await fetch('/api/route', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to,
-        depart_at: withLocalOffset(departInput.value || nowForInput()),
-        mode: modeInput.value,
-      }),
+      body: JSON.stringify(request),
     });
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || 'Could not get a route.');
@@ -229,6 +228,42 @@ form.addEventListener('submit', async (event) => {
   } finally {
     submitButton.disabled = false;
   }
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const from = fromInput.value.trim();
+  const to = toInput.value.trim();
+  if (!from || !to) {
+    setStatus('Enter a start and a destination.', true);
+    return;
+  }
+  showRouteFor({
+    depart_at: withLocalOffset(departInput.value || nowForInput()),
+    start: placeFromText(from),
+    end: placeFromText(to),
+  });
+});
+
+// Loads a trip request file and shows its route. The file is sent to the
+// server exactly as it is, so this exercises the same path the front end
+// will use. The form fields are filled in only to show what was loaded.
+fileInput.addEventListener('change', async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  let request;
+  try {
+    request = JSON.parse(await file.text());
+  } catch {
+    setStatus(`"${file.name}" is not valid JSON.`, true);
+    return;
+  } finally {
+    fileInput.value = ''; // allow the same file to be chosen again
+  }
+  fromInput.value = request?.start?.name ?? '';
+  toInput.value = request?.end?.name ?? '';
+  if (typeof request?.depart_at === 'string') departInput.value = request.depart_at.slice(0, 16);
+  showRouteFor(request);
 });
 
 // Fills the start field with the device's coordinates. The position goes only

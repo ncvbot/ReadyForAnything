@@ -3,7 +3,8 @@
 //   GET  /                 the page (web/index.html)
 //   GET  /app.js, /styles.css
 //   GET  /vendor/maplibre/<file>   the pinned MapLibre files from node_modules
-//   POST /api/route        { from, to, depart_at?, leave_at?, mode? }
+//   POST /api/route        a trip request (trip_request_format.txt):
+//                            { start: {name, lat?, lon?}, end: {...}, depart_at, trip_id? }
 //                          -> { trip: <trip details JSON>, start: { name, lat, lon } }
 //
 // Keys stay on the server: the browser only ever talks to this server, which
@@ -15,7 +16,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { createRoute, UserInputError } from './services/routing.js';
+import { createRouteFromRequest, UserInputError } from './services/routing.js';
 import { loadEnv } from './load-env.js';
 
 // Read keys from the project's env file, if there is one, before anything
@@ -85,29 +86,13 @@ async function readJsonBody(req) {
   }
 }
 
-// Checks that a field is a non-empty string of sensible length.
-function requireText(value, label) {
-  if (typeof value !== 'string' || value.trim() === '') {
-    throw new UserInputError(`Enter a ${label}.`);
-  }
-  if (value.length > 300) throw new UserInputError(`The ${label} is too long.`);
-  return value.trim();
-}
-
 async function handleRoute(req, res) {
   try {
     const body = await readJsonBody(req);
-    const from = requireText(body.from, 'starting point');
-    const to = requireText(body.to, 'destination');
+    // The body is a trip request (trip_request_format.txt); it is checked
+    // inside createRouteFromRequest before any outside service is called.
     const { trip, start } = await inTurn(() =>
-      createRoute({
-        from,
-        to,
-        departAt: body.depart_at || undefined,
-        leaveAt: body.leave_at || null,
-        mode: body.mode || 'driving',
-        apiKey: process.env.ORS_API_KEY,
-      })
+      createRouteFromRequest(body, { apiKey: process.env.ORS_API_KEY })
     );
     // `trip` is exactly the team's trip details format. `start` is extra, for
     // the page only: the place the start text was matched to.

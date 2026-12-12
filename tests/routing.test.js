@@ -13,11 +13,13 @@ import { readFileSync } from 'node:fs';
 import {
   buildTripDetails,
   createRoute,
+  createRouteFromRequest,
   decodePolyline,
   formatWithOffset,
   normalizeOrs,
   normalizeValhalla,
   parseOffsetMinutes,
+  parseTripRequest,
   resolvePlace,
 } from '../server/services/routing.js';
 
@@ -330,6 +332,78 @@ test('createRoute reports bad inputs and failed requests clearly', async () => {
     }),
     /Valhalla directions failed \(HTTP 400\): No suitable edges near location/
   );
+});
+
+// --- Trip request (the input format) ----------------------------------------
+
+// The example in trip_request_format.txt, which the front end will send.
+const SAMPLE_REQUEST = new URL('../trip_request_format.txt', import.meta.url);
+
+test('parseTripRequest accepts the documented example', () => {
+  assert.deepEqual(parseTripRequest(readFixture(SAMPLE_REQUEST)), {
+    tripId: 'demo-thanksgiving',
+    departAt: '2026-11-26T07:15:00-08:00',
+    start: { name: 'Irvine Spectrum Center, Irvine, CA' },
+    end: { name: 'Main Beach, Laguna Beach, CA', lat: 33.5427, lon: -117.7854 },
+  });
+});
+
+test('parseTripRequest says which field is wrong', () => {
+  const good = readFixture(SAMPLE_REQUEST);
+  const bad = (change) => () => parseTripRequest({ ...good, ...change });
+
+  assert.throws(() => parseTripRequest('not an object'), /must be a JSON object/);
+  assert.throws(bad({ start: undefined }), /"start" must be an object/);
+  assert.throws(bad({ start: 'Irvine' }), /"start" must be an object/);
+  assert.throws(bad({ end: { lat: 33.5, lon: -117.7 } }), /"end.name" is missing/);
+  assert.throws(bad({ end: { name: 'x', lat: 33.5 } }), /only one of "lat" and "lon"/);
+  assert.throws(bad({ end: { name: 'x', lat: '33.5', lon: -117.7 } }), /invalid "lat" or "lon"/);
+  assert.throws(bad({ end: { name: 'x', lat: 133.5, lon: -117.7 } }), /invalid "lat" or "lon"/);
+  assert.throws(bad({ depart_at: undefined }), /"depart_at" is missing/);
+  assert.throws(bad({ depart_at: '2026-11-26T07:15:00' }), /no UTC offset/);
+  assert.throws(bad({ depart_at: 'tomorrow-08:00' }), /not a valid ISO 8601 time/);
+  assert.throws(bad({ trip_id: 42 }), /"trip_id" must be/);
+  // trip_id is optional.
+  assert.equal(parseTripRequest({ ...good, trip_id: undefined }).tripId, undefined);
+});
+
+test('createRouteFromRequest looks up a name-only place and uses given coordinates as they are', async () => {
+  const calls = [];
+  const { trip, start } = await createRouteFromRequest(readFixture(SAMPLE_REQUEST), {
+    apiKey: 'test-key',
+    fetchImpl: fakeFetch(calls, readFixture(VALHALLA_FIXTURE)),
+  });
+
+  // One lookup (the start, which has only a name) and one directions call.
+  assert.equal(calls.length, 2);
+  assert.match(calls[0].url, /\/pelias\/v1\/search/);
+  assert.deepEqual(JSON.parse(calls[1].options.body), {
+    locations: [{ lat: 33.65, lon: -117.74 }, { lat: 33.5427, lon: -117.7854 }],
+    costing: 'auto',
+    units: 'kilometers',
+  });
+
+  assert.equal(start.name, 'Irvine, CA, USA'); // the lookup's label
+  assert.equal(trip.trip_id, 'demo-thanksgiving');
+  assert.equal(trip.depart_at, '2026-11-26T07:15:00-08:00');
+  // The end had coordinates, so its name and position come straight from the request.
+  assert.deepEqual(
+    { name: trip.stops[0].name, lat: trip.stops[0].lat, lon: trip.stops[0].lon },
+    { name: 'Main Beach, Laguna Beach, CA', lat: 33.5427, lon: -117.7854 }
+  );
+  assert.equal(trip.stops[0].leave_at, null);
+});
+
+test('createRouteFromRequest needs no key when both places have coordinates', async () => {
+  const calls = [];
+  const request = {
+    depart_at: '2026-11-26T07:15:00-08:00',
+    start: { name: 'Start', lat: 33.656, lon: -117.749 },
+    end: { name: 'End', lat: 33.543, lon: -117.787 },
+  };
+  const { trip } = await createRouteFromRequest(request, { fetchImpl: fakeFetch(calls, readFixture(VALHALLA_FIXTURE)) });
+  assert.equal(calls.length, 1);
+  assert.match(trip.trip_id, /^trip-\d+$/); // generated when not supplied
 });
 
 // Minimal stand-in for a fetch Response.

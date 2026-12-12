@@ -41,15 +41,54 @@ are entered as `lat,lon` (or the start comes from **My location**).
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the 14 tests. Needs no key and no network |
+| `npm test` | Runs the tests. Needs no key and no network |
 | `npm start` | Starts the page at http://localhost:3000 |
-| `npm run route -- --from "<place>" --to "<place>"` | Prints the trip details JSON. `npm run route -- --help` lists the options |
+| `npm run route -- --input docs/sample_trip_request.json` | Reads a trip request file and prints the trip details JSON |
+| `npm run route -- --from "<place>" --to "<place>"` | The same from typed places. `npm run route -- --help` lists the options |
 
 Example without a key:
 
 ```
 npm run route -- --from "33.656,-117.749" --to "33.543,-117.787" --depart 2026-11-26T07:15:00-08:00
 ```
+
+## Input: the trip request
+
+The front end hands the route builder one JSON object with the start, the end
+and the start time. The example is in [`trip_request_format.txt`](../trip_request_format.txt):
+
+```json
+{
+  "trip_id": "demo-thanksgiving",
+  "depart_at": "2026-11-26T07:15:00-08:00",
+  "start": {"name": "Irvine Spectrum Center, Irvine, CA"},
+  "end": {"name": "Main Beach, Laguna Beach, CA", "lat": 33.5427, "lon": -117.7854}
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `start` | yes | Where the trip begins: an object with `name`, and optionally `lat` and `lon` |
+| `end` | yes | Where it ends, in the same form |
+| `depart_at` | yes | Start time in ISO 8601 with a UTC offset |
+| `trip_id` | no | Carried through to the output; generated if missing |
+
+- A place with `lat` and `lon` is used as given: no address lookup, no key
+  needed, and its `name` appears unchanged in the output.
+- A place with only a `name` is looked up, and the output carries the
+  lookup's label so a wrong match is visible.
+- Trips are always by car. One start and one end; no stops in between.
+
+Three ways to hand it over, all taking the same object:
+
+| How | Returns |
+|---|---|
+| `POST /api/route` with the object as the JSON body | `{ "trip": <trip details>, "start": { "name", "lat", "lon" } }`, or `{ "error": "..." }` with status 400 (bad request) or 502 (routing service problem) |
+| `npm run route -- --input <file>` | The trip details JSON |
+| `createRouteFromRequest(request, { apiKey })` from `server/services/routing.js` | `{ trip, start, raw }` |
+
+The page at http://localhost:3000 sends this same object, and its
+**load a trip request file** control sends a file as it is.
 
 ## Outside services
 

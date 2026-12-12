@@ -399,6 +399,94 @@ export async function createRoute({
 }
 
 // ---------------------------------------------------------------------------
+// Trip request: the input format (see trip_request_format.txt)
+//
+//   { "trip_id":   "demo-thanksgiving",                (optional)
+//     "depart_at": "2026-11-26T07:15:00-08:00",
+//     "start": { "name": "Irvine Spectrum Center, Irvine, CA" },
+//     "end":   { "name": "Main Beach, Laguna Beach, CA", "lat": 33.5427, "lon": -117.7854 } }
+//
+// Trips are always by car. A place with "lat" and "lon" is used as given; a
+// place with only a "name" is looked up.
+// ---------------------------------------------------------------------------
+
+// Checks one place ("start" or "end") and returns { name, lat?, lon? }.
+function parseRequestPlace(value, field) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new UserInputError(`"${field}" must be an object with a "name", for example {"name": "Main Beach, Laguna Beach, CA"}.`);
+  }
+  if (typeof value.name !== 'string' || value.name.trim() === '') {
+    throw new UserInputError(`"${field}.name" is missing. Give the place a name or address.`);
+  }
+  if (value.name.length > 300) {
+    throw new UserInputError(`"${field}.name" is too long.`);
+  }
+  const place = { name: value.name.trim() };
+
+  const hasLat = value.lat !== undefined && value.lat !== null;
+  const hasLon = value.lon !== undefined && value.lon !== null;
+  if (hasLat !== hasLon) {
+    throw new UserInputError(`"${field}" has only one of "lat" and "lon". Give both, or neither to have the name looked up.`);
+  }
+  if (hasLat) {
+    const ok = Number.isFinite(value.lat) && Number.isFinite(value.lon) && Math.abs(value.lat) <= 90 && Math.abs(value.lon) <= 180;
+    if (!ok) {
+      throw new UserInputError(`"${field}" has an invalid "lat" or "lon". They must be numbers, with lat between -90 and 90 and lon between -180 and 180.`);
+    }
+    place.lat = value.lat;
+    place.lon = value.lon;
+  }
+  return place;
+}
+
+// Checks a trip request and returns its parts under the names the rest of
+// this file uses. Throws a UserInputError that says which field is wrong.
+export function parseTripRequest(request) {
+  if (request === null || typeof request !== 'object' || Array.isArray(request)) {
+    throw new UserInputError('The trip request must be a JSON object with "start", "end" and "depart_at".');
+  }
+  const start = parseRequestPlace(request.start, 'start');
+  const end = parseRequestPlace(request.end, 'end');
+
+  if (typeof request.depart_at !== 'string' || request.depart_at === '') {
+    throw new UserInputError('"depart_at" is missing. Give the start time with an offset, for example 2026-11-26T07:15:00-08:00.');
+  }
+  parseOffsetMinutes(request.depart_at);
+  if (Number.isNaN(Date.parse(request.depart_at))) {
+    throw new UserInputError(`depart_at "${request.depart_at}" is not a valid ISO 8601 time.`);
+  }
+
+  let tripId;
+  if (request.trip_id !== undefined && request.trip_id !== null) {
+    if (typeof request.trip_id !== 'string' || request.trip_id.trim() === '' || request.trip_id.length > 100) {
+      throw new UserInputError('"trip_id" must be a short piece of text.');
+    }
+    tripId = request.trip_id.trim();
+  }
+  return { tripId, departAt: request.depart_at, start, end };
+}
+
+// Start, end and start time in (as a trip request), trip details out.
+// Returns the same three things as createRoute.
+export async function createRouteFromRequest(request, { provider = 'valhalla', apiKey, fetchImpl = fetch } = {}) {
+  const { tripId = `trip-${Date.now()}`, departAt, start: startIn, end: endIn } = parseTripRequest(request);
+  const normalize = NORMALIZERS[provider];
+  if (!normalize) {
+    throw new Error(`Unknown provider "${provider}". Use one of: ${PROVIDERS.join(', ')}.`);
+  }
+
+  // Coordinates given: use them. Name only: look it up (the result carries
+  // the lookup's own label, so a wrong match is visible in the output).
+  const resolve = (place) => (place.lat !== undefined ? place : geocode(place.name, { apiKey, fetchImpl }));
+  const start = await resolve(startIn);
+  const destination = await resolve(endIn);
+
+  const raw = await fetchDirections(start, destination, { provider, mode: 'driving', apiKey, fetchImpl });
+  const trip = buildTripDetails({ route: normalize(raw), tripId, departAt, destination });
+  return { trip, raw, start };
+}
+
+// ---------------------------------------------------------------------------
 // Small shared helpers
 // ---------------------------------------------------------------------------
 

@@ -31,22 +31,16 @@
         <input id="to" name="to" type="text" autocomplete="off"
                placeholder="Address or place" required>
 
-        <div class="field-pair">
-          <div>
-            <label for="depart">Leave at</label>
-            <input id="depart" name="depart" type="datetime-local" required>
-          </div>
-          <div>
-            <label for="mode">By</label>
-            <select id="mode" name="mode">
-              <option value="driving">Driving</option>
-              <option value="walking">Walking</option>
-            </select>
-          </div>
-        </div>
+        <label for="depart">Leave at</label>
+        <input id="depart" name="depart" type="datetime-local" required>
 
         <button type="submit" id="submit">Show route</button>
       </form>
+
+      <!-- Loads a trip request file (trip_request_format.txt), as the front
+           end will hand it over, and shows its route. -->
+      <label for="request-file" class="file-label">Or load a trip request file</label>
+      <input id="request-file" type="file" accept=".json,.txt,application/json">
 
       <p id="status" class="status" role="status" aria-live="polite"></p>
 
