@@ -1,0 +1,6 @@
+{
+  "trip_id": "demo-thanksgiving",
+  "depart_at": "2026-11-26T07:15:00-08:00",
+  "start": {"name": "Irvine Spectrum Center, Irvine, CA"},
+  "end": {"name": "Main Beach, Laguna Beach, CA", "lat": 33.5427, "lon": -117.7854}
+}

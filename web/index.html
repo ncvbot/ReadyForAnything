@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route map</title>
+  <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Safety banner required on every screen (PRD 7.5). -->
+  <p class="banner" role="note">
+    This is a summary of public sources and may be out of date.
+    In an emergency call 911. Follow official instructions.
+  </p>
+
+  <div class="layout">
+    <section class="panel" aria-label="Trip">
+      <h1>Plan a route</h1>
+
+      <form id="route-form" novalidate>
+        <label for="from">Start</label>
+        <div class="field-row">
+          <input id="from" name="from" type="text" autocomplete="off"
+                 placeholder="Address or place" required>
+          <button type="button" id="use-location" class="secondary"
+                  title="Use my current location as the start">My location</button>
+        </div>
+
+        <label for="to">Destination</label>
+        <input id="to" name="to" type="text" autocomplete="off"
+               placeholder="Address or place" required>
+
+        <label for="depart">Leave at</label>
+        <input id="depart" name="depart" type="datetime-local" required>
+
+        <button type="submit" id="submit">Show route</button>
+      </form>
+
+      <!-- Loads a trip request file (trip_request_format.txt), as the front
+           end will hand it over, and shows its route. -->
+      <label for="request-file" class="file-label">Or load a trip request file</label>
+      <input id="request-file" type="file" accept=".json,.txt,application/json">
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="result" hidden>
+        <dl class="summary">
+          <div><dt>Arrive</dt><dd id="arrive"></dd></div>
+          <div><dt>Travel time</dt><dd id="duration"></dd></div>
+          <div><dt>Distance</dt><dd id="distance"></dd></div>
+        </dl>
+        <dl class="places">
+          <div><dt>From</dt><dd id="start-name"></dd></div>
+          <div><dt>To</dt><dd id="destination-name"></dd></div>
+        </dl>
+
+        <h2>Roads on this route</h2>
+        <ol id="roads" class="roads"></ol>
+
+        <p class="disclaimer">
+          This route does not account for closures or live road conditions.
+          Times assume free-flowing traffic.
+        </p>
+        <button type="button" id="download" class="secondary">Download trip details (JSON)</button>
+      </div>
+    </section>
+
+    <div id="map" class="map" aria-label="Map showing the route"></div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
