@@ -37,10 +37,38 @@ export const MODES = {
 
 export const PROVIDERS = ['valhalla', 'ors'];
 
+// How far apart the points of the check route are. 0 keeps every point of
+// the route line, which is what the hazard check expects: it thins the path
+// to about 1.5 km itself, and builds the front end's map line and distance
+// from the full path. A caller can still ask for a thinned path.
+export const DEFAULT_SPACING_METERS = 0;
+
+const METERS_PER_MILE = 1609.344;
+
+// Start times are worked out and written in the coverage region's time zone
+// (Southern California), whatever the server's own clock is set to.
+export const REGION_TIME_ZONE = 'America/Los_Angeles';
+
+// What the check route writes in `road` for a stretch the routing service has
+// no name for (usually the last few metres into a car park). This is the
+// hazard check's own label: it expects `road` to always be text, and it looks
+// for exactly this value to leave such stretches out of its descriptions.
+export const UNNAMED_ROAD = '(unnamed road)';
+
 // Thrown when the problem is something the person entering the trip can fix
 // (an address that cannot be found, a malformed time). The web server shows
 // these messages to the user; other errors are reported as a service problem.
-export class UserInputError extends Error {}
+// `code` is one of the error names in the front end's contract (docs/API.md
+// on the front-end branch, section 4):
+//   empty_query         a blank start or destination
+//   location_not_found  the place could not be found
+//   bad_request         anything else wrong with the request (the default)
+export class UserInputError extends Error {
+  constructor(message, code = 'bad_request') {
+    super(message);
+    this.code = code;
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Time helpers
@@ -84,6 +112,78 @@ export function formatWithOffset(epochMs, offsetMinutes) {
 // default departure time when the caller does not give one.
 export function nowWithLocalOffset(now = new Date()) {
   return formatWithOffset(now.getTime(), -now.getTimezoneOffset());
+}
+
+// UTC offset, in minutes, of a time zone at a given instant (Pacific Standard
+// Time is -480, Pacific Daylight Time is -420).
+export function zoneOffsetMinutes(at, timeZone = REGION_TIME_ZONE) {
+  const name = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' })
+    .formatToParts(at)
+    .find((part) => part.type === 'timeZoneName')?.value ?? 'GMT';
+  const match = /GMT([+-])(\d{2}):(\d{2})/.exec(name);
+  if (!match) return 0; // the zone is at UTC
+  return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));
+}
+
+// An instant (a Date) written as ISO 8601 in the region's time zone.
+export function toRegionIso(at) {
+  return formatWithOffset(at.getTime(), zoneOffsetMinutes(at));
+}
+
+// The instant of a wall-clock time in the region, e.g. ("2026-12-13", 12, 0)
+// is noon in Southern California on that date.
+function regionWallClock(date, hour, minute) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const asIfUtc = new Date(`${date}T${pad(hour)}:${pad(minute)}:00Z`);
+  // Shift by the zone's offset; take the offset again at the result so the
+  // answer is right on the two days a year the clocks change.
+  const firstGuess = new Date(asIfUtc.getTime() - zoneOffsetMinutes(asIfUtc) * 60_000);
+  return new Date(asIfUtc.getTime() - zoneOffsetMinutes(firstGuess) * 60_000);
+}
+
+// The region's calendar date (YYYY-MM-DD) a number of days after `at`.
+function regionDatePlusDays(at, days) {
+  const today = toRegionIso(at).slice(0, 10);
+  const shifted = new Date(`${today}T00:00:00Z`);
+  shifted.setUTCDate(shifted.getUTCDate() + days);
+  return shifted.toISOString().slice(0, 10);
+}
+
+// Turns the front end's `depart` value into one exact start time (ISO 8601
+// with offset, region time). The four choices on the trip screen:
+//
+//   "now"          the current time
+//   "later_today"  halfway between now and midnight tonight
+//                  (12:20 pm -> 6:10 pm; 9:00 pm -> 10:30 pm)
+//   "tomorrow"     noon tomorrow
+//   an ISO time    the time the user picked, used as given
+//
+// `now` is passed in so tests can fix the clock.
+export function resolveDeparture(depart, now = new Date()) {
+  if (depart === 'now') return toRegionIso(now);
+
+  if (depart === 'later_today') {
+    const midnightTonight = regionWallClock(regionDatePlusDays(now, 1), 0, 0);
+    const halfway = now.getTime() + (midnightTonight.getTime() - now.getTime()) / 2;
+    // Drop any odd seconds: a start time is given to the minute. In the last
+    // minute of the day that would land before now, so never go earlier.
+    const toTheMinute = Math.floor(halfway / 60_000) * 60_000;
+    return toRegionIso(new Date(Math.max(toTheMinute, now.getTime())));
+  }
+
+  if (depart === 'tomorrow') {
+    return toRegionIso(regionWallClock(regionDatePlusDays(now, 1), 12, 0));
+  }
+
+  if (typeof depart !== 'string' || depart === '') {
+    throw new UserInputError('"depart" is missing. Use "now", "later_today", "tomorrow" or an exact time such as 2026-12-13T08:30:00-08:00.');
+  }
+  // An exact time must be a real ISO 8601 time that states its UTC offset.
+  const hasOffset = /(Z|[+-]\d{2}:?\d{2})$/.test(depart);
+  if (!hasOffset || Number.isNaN(Date.parse(depart))) {
+    throw new UserInputError(`depart "${depart}" is not "now", "later_today", "tomorrow" or an exact time with an offset, such as 2026-12-13T08:30:00-08:00.`);
+  }
+  return depart;
 }
 
 // ---------------------------------------------------------------------------
@@ -206,18 +306,27 @@ const NORMALIZERS = { ors: normalizeOrs, valhalla: normalizeValhalla };
 // Shaping the output
 // ---------------------------------------------------------------------------
 
-// Builds the trip details object from a route in the common shape.
+// Two outputs are built from one route:
 //
-//   route        { coords, steps } from one of the normalize functions
-//   tripId       string to put in trip_id
-//   departAt     ISO 8601 string with offset; written back unchanged
-//   destination  { name, lat, lon } for the single stop
-//   leaveAt      optional ISO string for when the traveller leaves the stop
+//   check route  (buildTripDetails) the team's trip details format, with a
+//                every point of the line, each with a time and a road.
+//                Read by the hazard check.
+//   map route    (buildMapRoute) the full route line as GeoJSON, for drawing.
+//                Read by the front end's map.
+
+// Builds the check route (trip details) from a route in the common shape.
+//
+//   route          { coords, steps } from one of the normalize functions
+//   tripId         string to put in trip_id
+//   departAt       ISO 8601 string with offset; written back unchanged
+//   origin         { name, lat, lon } for the start; written as `origin`
+//   destination    { name, lat, lon } for the single stop
+//   spacingMeters  keep a path point about this often; 0 keeps every point
 //
 // Routing services give a duration per step (a stretch along one road), not
 // per point. A point's eta is therefore an estimate: the step's time is shared
 // out between its points in proportion to distance travelled along the step.
-export function buildTripDetails({ route, tripId, departAt, destination, leaveAt = null }) {
+export function buildTripDetails({ route, tripId, departAt, origin = null, destination, spacingMeters = DEFAULT_SPACING_METERS }) {
   const { coords, steps } = route;
   const offsetMinutes = parseOffsetMinutes(departAt);
   const departMs = Date.parse(departAt);
@@ -261,26 +370,72 @@ export function buildTripDetails({ route, tripId, departAt, destination, leaveAt
     throw new Error(`Routing steps do not cover route point ${uncovered}.`);
   }
 
-  const path = coords.map(([lon, lat], i) => ({
-    lat,
-    lon,
-    eta: formatWithOffset(departMs + etaSeconds[i] * 1000, offsetMinutes),
-    road: roads[i],
-  }));
+  // Times and roads are worked out for every point on the line first; then
+  // the path is thinned. Kept: the first point, a point each time
+  // `spacingMeters` has been covered since the last kept point, and always
+  // the last point (the destination end).
+  const path = [];
+  let travelled = 0; // metres along the route so far
+  let nextMark = 0;  // distance at which the next point is kept
+  coords.forEach(([lon, lat], i) => {
+    if (i > 0) travelled += haversineMeters(coords[i - 1], coords[i]);
+    const isLast = i === coords.length - 1;
+    if (travelled >= nextMark || isLast) {
+      path.push({
+        lat,
+        lon,
+        eta: formatWithOffset(departMs + etaSeconds[i] * 1000, offsetMinutes),
+        road: roads[i] ?? UNNAMED_ROAD,
+      });
+      nextMark = travelled + spacingMeters;
+    }
+  });
 
   return {
     trip_id: tripId,
     depart_at: departAt,
+    // The start, in the same form as a stop. The hazard check has an optional
+    // field of this name; the original trip details sample had none.
+    ...(origin ? { origin: { name: origin.name, lat: origin.lat, lon: origin.lon } } : {}),
     stops: [
       {
         name: destination.name,
         lat: destination.lat,
         lon: destination.lon,
         arrive_at: path[path.length - 1].eta,
-        leave_at: leaveAt,
       },
     ],
     path,
+  };
+}
+
+// Builds the map route, in exactly the form the front end's contract gives
+// for a trip's `from`, `to` and `route` (docs/API.md and
+// frontend/src/lib/contract.ts on the front-end branch):
+//
+//   from, to   { label, lat, lng }      note `lng`, where the check route says `lon`
+//   route      { geometry, distance_miles, duration_minutes }
+//
+// `geometry` is a bare GeoJSON LineString holding every point of the line.
+// Its coordinates are [longitude, latitude]: LONGITUDE FIRST, the opposite of
+// the named lat / lng fields.
+export function buildMapRoute({ route, origin, destination }) {
+  const { coords, steps } = route;
+  let meters = 0;
+  for (let i = 1; i < coords.length; i++) meters += haversineMeters(coords[i - 1], coords[i]);
+  const seconds = steps.reduce((sum, step) => sum + step.duration, 0);
+  const place = ({ name, lat, lon }) => ({ label: name, lat, lng: lon });
+  return {
+    from: place(origin),
+    to: place(destination),
+    route: {
+      geometry: {
+        type: 'LineString',
+        coordinates: coords.map(([lon, lat]) => [lon, lat]),
+      },
+      distance_miles: Math.round((meters / METERS_PER_MILE) * 10) / 10, // one decimal place
+      duration_minutes: Math.round(seconds / 60),                        // whole minutes
+    },
   };
 }
 
@@ -318,7 +473,7 @@ export async function geocode(text, { apiKey, fetchImpl = fetch } = {}) {
   const body = await readJson(response, 'Address lookup');
   const best = body.features?.[0];
   if (!best) {
-    throw new UserInputError(`No location found for "${text}".`);
+    throw new UserInputError(`No location found for "${text}".`, 'location_not_found');
   }
   const [lon, lat] = best.geometry.coordinates; // longitude first
   return { name: best.properties?.label ?? text, lat, lon };
@@ -369,16 +524,17 @@ export async function fetchDirections(start, end, { provider = 'valhalla', mode 
 
 // The one call the rest of the app needs: start and destination in, trip
 // details out. `from` and `to` are address text or "lat,lon".
-// Also returns the provider's raw response (so a caller can save it as a test
-// fixture) and the resolved starting place.
+// Returns the check route (`trip`), the map route (`mapRoute`), the provider's
+// raw response (so a caller can save it as a test fixture) and the resolved
+// starting place.
 export async function createRoute({
   from,
   to,
   departAt = nowWithLocalOffset(),
-  leaveAt = null,
   tripId = `trip-${Date.now()}`,
   mode = 'driving',
   provider = 'valhalla',
+  spacingMeters = DEFAULT_SPACING_METERS,
   apiKey,
   fetchImpl = fetch,
 }) {
@@ -392,14 +548,26 @@ export async function createRoute({
   const start = await resolvePlace(from, { apiKey, fetchImpl });
   const destination = await resolvePlace(to, { apiKey, fetchImpl });
   const raw = await fetchDirections(start, destination, { provider, mode, apiKey, fetchImpl });
-  const trip = buildTripDetails({ route: normalize(raw), tripId, departAt, destination, leaveAt });
+  const route = normalize(raw);
+  const trip = buildTripDetails({ route, tripId, departAt, origin: start, destination, spacingMeters });
+  const mapRoute = buildMapRoute({ route, origin: start, destination });
   // `start` is returned beside the trip (the team format has no field for it)
   // so the page can show which place the start text was matched to.
-  return { trip, raw, start };
+  return { trip, mapRoute, raw, start };
 }
 
 // ---------------------------------------------------------------------------
-// Trip request: the input format (see trip_request_format.txt)
+// Trip request: the input. Two shapes are accepted.
+//
+// 1. The front end's shape (front-end PRD, section 14): typed text for the two
+//    places and one of the four start-time choices.
+//
+//   { "from": "Irvine Spectrum Center", "to": "Main Beach, Laguna Beach",
+//     "depart": "now" | "later_today" | "tomorrow" | "<ISO time with offset>",
+//     "lang": "es" }                                   (lang is not used here)
+//
+// 2. The fuller shape (trip_request_format.txt), for a caller that already
+//    has coordinates or wants to set the trip id:
 //
 //   { "trip_id":   "demo-thanksgiving",                (optional)
 //     "depart_at": "2026-11-26T07:15:00-08:00",
@@ -407,8 +575,18 @@ export async function createRoute({
 //     "end":   { "name": "Main Beach, Laguna Beach, CA", "lat": 33.5427, "lon": -117.7854 } }
 //
 // Trips are always by car. A place with "lat" and "lon" is used as given; a
-// place with only a "name" is looked up.
+// place with only a name is looked up.
 // ---------------------------------------------------------------------------
+
+// Turns the front end's typed text into a place. Text of the form "lat,lon"
+// becomes coordinates; anything else is a name to look up.
+function placeFromText(text, field) {
+  if (typeof text !== 'string' || text.trim() === '') {
+    throw new UserInputError(`"${field}" is missing. Enter a place or an address.`, 'empty_query');
+  }
+  const match = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text);
+  return match ? { name: text.trim(), lat: Number(match[1]), lon: Number(match[2]) } : { name: text.trim() };
+}
 
 // Checks one place ("start" or "end") and returns { name, lat?, lon? }.
 function parseRequestPlace(value, field) {
@@ -416,7 +594,7 @@ function parseRequestPlace(value, field) {
     throw new UserInputError(`"${field}" must be an object with a "name", for example {"name": "Main Beach, Laguna Beach, CA"}.`);
   }
   if (typeof value.name !== 'string' || value.name.trim() === '') {
-    throw new UserInputError(`"${field}.name" is missing. Give the place a name or address.`);
+    throw new UserInputError(`"${field}.name" is missing. Give the place a name or address.`, 'empty_query');
   }
   if (value.name.length > 300) {
     throw new UserInputError(`"${field}.name" is too long.`);
@@ -439,12 +617,25 @@ function parseRequestPlace(value, field) {
   return place;
 }
 
-// Checks a trip request and returns its parts under the names the rest of
-// this file uses. Throws a UserInputError that says which field is wrong.
-export function parseTripRequest(request) {
+// Checks a trip request in either shape and returns its parts under the names
+// the rest of this file uses. Throws a UserInputError that says which field
+// is wrong. `now` is passed in so tests can fix the clock.
+export function parseTripRequest(request, now = new Date()) {
   if (request === null || typeof request !== 'object' || Array.isArray(request)) {
-    throw new UserInputError('The trip request must be a JSON object with "start", "end" and "depart_at".');
+    throw new UserInputError('The trip request must be a JSON object with "from", "to" and "depart".');
   }
+
+  // Shape 1: the front end's { from, to, depart }.
+  if (request.from !== undefined || request.to !== undefined) {
+    return {
+      tripId: undefined,
+      departAt: resolveDeparture(request.depart, now),
+      start: parseRequestPlace(placeFromText(request.from, 'from'), 'from'),
+      end: parseRequestPlace(placeFromText(request.to, 'to'), 'to'),
+    };
+  }
+
+  // Shape 2: { start, end, depart_at, trip_id? }.
   const start = parseRequestPlace(request.start, 'start');
   const end = parseRequestPlace(request.end, 'end');
 
@@ -467,9 +658,10 @@ export function parseTripRequest(request) {
 }
 
 // Start, end and start time in (as a trip request), trip details out.
-// Returns the same three things as createRoute.
-export async function createRouteFromRequest(request, { provider = 'valhalla', apiKey, fetchImpl = fetch } = {}) {
-  const { tripId = `trip-${Date.now()}`, departAt, start: startIn, end: endIn } = parseTripRequest(request);
+// Returns the same four things as createRoute.
+// `now` is the current time; it is passed in so tests can fix the clock.
+export async function createRouteFromRequest(request, { provider = 'valhalla', spacingMeters = DEFAULT_SPACING_METERS, now = new Date(), apiKey, fetchImpl = fetch } = {}) {
+  const { tripId = `trip-${now.getTime()}`, departAt, start: startIn, end: endIn } = parseTripRequest(request, now);
   const normalize = NORMALIZERS[provider];
   if (!normalize) {
     throw new Error(`Unknown provider "${provider}". Use one of: ${PROVIDERS.join(', ')}.`);
@@ -482,8 +674,10 @@ export async function createRouteFromRequest(request, { provider = 'valhalla', a
   const destination = await resolve(endIn);
 
   const raw = await fetchDirections(start, destination, { provider, mode: 'driving', apiKey, fetchImpl });
-  const trip = buildTripDetails({ route: normalize(raw), tripId, departAt, destination });
-  return { trip, raw, start };
+  const route = normalize(raw);
+  const trip = buildTripDetails({ route, tripId, departAt, origin: start, destination, spacingMeters });
+  const mapRoute = buildMapRoute({ route, origin: start, destination });
+  return { trip, mapRoute, raw, start };
 }
 
 // ---------------------------------------------------------------------------

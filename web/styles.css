@@ -27,6 +27,15 @@ body {
   background: var(--surface);
 }
 
+/* Marks the page as a test tool, so it is not mistaken for the product. */
+.test-note {
+  margin: 0;
+  padding: 4px 16px;
+  background: #e8e8e8;
+  color: #333;
+  font-size: 0.8125rem;
+}
+
 /* Safety banner: always visible, never scrolls away. */
 .banner {
   margin: 0;
@@ -137,6 +146,8 @@ button:disabled { opacity: 0.6; cursor: progress; }
 }
 .roads .time { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
 .roads .unnamed { color: var(--muted); font-style: italic; }
+
+.downloads { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 
 .disclaimer { font-size: 0.875rem; color: var(--muted); margin: 16px 0 12px; }
 

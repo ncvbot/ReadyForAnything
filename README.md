@@ -8,7 +8,7 @@ A free public-service website with **up-to-date, city-wide information on weathe
 - [Project plan](docs/PLAN.md): features, data sources, stack, milestones, team split
 - [Contributing](CONTRIBUTING.md): branch, PR and review workflow for the 4-dev team
 - [Architecture decisions](docs/adr/)
-- [Route map](docs/route-map.md): requirements and how to run the route builder and map page
+- [Route builder](docs/route-map.md): requirements and how to run the route builder and its test tool page
 
 ## Team
 Developers: @fireup924, @rivacoit, @fringe-create, @wildblue-ai (area owners to be assigned).

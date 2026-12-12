@@ -1,13 +1,17 @@
 {
   "trip_id": "demo-thanksgiving",
   "depart_at": "2026-11-26T07:15:00-08:00",
+  "origin": {
+    "name": "Irvine Spectrum, Irvine, CA, USA",
+    "lat": 33.656444,
+    "lon": -117.749381
+  },
   "stops": [
     {
-      "name": "Main Beach, Laguna Beach, CA, USA",
-      "lat": 33.543268,
-      "lon": -117.787398,
-      "arrive_at": "2026-11-26T07:30:04-08:00",
-      "leave_at": null
+      "name": "Main Beach, Laguna Beach, CA",
+      "lat": 33.5427,
+      "lon": -117.7854,
+      "arrive_at": "2026-11-26T07:29:41-08:00"
     }
   ],
   "path": [
@@ -2574,64 +2578,10 @@
       "road": "Pacific Coast Highway / CA 1"
     },
     {
-      "lat": 33.542808,
-      "lon": -117.785459,
-      "eta": "2026-11-26T07:29:38-08:00",
-      "road": "Pacific Coast Highway / CA 1"
-    },
-    {
-      "lat": 33.542839,
-      "lon": -117.785544,
-      "eta": "2026-11-26T07:29:39-08:00",
-      "road": "Pacific Coast Highway / CA 1"
-    },
-    {
-      "lat": 33.542931,
-      "lon": -117.785802,
+      "lat": 33.542764,
+      "lon": -117.785359,
       "eta": "2026-11-26T07:29:41-08:00",
       "road": "Pacific Coast Highway / CA 1"
-    },
-    {
-      "lat": 33.542992,
-      "lon": -117.785972,
-      "eta": "2026-11-26T07:29:42-08:00",
-      "road": "Pacific Coast Highway / CA 1"
-    },
-    {
-      "lat": 33.543041,
-      "lon": -117.786109,
-      "eta": "2026-11-26T07:29:43-08:00",
-      "road": "Pacific Coast Highway / CA 1"
-    },
-    {
-      "lat": 33.543351,
-      "lon": -117.786976,
-      "eta": "2026-11-26T07:29:48-08:00",
-      "road": "Pacific Coast Highway / CA 1"
-    },
-    {
-      "lat": 33.543468,
-      "lon": -117.787304,
-      "eta": "2026-11-26T07:29:51-08:00",
-      "road": null
-    },
-    {
-      "lat": 33.543386,
-      "lon": -117.787349,
-      "eta": "2026-11-26T07:29:58-08:00",
-      "road": null
-    },
-    {
-      "lat": 33.54333,
-      "lon": -117.78738,
-      "eta": "2026-11-26T07:30:03-08:00",
-      "road": null
-    },
-    {
-      "lat": 33.543325,
-      "lon": -117.787367,
-      "eta": "2026-11-26T07:30:04-08:00",
-      "road": null
     }
   ]
 }
