@@ -10,7 +10,9 @@
   "scripts": {
     "test": "node --test tests/routing.test.js",
     "start": "node server/index.js",
-    "route": "node server/route-cli.js"
+    "route": "node server/route-cli.js",
+    "start:trip": "hazards/node_modules/.bin/tsx server/index.js",
+    "test:hazards": "npm test --prefix hazards"
   },
   "dependencies": {
     "maplibre-gl": "6.22.0"

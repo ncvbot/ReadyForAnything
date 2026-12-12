@@ -1,0 +1,7 @@
+{
+  "trip_id": "oc-coast",
+  "depart_at": "2026-12-13T08:30:00-08:00",
+  "origin": { "name": "Irvine Spectrum", "lat": 33.65, "lon": -117.74 },
+  "stops": [{ "name": "Main Beach, Laguna Beach", "lat": 33.5427, "lon": -117.7854 }],
+  "path": []
+}

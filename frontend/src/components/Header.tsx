@@ -14,7 +14,7 @@ export function Header({ onHome }: { onHome: () => void }) {
           <Logo size={30} />
           <span>{t("appName")}</span>
         </button>
-        <p className={s.demo}>{t("demo")}</p>
+        {process.env.NEXT_PUBLIC_TRIP_API_URL ? null : <p className={s.demo}>{t("demo")}</p>}
         <label className={s.lang} title={t("langLabel")}>
           <Icon name="globe" size={22} className={s.globe} />
           <select value={lang} aria-label={t("langLabel")} onChange={(e) => setLang(e.target.value as Lang)}>

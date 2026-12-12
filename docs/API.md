@@ -91,7 +91,7 @@ If this call fails, the home screen still works. It just leaves the sentence out
   "from": "Los Angeles, CA",
   "to": "Palm Springs, CA",
   "depart": "now",              // "now" | "later_today" | "tomorrow" | ISO time within the next 48 h
-  "nearby_radius_miles": 15,    // 10–15, default 15
+  "nearby_radius_miles": 10,    // 10–15, default 10 (team decision 2026-12-12)
   "lang": "en"
 }
 ```
@@ -106,7 +106,7 @@ If this call fails, the home screen still works. It just leaves the sentence out
     "duration_minutes": 115
   },
   "depart": "now",
-  "nearby_radius_miles": 15,
+  "nearby_radius_miles": 10,
   "status": "heads_up",          // from on_route advisories ONLY
   "summary": "…",
   "checked_at": "…",
@@ -120,7 +120,7 @@ If this call fails, the home screen still works. It just leaves the sentence out
 | `relation` | What it means | How the app shows it |
 |---|---|---|
 | `on_route` | The route passes through the advisory area, or within ~1 mile of it. The destination counts as on route. | The main list, numbered in driving order (`route_order` 1, 2, 3…). Sets `status`. |
-| `near_route` | Its area is within `nearby_radius_miles` (10–15 mi, default 15) of the route but the route doesn't touch it. | A **collapsed, secondary** section: "In the area around your route — 1 more within 15 miles. Good to know if you take a detour." Outlined ring markers. **Never changes `status`.** |
+| `near_route` | Its area is within `nearby_radius_miles` (10–15 mi, default 10) of the route but the route doesn't touch it. | A **collapsed, secondary** section: "In the area around your route — 1 more within 10 miles. Good to know if you take a detour." Outlined ring markers. **Never changes `status`.** |
 
 Please give `near_route` items a `distance_miles` (shortest distance to the route) and a `location_label` that says where they are relative to the road, for example "8 miles north of I-10".
 

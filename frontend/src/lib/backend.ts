@@ -10,6 +10,7 @@ import { ErrorResponse } from "./contract";
  *   BACKEND_URL=https://api.example.com   → POST {BACKEND_URL}/check, /trip; GET /overview
  *   BACKEND_API_KEY=...                   → sent as Authorization: Bearer … (optional)
  *   BACKEND_TIMEOUT_MS=15000              → give up after this long (default 15 s)
+ *   BACKEND_TRIP_TIMEOUT_MS=60000         → same, for /trip (the full hazard check can take ~40 s)
  */
 type MockResult = { ok: true; data: unknown } | { ok: false; status: number; body: ErrorResponse };
 
@@ -20,6 +21,7 @@ export async function callBackend<T>(opts: {
   query?: Record<string, string>;
   schema: ZodType<T>;
   mock: () => MockResult;
+  timeoutMs?: number; // overrides BACKEND_TIMEOUT_MS for this call
 }): Promise<Response> {
   const base = process.env.BACKEND_URL?.replace(/\/$/, "");
   if (!base) {
@@ -31,7 +33,7 @@ export async function callBackend<T>(opts: {
 
   const url = new URL(base + opts.path);
   Object.entries(opts.query ?? {}).forEach(([k, v]) => url.searchParams.set(k, v));
-  const timeout = Number(process.env.BACKEND_TIMEOUT_MS ?? 15000);
+  const timeout = opts.timeoutMs ?? Number(process.env.BACKEND_TIMEOUT_MS ?? 15000);
 
   let res: globalThis.Response;
   try {

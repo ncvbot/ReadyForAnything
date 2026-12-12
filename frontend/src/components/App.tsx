@@ -5,10 +5,10 @@ import { groundedOnly, type CheckResponse, type Depart, type ErrorCode, type Haz
 import { api, ApiError } from "@/lib/api-client";
 import { useI18n, type Key } from "@/lib/i18n";
 import { Header } from "./Header";
-import { Home } from "./Home";
+
 import { Loading } from "./Loading";
 import { MapView } from "./MapView";
-import { Results } from "./Results";
+import { Directions, Results } from "./Results";
 import s from "./Shell.module.css";
 
 type View =
@@ -56,14 +56,10 @@ export function App() {
   const lastTrip = useRef<{ from: string; to: string } | null>(null);
   const lastPlace = useRef<string>("");
 
-  // Overview for the pin and the live map. Re-fetch when the language changes.
-  useEffect(() => {
-    let live = true;
-    api.overview(lang).then((d) => live && setOverview(d)).catch(() => live && setOverview(null));
-    return () => {
-      live = false;
-    };
-  }, [lang]);
+  // Trip form on the home screen (the hazard check is trip-only for now).
+  const [homeFrom, setHomeFrom] = useState("");
+  const [homeTo, setHomeTo] = useState("");
+  const [homeWhen, setHomeWhen] = useState("");
 
   // Move focus to the new screen's heading so screen readers announce it (PRD §16).
   useEffect(() => {
@@ -127,7 +123,7 @@ export function App() {
       const prev = view;
       setView({ name: "loading", subject: `${from} → ${to}` });
       try {
-        const data = await withMinDelay(api.trip({ from, to, depart: toDepart(pt), nearby_radius_miles: 15, lang }));
+        const data = await withMinDelay(api.trip({ from, to, depart: toDepart(pt), nearby_radius_miles: 10, lang }));
         setView({ name: "trip", data, place });
       } catch (e) {
         const body = e instanceof ApiError ? e.body : null;
@@ -157,7 +153,7 @@ export function App() {
 
   const liveAdvisories = useMemo(() => groundedOnly(overview?.advisories ?? []).filter((a) => !hidden.has(a.type)), [overview, hidden]);
   const isResults = view.name === "place" || view.name === "trip";
-  const blurred = !isResults && !revealed;
+  const blurred = false; // home is the trip form over a clear map
 
   // Keep markers clear of whatever floats over the map.
   const padding = isResults
@@ -197,30 +193,23 @@ export function App() {
         {blurred ? <div className={s.veil} aria-hidden="true" /> : null}
 
         {view.name === "home" ? (
-          <Home
-            q={q}
-            setQ={setQ}
-            onCheck={check}
-            overview={overview}
-            error={homeError}
-            revealed={revealed}
-            setRevealed={(v) => {
-              setRevealed(v);
-              setSelected(null);
-              if (!v) requestAnimationFrame(() => document.getElementById("q")?.focus());
-            }}
-            hidden={hidden}
-            toggleType={(type) =>
-              setHidden((h) => {
-                const n = new Set(h);
-                if (n.has(type)) n.delete(type);
-                else n.add(type);
-                return n;
-              })
-            }
-            selected={liveAdvisories.find((a) => a.id === selected) ?? null}
-            onCloseSelected={() => setSelected(null)}
-          />
+          <aside className={s.panel} aria-labelledby="page-h1">
+            <div className={s.panelHead}>
+              <h1 id="page-h1" tabIndex={-1} className="sr-only">{t("mapTrip")}</h1>
+              <Directions
+                from={homeFrom}
+                to={homeTo}
+                setFrom={setHomeFrom}
+                setTo={setHomeTo}
+                when={homeWhen}
+                setWhen={setHomeWhen}
+                error={tripError}
+                autoFocusFrom
+                onSubmit={() => trip(homeFrom, homeTo, homeWhen, null)}
+                onBack={goHome}
+              />
+            </div>
+          </aside>
         ) : view.name === "loading" ? (
           <Loading subject={view.subject} />
         ) : view.name === "place" ? (

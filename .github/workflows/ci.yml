@@ -1,0 +1,42 @@
+name: CI
+
+# Runs every package's checks on pull requests, so a PR shows whether it works with the rest
+# of the repo before it merges. All offline: no API keys needed (hazards/ replays recorded data).
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Routing server (server/)
+        run: |
+          npm ci
+          npm test
+
+      - name: Hazard check (hazards/)
+        run: |
+          npm ci --prefix hazards
+          npm run typecheck --prefix hazards
+          npm test --prefix hazards
+
+      - name: Translate function (functions/)
+        run: |
+          npm ci --prefix functions
+          npm test --prefix functions
+
+      - name: Front end (frontend/)
+        run: |
+          npm ci --prefix frontend
+          npm run typecheck --prefix frontend
+          npm run build:static --prefix frontend

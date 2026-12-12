@@ -1,0 +1,7 @@
+{
+  "trip_id": "sd-coast",
+  "depart_at": "2026-12-13T10:00:00-08:00",
+  "origin": { "name": "San Diego State University", "lat": 32.7757, "lon": -117.0719 },
+  "stops": [{ "name": "La Jolla Shores", "lat": 32.8575, "lon": -117.2575 }],
+  "path": []
+}

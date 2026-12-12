@@ -162,7 +162,7 @@ export function mockTrip(req: TripRequest): Result<TripResponse> {
     if (err && !err.ok) return { ...err, body: { ...err.body, message: `${field}: ${err.body.message}` } };
   }
   const lang = req.lang;
-  const radius = req.nearby_radius_miles ?? 15;
+  const radius = req.nearby_radius_miles ?? 10;
   const near = radius >= 8 ? [fireWatch(lang, "near_route", { distance: 8 })] : [];
   return {
     ok: true,

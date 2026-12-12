@@ -1,0 +1,7 @@
+{
+  "trip_id": "ventura-beach",
+  "depart_at": "2026-12-12T18:00:00-08:00",
+  "origin": { "name": "Thousand Oaks", "lat": 34.1706, "lon": -118.8376 },
+  "stops": [{ "name": "Ventura Pier", "lat": 34.2746, "lon": -119.2905 }],
+  "path": []
+}

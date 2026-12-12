@@ -23,7 +23,12 @@ Developers: @fireup924, @rivacoit, @fringe-create, @wildblue-ai (area owners to 
 > **In an emergency, call 911 and follow instructions from local officials.** This site supplements, and never replaces, official alerts.
 
 ## Getting started
-The app skeleton lands in milestone M0. Until then, contribute to the plan through PRs against `docs/`.
+- `frontend/`: the Next.js site (static demo with sample data on the test sites). `npm run dev --prefix frontend`
+- `server/`: routing API (`npm start`); with the hazard check, `npm install --prefix hazards && npm run start:trip` adds `POST /trip`
+- `hazards/`: route hazard check for Southern California (see `hazards/INTEGRATION.md`)
+- `functions/`: translate Cloud Function (not deployed yet)
+
+Every PR runs all packages' tests in CI (`.github/workflows/ci.yml`).
 
 ## Test site
 https://ready4any.web.app and https://wpwt.web.app (sites `ready4any` and `wpwt` in Firebase project `ncweblink`, see `firebase.json`) serve the front-end prototype from `frontend/` as a static demo with sample data: `npm run build:static --prefix frontend` exports it to `frontend/out/`, with the mock backend running in the browser. The earlier NWS placeholder page is still in `public/` but is no longer deployed.
@@ -49,6 +54,13 @@ Run the function tests: `npm ci --prefix functions && npm test --prefix function
 3. Give the service account in `FIREBASE_SERVICE_ACCOUNT` these roles so the deploy workflow can ship functions: Cloud Functions Admin, Cloud Run Admin, Service Account User, Cloud Build Editor, Artifact Registry Admin, Firebase Rules Admin and Service Usage Consumer.
 4. Give the functions runtime service account (`<project-number>-compute@developer.gserviceaccount.com` by default) the **Cloud Translation API User** role.
 5. Optional: add a Firestore TTL policy on `translations.expireAt` so cached strings older than 90 days are deleted.
+
+## Hazard check keys (live trip check on the deployed site)
+The trip check runs in Cloud Function `trip` (functions/index.js, code from hazards/). Keys live in Google Secret Manager, never in the repo or the browser. One time, in Firebase project ncweblink:
+1. Upgrade to the Blaze plan (Firebase console > Usage and billing).
+2. In Google Cloud console > Security > Secret Manager (project ncweblink), create three secrets, named exactly `TAVILY_API_KEY`, `ANTHROPIC_API_KEY`, `ORS_API_KEY`, each with the key as its value. Or run `firebase functions:secrets:set TAVILY_API_KEY --project ncweblink` (and the same for the other two).
+3. Give the deploy service account (FIREBASE_SERVICE_ACCOUNT) these roles in IAM: Cloud Functions Admin, Cloud Run Admin, Secret Manager Admin, Service Account User, Artifact Registry Administrator, Cloud Build Editor, Service Usage Consumer.
+4. Re-run the "Deploy to Firebase Hosting" workflow. It deploys the function, and the site switches from sample data to live checks.
 
 ## License
 To be decided (MIT suggested for code, CC BY 4.0 for curated content).

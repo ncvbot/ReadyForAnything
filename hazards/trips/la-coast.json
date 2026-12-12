@@ -1,0 +1,7 @@
+{
+  "trip_id": "la-coast",
+  "depart_at": "2026-12-12T14:00:00-08:00",
+  "origin": { "name": "Pasadena", "lat": 34.1478, "lon": -118.1445 },
+  "stops": [{ "name": "Santa Monica Pier", "lat": 34.0094, "lon": -118.4973 }],
+  "path": []
+}

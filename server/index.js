@@ -13,6 +13,10 @@
 //                          -> { trip: <check route: trip details JSON>,
 //                               map_route: <map route: from, to, route, as in the front end's contract>,
 //                               start: { name, lat, lon } }
+//   POST /trip, /api/trip  the front end's TripRequest -> routing -> hazard check (hazards/)
+//                          -> TripResponse (frontend/src/lib/contract.ts). Point the front
+//                          end's BACKEND_URL here. Needs `npm run start:trip` (tsx) and
+//                          `npm install --prefix hazards`; add ?fast=1 for official sources only.
 //
 // Keys stay on the server: the browser only ever talks to this server, which
 // calls the address lookup and routing services itself.
@@ -125,11 +129,47 @@ async function handleRoute(req, res) {
   }
 }
 
+// The hazard check is TypeScript (hazards/), so it only loads when the server runs under tsx
+// (`npm run start:trip`). Loaded on first use so `npm start` keeps working without it.
+let tripHandler;
+async function loadTripHandler() {
+  tripHandler ??= import('../hazards/examples/trip-handler.mjs').then((m) => m.handleTrip);
+  return tripHandler;
+}
+
+async function handleTripRequest(req, res, fast) {
+  let handleTrip;
+  try {
+    handleTrip = await loadTripHandler();
+  } catch (error) {
+    tripHandler = undefined;
+    console.error(`Hazard check unavailable: ${error.message}`);
+    return sendJson(res, 503, {
+      error: 'upstream_unavailable',
+      message: 'The hazard check is not running. Run "npm install --prefix hazards", then start with "npm run start:trip".',
+    });
+  }
+  try {
+    const body = await readJsonBody(req);
+    const route = (request, options) => inTurn(() => createRouteFromRequest(request, options));
+    const { status, body: out } = await handleTrip(body, { fast, route });
+    sendJson(res, status, out);
+  } catch (error) {
+    if (error instanceof UserInputError) return sendJson(res, 400, { error: error.code, message: error.message });
+    console.error(`Trip request failed: ${error.message}`);
+    sendJson(res, 502, { error: 'upstream_unavailable', message: "We couldn't check this trip right now. Please try again in a minute." });
+  }
+}
+
 const server = http.createServer(async (req, res) => {
-  const path = new URL(req.url, 'http://localhost').pathname;
+  const url = new URL(req.url, 'http://localhost');
+  const path = url.pathname;
 
   if (req.method === 'POST' && path === '/api/route') {
     return handleRoute(req, res);
+  }
+  if (req.method === 'POST' && (path === '/trip' || path === '/api/trip')) {
+    return handleTripRequest(req, res, url.searchParams.get('fast') === '1');
   }
 
   const entry = req.method === 'GET' ? STATIC_FILES[path] : undefined;

@@ -1,0 +1,7 @@
+{
+  "trip_id": "la-palm-springs",
+  "depart_at": "2026-12-13T10:00:00-08:00",
+  "origin": { "name": "Downtown Los Angeles", "lat": 34.0522, "lon": -118.2437 },
+  "stops": [{ "name": "Palm Springs", "lat": 33.8303, "lon": -116.5453 }],
+  "path": []
+}

@@ -33,10 +33,6 @@ jobs:
           npm ci --prefix functions
           npm test --prefix functions
 
-      - name: Build front end (static demo)
-        run: |
-          npm ci --prefix frontend
-          npm run build:static --prefix frontend
 
       - name: Write service account key
         env:
@@ -53,6 +49,23 @@ jobs:
           KEY_PROJECT=$(jq -r .project_id "$RUNNER_TEMP/sa.json")
           echo "::notice::Key project: $KEY_PROJECT, target project: $PROJECT_ID"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Deploy trip hazard check (Cloud Function)
+        # Needs the Blaze plan and secrets TAVILY_API_KEY, ANTHROPIC_API_KEY, ORS_API_KEY in Secret Manager
+        # (README "Hazard check keys"). Until then this step fails softly and the site keeps the sample data.
+        continue-on-error: true
+        run: |
+          npm run build:trip --prefix functions
+          npx --yes firebase-tools@latest deploy --only functions:trip --project "$PROJECT_ID" --non-interactive --force
+
+      - name: Build front end
+        run: |
+          URL="https://us-central1-$PROJECT_ID.cloudfunctions.net/trip"
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://wpwt.web.app' -H 'Access-Control-Request-Method: POST' "$URL" || true)
+          if [ "$CODE" = "204" ]; then echo "::notice::Live trip check at $URL"; export NEXT_PUBLIC_TRIP_API_URL="$URL";
+          else echo "::warning::Trip function not reachable ($CODE): building with sample trip data"; fi
+          npm ci --prefix frontend
+          npm run build:static --prefix frontend
 
       - name: Create Hosting sites if missing
         run: |

@@ -1,0 +1,27 @@
+{
+  "name": "hazards",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Route hazard check: weather.gov alerts, NOAA tides and Tavily local search for a trip",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "check": "tsx src/check.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "fixtures:reports": "tsx scripts/make-reports-fixture.ts",
+    "monitor": "tsx src/monitor-cli.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@tavily/core": "1.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}
