@@ -5,7 +5,9 @@
 //   GET  /vendor/maplibre/<file>   the pinned MapLibre files from node_modules
 //   POST /api/route        a trip request (trip_request_format.txt):
 //                            { start: {name, lat?, lon?}, end: {...}, depart_at, trip_id? }
-//                          -> { trip: <trip details JSON>, start: { name, lat, lon } }
+//                          -> { trip: <check route: trip details JSON>,
+//                               map_route: <map route: GeoJSON line + labels>,
+//                               start: { name, lat, lon } }
 //
 // Keys stay on the server: the browser only ever talks to this server, which
 // calls the address lookup and routing services itself.
@@ -91,12 +93,15 @@ async function handleRoute(req, res) {
     const body = await readJsonBody(req);
     // The body is a trip request (trip_request_format.txt); it is checked
     // inside createRouteFromRequest before any outside service is called.
-    const { trip, start } = await inTurn(() =>
+    const { trip, mapRoute, start } = await inTurn(() =>
       createRouteFromRequest(body, { apiKey: process.env.ORS_API_KEY })
     );
-    // `trip` is exactly the team's trip details format. `start` is extra, for
-    // the page only: the place the start text was matched to.
-    sendJson(res, 200, { trip, start });
+    // Two routes come back from one request:
+    //   trip       the check route: the team's trip details format, with a
+    //              path point about every 1.5 km (for the hazard check)
+    //   map_route  the full line as GeoJSON, longitude first (for the map)
+    // `start` is the place the start text was matched to.
+    sendJson(res, 200, { trip, map_route: mapRoute, start });
   } catch (error) {
     if (error instanceof UserInputError) {
       sendJson(res, 400, { error: error.message });

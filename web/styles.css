@@ -138,6 +138,8 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .roads .time { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
 .roads .unnamed { color: var(--muted); font-style: italic; }
 
+.downloads { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
 .disclaimer { font-size: 0.875rem; color: var(--muted); margin: 16px 0 12px; }
 
 /* Start and destination pins. */

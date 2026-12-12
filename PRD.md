@@ -12,10 +12,12 @@
 This workstream covers **routing and mapping only**:
 
 1. Take a starting point, a destination and a departure time.
-2. Produce the route in the team's trip details format
-   (`trip_details_format.txt`; live sample in
-   `docs/sample_trip_irvine_laguna.json`).
-3. Show the route on a map, possibly with hazard icons along it.
+2. Produce two outputs from that route (section 8.6):
+   - a **check route** in the team's trip details format
+     (`trip_details_format.txt`), with a point about every 1.5 km, for the
+     hazard check;
+   - a **map route**, the full line as GeoJSON, for drawing.
+3. Show the map route on a map, possibly with hazard icons along it.
 
 The search for disasters and issues along the route (Tavily) is built
 separately by a teammate, using the route output as its input. The sections
@@ -237,6 +239,44 @@ brief only, not on the map.
 /tests         tests for the brief builder and routing
 ```
 
+### 8.6 Route outputs: check route and map route
+
+One route request produces two JSON outputs. They come from the same route, so
+they always agree. Field-by-field detail and samples are in
+`docs/route-map.md`.
+
+| | Check route | Map route |
+|---|---|---|
+| Purpose | Input to the hazard check: where the traveller is, when, and on which road | Drawing the route on the map |
+| Points | The first point of the route, then one each time 1.5 kilometers has been driven, and always the last point | Every point on the route line |
+| Each point | `lat`, `lon`, `eta` (ISO 8601 with offset), `road` | Position only |
+| Format | Trip details (`trip_details_format.txt`): `trip_id`, `depart_at`, `stops`, `path` | `from_label`, `to_label`, and `line`: a GeoJSON Feature holding a LineString |
+| Coordinate order | Named fields, `lat` and `lon` | **Longitude first**: each pair is `[longitude, latitude]`, as GeoJSON requires |
+| Sample drive (Irvine Spectrum Center to Main Beach, 16 kilometers) | 12 points | 428 points |
+
+Requirements:
+
+1. **Check route spacing is 1.5 kilometers.** The hazard check looks up a
+   weather zone for every point, and its handoff notes ask for a point every 1
+   to 2 kilometers. Points at turns only were considered and rejected: a long
+   stretch with no turn (CA 133 runs 13.6 kilometers through Laguna Canyon as
+   one stretch) would have no points along it.
+2. **Times are worked out on the full line, then the path is thinned**, so
+   thinning never changes an `eta` or the arrival time.
+3. **The map route is GeoJSON** because MapLibre and Leaflet both draw it as
+   it is, with no conversion step, and the front-end PRD already uses GeoJSON
+   for advisory areas. (The front-end PRD's data contract names an encoded
+   line for the route; it allows field changes that keep the meaning.)
+4. **Longitude first is documented wherever the map route is described.** Pins
+   are placed from named `lat` / `lon` positions, never by picking a pair out
+   of the GeoJSON line.
+5. **Each output can be saved as its own file** (`--out` and `--map-out` on
+   the command; two download buttons on the test page). `POST /api/route`
+   returns both in one response, as `trip` and `map_route`.
+
+Known limit: a road shorter than the spacing can fall between two check points
+and not appear in the check route.
+
 ## 9. Acceptance criteria
 
 1. Entering a valid postal code returns a brief, or a clear "nothing found"
@@ -313,3 +353,7 @@ Stop after any step and there is still something to show.
    now created at `account.heigit.org`.
 4. **Map.** Added hazard icons along the route as a possible requirement
    (section 6.2).
+5. **Two route outputs (decided December 12, 2026).** Added section 8.6: a
+   check route with a point every 1.5 kilometers for the hazard check, and a
+   map route as a GeoJSON line (longitude first) for drawing. Before this, one
+   output carried every point of the line for both uses.

@@ -23,9 +23,12 @@ const locationButton = document.getElementById('use-location');
 const statusLine = document.getElementById('status');
 const resultBox = document.getElementById('result');
 const downloadButton = document.getElementById('download');
+const downloadMapButton = document.getElementById('download-map');
 const fileInput = document.getElementById('request-file');
 
-let currentTrip = null; // the last trip shown, kept only for the download button
+// The last result shown, kept only for the two download buttons.
+let currentTrip = null;     // check route: trip details, a point about every 1.5 km
+let currentMapRoute = null; // map route: the full line as GeoJSON
 let markers = [];       // start and destination pins currently on the map
 
 // ---------------------------------------------------------------------------
@@ -44,11 +47,12 @@ map.addControl(new maplibregl.NavigationControl(), 'top-right');
 const mapReady = new Promise((resolve) => map.on('load', resolve));
 
 // Draws the route line and the two pins, then zooms to fit them.
-async function drawTrip(trip, start) {
+// The line comes from the map route, which is already GeoJSON and goes to
+// MapLibre untouched. (The check route's path is too sparse to draw.)
+async function drawTrip(trip, mapRoute) {
   await mapReady;
-  // MapLibre and GeoJSON want longitude first.
-  const line = trip.path.map((p) => [p.lon, p.lat]);
-  const data = { type: 'Feature', geometry: { type: 'LineString', coordinates: line }, properties: {} };
+  const data = mapRoute.line;
+  const line = data.geometry.coordinates; // [longitude, latitude] pairs
 
   const source = map.getSource('route');
   if (source) {
@@ -71,7 +75,7 @@ async function drawTrip(trip, start) {
   markers.forEach((m) => m.remove());
   const stop = trip.stops[0];
   markers = [
-    addPin(line[0], 'start', `Start: ${start.name}`),
+    addPin(line[0], 'start', `Start: ${mapRoute.from_label}`),
     addPin([stop.lon, stop.lat], 'end', stop.name),
   ];
 
@@ -135,10 +139,13 @@ function metersBetween(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-// The trip format has no total distance, so add up the path.
-function formatDistance(path) {
+// Neither output carries a total distance, so add it up along the map
+// route's full line ([longitude, latitude] pairs).
+function formatDistance(line) {
   let meters = 0;
-  for (let i = 1; i < path.length; i++) meters += metersBetween(path[i - 1], path[i]);
+  for (let i = 1; i < line.length; i++) {
+    meters += metersBetween({ lon: line[i - 1][0], lat: line[i - 1][1] }, { lon: line[i][0], lat: line[i][1] });
+  }
   const miles = meters / 1609.344;
   return `${miles < 10 ? miles.toFixed(1) : Math.round(miles)} mi`;
 }
@@ -147,8 +154,9 @@ function formatDistance(path) {
 // Showing the result
 // ---------------------------------------------------------------------------
 
-// Collapses the path into one entry per stretch of road, with the time the
-// traveller reaches it.
+// Collapses the check route's path into one entry per stretch of road, with
+// the time of the first check point on it. With a point about every 1.5 km, a
+// road shorter than that may not appear.
 function roadStretches(path) {
   const stretches = [];
   for (const point of path) {
@@ -158,14 +166,14 @@ function roadStretches(path) {
   return stretches;
 }
 
-function showSummary(trip, start) {
+function showSummary(trip, mapRoute) {
   const stop = trip.stops[0];
   const seconds = (Date.parse(stop.arrive_at) - Date.parse(trip.depart_at)) / 1000;
   document.getElementById('arrive').textContent = clockTime(stop.arrive_at);
   document.getElementById('duration').textContent = formatDuration(seconds);
-  document.getElementById('distance').textContent = formatDistance(trip.path);
+  document.getElementById('distance').textContent = formatDistance(mapRoute.line.geometry.coordinates);
   // Show what each typed place was matched to, so a wrong match is easy to spot.
-  document.getElementById('start-name').textContent = start.name;
+  document.getElementById('start-name').textContent = mapRoute.from_label;
   document.getElementById('destination-name').textContent = stop.name;
 
   const list = document.getElementById('roads');
@@ -219,9 +227,10 @@ async function showRouteFor(request) {
     if (!response.ok) throw new Error(body.error || 'Could not get a route.');
 
     currentTrip = body.trip;
-    showSummary(body.trip, body.start);
+    currentMapRoute = body.map_route;
+    showSummary(body.trip, body.map_route);
     setStatus('');
-    await drawTrip(body.trip, body.start);
+    await drawTrip(body.trip, body.map_route);
   } catch (error) {
     resultBox.hidden = true;
     setStatus(error.message, true);
@@ -284,13 +293,20 @@ locationButton.addEventListener('click', () => {
   );
 });
 
-// Saves the trip exactly as the server returned it (the team's format).
-downloadButton.addEventListener('click', () => {
-  if (!currentTrip) return;
-  const blob = new Blob([JSON.stringify(currentTrip, null, 2)], { type: 'application/json' });
+// Saves an object as a JSON file.
+function downloadJson(data, fileName) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `${currentTrip.trip_id}.json`;
+  link.download = fileName;
   link.click();
   URL.revokeObjectURL(link.href);
+}
+
+// Both files are saved exactly as the server returned them.
+downloadButton.addEventListener('click', () => {
+  if (currentTrip) downloadJson(currentTrip, `${currentTrip.trip_id}-check-route.json`);
+});
+downloadMapButton.addEventListener('click', () => {
+  if (currentMapRoute && currentTrip) downloadJson(currentMapRoute, `${currentTrip.trip_id}-map-route.json`);
 });

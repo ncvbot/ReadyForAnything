@@ -37,6 +37,11 @@ export const MODES = {
 
 export const PROVIDERS = ['valhalla', 'ors'];
 
+// How far apart the points of the check route are. The hazard check looks up
+// a weather zone for every point, so it asks for one about every 1-2 km
+// rather than every point on the route line.
+export const DEFAULT_SPACING_METERS = 1500;
+
 // Thrown when the problem is something the person entering the trip can fix
 // (an address that cannot be found, a malformed time). The web server shows
 // these messages to the user; other errors are reported as a service problem.
@@ -206,18 +211,27 @@ const NORMALIZERS = { ors: normalizeOrs, valhalla: normalizeValhalla };
 // Shaping the output
 // ---------------------------------------------------------------------------
 
-// Builds the trip details object from a route in the common shape.
+// Two outputs are built from one route:
 //
-//   route        { coords, steps } from one of the normalize functions
-//   tripId       string to put in trip_id
-//   departAt     ISO 8601 string with offset; written back unchanged
-//   destination  { name, lat, lon } for the single stop
-//   leaveAt      optional ISO string for when the traveller leaves the stop
+//   check route  (buildTripDetails) the team's trip details format, with a
+//                path point about every 1.5 km, each with a time and a road.
+//                Read by the hazard check.
+//   map route    (buildMapRoute) the full route line as GeoJSON, for drawing.
+//                Read by the front end's map.
+
+// Builds the check route (trip details) from a route in the common shape.
+//
+//   route          { coords, steps } from one of the normalize functions
+//   tripId         string to put in trip_id
+//   departAt       ISO 8601 string with offset; written back unchanged
+//   destination    { name, lat, lon } for the single stop
+//   leaveAt        optional ISO string for when the traveller leaves the stop
+//   spacingMeters  keep a path point about this often; 0 keeps every point
 //
 // Routing services give a duration per step (a stretch along one road), not
 // per point. A point's eta is therefore an estimate: the step's time is shared
 // out between its points in proportion to distance travelled along the step.
-export function buildTripDetails({ route, tripId, departAt, destination, leaveAt = null }) {
+export function buildTripDetails({ route, tripId, departAt, destination, leaveAt = null, spacingMeters = DEFAULT_SPACING_METERS }) {
   const { coords, steps } = route;
   const offsetMinutes = parseOffsetMinutes(departAt);
   const departMs = Date.parse(departAt);
@@ -261,12 +275,26 @@ export function buildTripDetails({ route, tripId, departAt, destination, leaveAt
     throw new Error(`Routing steps do not cover route point ${uncovered}.`);
   }
 
-  const path = coords.map(([lon, lat], i) => ({
-    lat,
-    lon,
-    eta: formatWithOffset(departMs + etaSeconds[i] * 1000, offsetMinutes),
-    road: roads[i],
-  }));
+  // Times and roads are worked out for every point on the line first; then
+  // the path is thinned. Kept: the first point, a point each time
+  // `spacingMeters` has been covered since the last kept point, and always
+  // the last point (the destination end).
+  const path = [];
+  let travelled = 0; // metres along the route so far
+  let nextMark = 0;  // distance at which the next point is kept
+  coords.forEach(([lon, lat], i) => {
+    if (i > 0) travelled += haversineMeters(coords[i - 1], coords[i]);
+    const isLast = i === coords.length - 1;
+    if (travelled >= nextMark || isLast) {
+      path.push({
+        lat,
+        lon,
+        eta: formatWithOffset(departMs + etaSeconds[i] * 1000, offsetMinutes),
+        road: roads[i],
+      });
+      nextMark = travelled + spacingMeters;
+    }
+  });
 
   return {
     trip_id: tripId,
@@ -281,6 +309,27 @@ export function buildTripDetails({ route, tripId, departAt, destination, leaveAt
       },
     ],
     path,
+  };
+}
+
+// Builds the map route: every point of the route line as a GeoJSON
+// LineString (wrapped in a Feature, the form map libraries take directly),
+// plus the labels for the start and end pins.
+//
+// GeoJSON coordinates are [longitude, latitude]: LONGITUDE FIRST, the
+// opposite of the named lat / lon fields in the check route.
+export function buildMapRoute({ route, origin, destination }) {
+  return {
+    from_label: origin.name,
+    to_label: destination.name,
+    line: {
+      type: 'Feature',
+      properties: {},
+      geometry: {
+        type: 'LineString',
+        coordinates: route.coords.map(([lon, lat]) => [lon, lat]),
+      },
+    },
   };
 }
 
@@ -369,8 +418,9 @@ export async function fetchDirections(start, end, { provider = 'valhalla', mode 
 
 // The one call the rest of the app needs: start and destination in, trip
 // details out. `from` and `to` are address text or "lat,lon".
-// Also returns the provider's raw response (so a caller can save it as a test
-// fixture) and the resolved starting place.
+// Returns the check route (`trip`), the map route (`mapRoute`), the provider's
+// raw response (so a caller can save it as a test fixture) and the resolved
+// starting place.
 export async function createRoute({
   from,
   to,
@@ -379,6 +429,7 @@ export async function createRoute({
   tripId = `trip-${Date.now()}`,
   mode = 'driving',
   provider = 'valhalla',
+  spacingMeters = DEFAULT_SPACING_METERS,
   apiKey,
   fetchImpl = fetch,
 }) {
@@ -392,10 +443,12 @@ export async function createRoute({
   const start = await resolvePlace(from, { apiKey, fetchImpl });
   const destination = await resolvePlace(to, { apiKey, fetchImpl });
   const raw = await fetchDirections(start, destination, { provider, mode, apiKey, fetchImpl });
-  const trip = buildTripDetails({ route: normalize(raw), tripId, departAt, destination, leaveAt });
+  const route = normalize(raw);
+  const trip = buildTripDetails({ route, tripId, departAt, destination, leaveAt, spacingMeters });
+  const mapRoute = buildMapRoute({ route, origin: start, destination });
   // `start` is returned beside the trip (the team format has no field for it)
   // so the page can show which place the start text was matched to.
-  return { trip, raw, start };
+  return { trip, mapRoute, raw, start };
 }
 
 // ---------------------------------------------------------------------------
@@ -467,8 +520,8 @@ export function parseTripRequest(request) {
 }
 
 // Start, end and start time in (as a trip request), trip details out.
-// Returns the same three things as createRoute.
-export async function createRouteFromRequest(request, { provider = 'valhalla', apiKey, fetchImpl = fetch } = {}) {
+// Returns the same four things as createRoute.
+export async function createRouteFromRequest(request, { provider = 'valhalla', spacingMeters = DEFAULT_SPACING_METERS, apiKey, fetchImpl = fetch } = {}) {
   const { tripId = `trip-${Date.now()}`, departAt, start: startIn, end: endIn } = parseTripRequest(request);
   const normalize = NORMALIZERS[provider];
   if (!normalize) {
@@ -482,8 +535,10 @@ export async function createRouteFromRequest(request, { provider = 'valhalla', a
   const destination = await resolve(endIn);
 
   const raw = await fetchDirections(start, destination, { provider, mode: 'driving', apiKey, fetchImpl });
-  const trip = buildTripDetails({ route: normalize(raw), tripId, departAt, destination });
-  return { trip, raw, start };
+  const route = normalize(raw);
+  const trip = buildTripDetails({ route, tripId, departAt, destination, spacingMeters });
+  const mapRoute = buildMapRoute({ route, origin: start, destination });
+  return { trip, mapRoute, raw, start };
 }
 
 // ---------------------------------------------------------------------------

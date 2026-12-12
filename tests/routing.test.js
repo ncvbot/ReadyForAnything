@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  buildMapRoute,
   buildTripDetails,
   createRoute,
   createRouteFromRequest,
@@ -133,8 +134,8 @@ test('buildTripDetails produces the team format with the same keys as the sample
   ]);
 });
 
-test('path has one entry per route point, with interpolated times and road names', () => {
-  const trip = buildTripDetails({ route: sampleRoute(), tripId: 't', departAt: DEPART, destination });
+test('with spacing 0 the path has one entry per route point, with interpolated times and road names', () => {
+  const trip = buildTripDetails({ route: sampleRoute(), tripId: 't', departAt: DEPART, destination, spacingMeters: 0 });
 
   assert.deepEqual(trip.path, [
     // Starts at the departure time.
@@ -157,6 +158,49 @@ test('buildTripDetails rejects steps that point outside the route line or leave 
   const gap = sampleRoute();
   gap.steps = [gap.steps[0]]; // point 3 is no longer covered
   assert.throws(() => buildTripDetails({ route: gap, tripId: 't', departAt: DEPART, destination }), /do not cover route point 3/);
+});
+
+// --- The two outputs: check route (thinned) and map route (full line) --------
+
+// A straight road going north with a point every 0.001 degrees of latitude
+// (about 111 metres), 101 points and 11.1 km in all, driven in 1,000 seconds.
+function longStraightRoute() {
+  const coords = Array.from({ length: 101 }, (_, i) => [-117.7, 33.5 + i * 0.001]);
+  return { coords, steps: [{ first: 0, last: 100, duration: 1000, road: 'Long Road' }] };
+}
+
+test('check route keeps the first point, one about every 1.5 km, and the last', () => {
+  const trip = buildTripDetails({ route: longStraightRoute(), tripId: 't', departAt: DEPART, destination });
+
+  // 11.1 km at 1.5 km spacing: points at 0, 1.56, 3.11, ... 10.9 km, plus the end.
+  assert.equal(trip.path.length, 9);
+  assert.deepEqual([trip.path[0].lat, trip.path.at(-1).lat], [33.5, 33.6]);
+  // 1.5 km needs 14 steps of 111 m (13 steps is 1,446 m, just short).
+  assert.equal(trip.path[1].lat, 33.514);
+  // Each kept point still carries its own time and road. Point 14 of 100 is
+  // 14% of the way along a 1,000-second step: 140 seconds after 07:15:00.
+  assert.equal(trip.path[1].eta, '2026-11-26T07:17:20-08:00');
+  assert.equal(trip.path[1].road, 'Long Road');
+  // The stop still arrives when the full route ends.
+  assert.equal(trip.stops[0].arrive_at, '2026-11-26T07:31:40-08:00');
+});
+
+test('map route is the full line as GeoJSON, longitude first, with both labels', () => {
+  const route = sampleRoute();
+  const mapRoute = buildMapRoute({ route, origin: { name: 'Start place', lat: 33.65, lon: -117.74 }, destination });
+
+  assert.deepEqual(Object.keys(mapRoute), ['from_label', 'to_label', 'line']);
+  assert.equal(mapRoute.from_label, 'Start place');
+  assert.equal(mapRoute.to_label, 'Main Beach, Laguna Beach');
+  assert.equal(mapRoute.line.type, 'Feature');
+  assert.equal(mapRoute.line.geometry.type, 'LineString');
+  // Every point of the line, each as [longitude, latitude].
+  assert.deepEqual(mapRoute.line.geometry.coordinates, [
+    [-117.74, 33.65],
+    [-117.74, 33.64],
+    [-117.74, 33.63],
+    [-117.75, 33.63],
+  ]);
 });
 
 // --- Converting provider responses -----------------------------------------
@@ -203,7 +247,7 @@ function assertSoundTrip(trip, expectedPoints) {
 test('recorded Valhalla response: sound trip with freeway and state route names', () => {
   const raw = readFixture(VALHALLA_FIXTURE);
   const route = normalizeValhalla(raw);
-  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination });
+  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination, spacingMeters: 0 });
 
   assertSoundTrip(trip, route.coords.length);
   // Arrival = departure + the service's own total time (within a second of rounding).
@@ -218,10 +262,35 @@ test('recorded Valhalla response: sound trip with freeway and state route names'
   assert.ok(unnamed / trip.path.length < 0.05, `${unnamed} of ${trip.path.length} points unnamed`);
 });
 
+test('recorded Valhalla response: default check route is about 1.5 km apart, map route keeps every point', () => {
+  const route = normalizeValhalla(readFixture(VALHALLA_FIXTURE));
+  const origin = { name: 'Irvine Spectrum', lat: 33.656466, lon: -117.749109 };
+  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination });
+  const mapRoute = buildMapRoute({ route, origin, destination });
+
+  // A 16.2 km drive: about a dozen check points instead of several hundred.
+  assert.ok(trip.path.length >= 10 && trip.path.length <= 14, `${trip.path.length} check points`);
+  assertSoundTrip(trip, trip.path.length);
+  // Neighbouring check points are at least 1.5 km apart in a straight line
+  // only where the road is straight, so test the other side: never more than
+  // 2 km apart (1.5 km plus the longest gap between two points on the line).
+  for (let i = 1; i < trip.path.length; i++) {
+    const a = trip.path[i - 1];
+    const b = trip.path[i];
+    const km = Math.hypot((b.lat - a.lat) * 111.2, (b.lon - a.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180));
+    assert.ok(km <= 2, `points ${i - 1} and ${i} are ${km.toFixed(2)} km apart`);
+  }
+  // The check route's ends are the map route's ends.
+  const line = mapRoute.line.geometry.coordinates;
+  assert.equal(line.length, route.coords.length);
+  assert.deepEqual([trip.path[0].lon, trip.path[0].lat], line[0]);
+  assert.deepEqual([trip.path.at(-1).lon, trip.path.at(-1).lat], line.at(-1));
+});
+
 test('recorded openrouteservice response: sound trip, but most points unnamed', () => {
   const raw = readFixture(ORS_FIXTURE);
   const route = normalizeOrs(raw);
-  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination });
+  const trip = buildTripDetails({ route, tripId: 't', departAt: DEPART, destination, spacingMeters: 0 });
 
   assertSoundTrip(trip, route.coords.length);
   const tookSeconds = (Date.parse(trip.stops[0].arrive_at) - Date.parse(DEPART)) / 1000;
@@ -305,7 +374,8 @@ test('createRoute with provider "ors" sends longitude first and the key in the h
   assert.deepEqual(JSON.parse(directions.options.body), {
     coordinates: [[-117.74, 33.65], [-117.75, 33.63]],
   });
-  assert.equal(trip.path.length, 4);
+  // Four sample points 1.1 km apart: thinning keeps the first, third and last.
+  assert.equal(trip.path.length, 3);
 });
 
 test('createRoute reports bad inputs and failed requests clearly', async () => {
@@ -369,7 +439,7 @@ test('parseTripRequest says which field is wrong', () => {
 
 test('createRouteFromRequest looks up a name-only place and uses given coordinates as they are', async () => {
   const calls = [];
-  const { trip, start } = await createRouteFromRequest(readFixture(SAMPLE_REQUEST), {
+  const { trip, mapRoute, start } = await createRouteFromRequest(readFixture(SAMPLE_REQUEST), {
     apiKey: 'test-key',
     fetchImpl: fakeFetch(calls, readFixture(VALHALLA_FIXTURE)),
   });
@@ -392,6 +462,10 @@ test('createRouteFromRequest looks up a name-only place and uses given coordinat
     { name: 'Main Beach, Laguna Beach, CA', lat: 33.5427, lon: -117.7854 }
   );
   assert.equal(trip.stops[0].leave_at, null);
+  // The map route carries the looked-up start label and the given end name.
+  assert.equal(mapRoute.from_label, 'Irvine, CA, USA');
+  assert.equal(mapRoute.to_label, 'Main Beach, Laguna Beach, CA');
+  assert.ok(mapRoute.line.geometry.coordinates.length > trip.path.length);
 });
 
 test('createRouteFromRequest needs no key when both places have coordinates', async () => {

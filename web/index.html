@@ -55,14 +55,17 @@
           <div><dt>To</dt><dd id="destination-name"></dd></div>
         </dl>
 
-        <h2>Roads on this route</h2>
+        <h2>Roads at the check points</h2>
         <ol id="roads" class="roads"></ol>
 
         <p class="disclaimer">
           This route does not account for closures or live road conditions.
           Times assume free-flowing traffic.
         </p>
-        <button type="button" id="download" class="secondary">Download trip details (JSON)</button>
+        <div class="downloads">
+          <button type="button" id="download" class="secondary">Download check route (JSON)</button>
+          <button type="button" id="download-map" class="secondary">Download map route (GeoJSON)</button>
+        </div>
       </div>
     </section>
 

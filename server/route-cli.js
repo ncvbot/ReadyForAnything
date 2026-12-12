@@ -9,7 +9,8 @@
 //
 //   npm run route -- --input docs/sample_trip_request.json --out trip.json
 //
-// Prints the trip details JSON to standard output, or writes it to --out.
+// Prints the check route (trip details JSON) to standard output, or writes it
+// to --out. --map-out also writes the map route (GeoJSON line) to a file.
 // The address lookup key is read from the ORS_API_KEY environment variable
 // (loaded from the env file in the project root); it is never printed.
 
@@ -32,6 +33,8 @@ const { values } = parseArgs({
     mode: { type: 'string', default: 'driving' },
     provider: { type: 'string', default: 'valhalla' },
     out: { type: 'string' },
+    'map-out': { type: 'string' },
+    spacing: { type: 'string' },
     'save-raw': { type: 'string' },
     help: { type: 'boolean', default: false },
   },
@@ -50,16 +53,26 @@ Options:
   --trip-id <id>      Value for trip_id (default: generated)
   --mode <mode>       ${Object.keys(MODES).join(' | ')} (default: driving)
   --provider <name>   ${PROVIDERS.join(' | ')} (default: valhalla; it names freeways, ors mostly does not)
-  --out <file>        Write the trip JSON to a new file instead of printing it
+  --out <file>        Write the check route (trip details JSON) to a new file instead of printing it
+  --map-out <file>    Also write the map route (full line as GeoJSON, longitude first) to a new file
+  --spacing <metres>  Distance between check route points (default: 1500; 0 keeps every point)
   --save-raw <file>   Also write the provider's untouched response to a new file
                       (for test fixtures; it contains the route's coordinates)`);
   process.exit(values.help ? 0 : 1);
 }
 
+// --spacing must be a number of metres, zero or more.
+const spacingMeters = values.spacing === undefined ? undefined : Number(values.spacing);
+if (spacingMeters !== undefined && !(Number.isFinite(spacingMeters) && spacingMeters >= 0)) {
+  console.error(`Error: --spacing must be a number of metres, 0 or more (got "${values.spacing}").`);
+  process.exit(1);
+}
+
 try {
-  const { trip, raw } = values.input
+  const { trip, mapRoute, raw } = values.input
     ? await createRouteFromRequest(await readRequestFile(values.input), {
         provider: values.provider,
+        spacingMeters,
         apiKey: process.env.ORS_API_KEY,
       })
     : await createRoute({
@@ -70,6 +83,7 @@ try {
     tripId: values['trip-id'],
     mode: values.mode,
     provider: values.provider,
+    spacingMeters,
     apiKey: process.env.ORS_API_KEY,
   });
 
@@ -79,9 +93,13 @@ try {
   if (values['save-raw']) {
     await writeFile(values['save-raw'], JSON.stringify(raw, null, 2), { flag: 'wx' });
   }
+  if (values['map-out']) {
+    await writeFile(values['map-out'], JSON.stringify(mapRoute, null, 2) + '\n', { flag: 'wx' });
+    console.error(`Wrote map route (${mapRoute.line.geometry.coordinates.length} points) to ${values['map-out']}`);
+  }
   if (values.out) {
     await writeFile(values.out, json + '\n', { flag: 'wx' });
-    console.error(`Wrote ${trip.path.length} path points to ${values.out}`);
+    console.error(`Wrote check route (${trip.path.length} path points) to ${values.out}`);
   } else {
     console.log(json);
   }
