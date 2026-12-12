@@ -11,14 +11,20 @@
   order: 3; flex-basis: 100%; margin: 0 -16px -6px; padding: 6px 16px;
   background: var(--accent-tint); color: var(--accent-ink); font-size: 0.9375rem; line-height: 1.3; text-align: center;
 }
-.lang { position: relative; display: flex; align-items: center; flex-shrink: 0; }
-.lang select {
-  appearance: none; min-height: 44px; padding: 0 34px 0 38px; border: 1.5px solid var(--line-strong);
-  border-radius: var(--r-full); background: var(--surface); font-size: 1rem; font-weight: 700; cursor: pointer;
+/* Icon-only language picker: a round globe button with the native select laid
+   transparently over it, so tapping opens the system language list. */
+.lang {
+  position: relative; display: grid; place-items: center; flex-shrink: 0;
+  width: 44px; height: 44px; border: 1.5px solid var(--line-strong); border-radius: var(--r-full);
+  background: var(--surface); cursor: pointer;
 }
-.lang select:hover { border-color: var(--control); }
-.globe { position: absolute; left: 13px; pointer-events: none; }
-.chev { position: absolute; right: 12px; pointer-events: none; }
+.lang:hover { border-color: var(--control); }
+.lang:focus-within { outline: 3px solid var(--control); outline-offset: 2px; }
+.lang select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  appearance: none; border: 0; font-size: 1rem;
+}
+.globe { pointer-events: none; }
 
 @media (min-width: 900px) {
   .demo { order: 0; flex-basis: auto; margin: 0; padding: 6px 14px; border-radius: var(--r-full); }
@@ -27,8 +33,6 @@
 @media (max-width: 480px) {
   .inner { padding: 4px 12px; gap: 8px; flex-wrap: wrap; }
   .brand { font-size: 1rem; gap: 8px; }
-  .lang select { padding: 0 28px 0 34px; min-height: 40px; font-size: 0.9375rem; }
-  .globe { left: 11px; }
-  .chev { right: 9px; }
+  .lang { width: 40px; height: 40px; }
   .demo { margin: 0 -12px -4px; font-size: 0.875rem; }
 }
