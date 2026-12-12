@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture shaped like the example in the NWS technical bulletin on Spanish WEA in CAP. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>urn:oid:2.49.0.1.840.0.test.001.1</identifier>
+  <info>
+    <language>en-US</language>
+    <event>Flash Flood Warning</event>
+    <parameter><valueName>WEAHandling</valueName><value>Imminent Threat</value></parameter>
+    <parameter><valueName>CMAMtext</valueName><value>NWS: FLASH FLOOD WARNING this area til 4:00 PM CST. Avoid flood areas.</value></parameter>
+    <parameter><valueName>CMAMlongtext</valueName><value>National Weather Service: FLASH FLOOD WARNING in this area until 4:00 PM CST. Avoid flooded areas. Check local media and authorities.</value></parameter>
+  </info>
+  <info>
+    <language>es-US</language>
+    <event>Flash Flood Warning</event>
+    <parameter><valueName>WEAHandling</valueName><value>Imminent Threat</value></parameter>
+    <parameter><valueName>CMAMtext</valueName><value>SNM: AVISO DE INUNDACIONES REPENTINAS en esta area hasta 4:00 PM CST. Evite areas inundadas.</value></parameter>
+    <parameter><valueName>CMAMlongtext</valueName><value>Servicio Meteorologico Nacional: AVISO DE INUNDACIONES REPENTINAS en esta area hasta las 4:00 PM CST. Evite areas inundadas. Consulte los medios locales y las autoridades.</value></parameter>
+  </info>
+</alert>

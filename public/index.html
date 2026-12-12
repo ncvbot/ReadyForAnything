@@ -9,39 +9,45 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="top">
     <div class="wrap">
-      <h1>Ready for Anything</h1>
-      <p class="tag">Weather and emergency info for wherever you are. <span class="badge">Test site</span></p>
+      <div class="top-row">
+        <h1>Ready for Anything</h1>
+        <div class="lang-pick">
+          <label for="lang" data-i18n="language">Language</label>
+          <select id="lang"></select>
+        </div>
+      </div>
+      <p class="tag"><span data-i18n="tagline">Weather and emergency info for wherever you are.</span> <span class="badge" data-i18n="badgeTest">Test site</span></p>
     </div>
   </header>
 
   <div id="status" class="status status-loading" role="status" aria-live="polite">
-    <div class="wrap"><strong>Checking for alerts…</strong></div>
+    <div class="wrap"><strong data-i18n="checking">Checking for alerts…</strong></div>
   </div>
 
   <main id="main" class="wrap">
     <section class="card" aria-labelledby="loc-h">
-      <h2 id="loc-h">Location</h2>
+      <h2 id="loc-h" data-i18n="location">Location</h2>
       <form id="loc-form" class="loc-form">
-        <label for="city">Pick a city</label>
+        <label for="city" data-i18n="pickCity">Pick a city</label>
         <select id="city"></select>
-        <button type="button" id="locate">Use my location</button>
+        <button type="button" id="locate" data-i18n="useMyLocation">Use my location</button>
       </form>
       <p id="place" class="muted"></p>
     </section>
 
     <section class="card" aria-labelledby="alerts-h">
-      <h2 id="alerts-h">Active alerts</h2>
-      <p class="muted small">Official text from the National Weather Service, shown as issued.</p>
-      <div id="alerts"><p class="muted">Loading…</p></div>
+      <h2 id="alerts-h" data-i18n="activeAlerts">Active alerts</h2>
+      <p class="muted small" data-i18n="alertsNote">Official text from the National Weather Service, shown as issued.</p>
+      <div id="alerts"><p class="muted" data-i18n="loading">Loading…</p></div>
     </section>
 
     <section class="card" aria-labelledby="fc-h">
-      <h2 id="fc-h">Forecast</h2>
-      <div id="forecast"><p class="muted">Loading…</p></div>
+      <h2 id="fc-h" data-i18n="forecast">Forecast</h2>
+      <div id="forecast"><p class="muted" data-i18n="loading">Loading…</p></div>
     </section>
 
     <p id="updated" class="muted small"></p>
@@ -49,11 +55,12 @@
 
   <footer class="foot">
     <div class="wrap">
-      <p class="sos"><strong>In an emergency, call 911.</strong> Follow instructions from local officials. This site supplements, and never replaces, official alerts.</p>
-      <p class="small muted">Data: <a href="https://www.weather.gov/">National Weather Service</a> (api.weather.gov). Your location stays in your browser and is rounded before any request. Early test build of <a href="https://github.com/ncvbot/ReadyForAnything">Ready for Anything</a>.</p>
+      <p class="sos"><strong data-i18n="emergency">In an emergency, call 911.</strong> <span data-i18n="emergencyMore">Follow instructions from local officials. This site supplements, and never replaces, official alerts.</span></p>
+      <p class="small muted"><span data-i18n="dataCredit">Data: National Weather Service (api.weather.gov). Your location stays in your browser and is rounded before any request. Early test build of Ready for Anything.</span> <a href="https://www.weather.gov/">weather.gov</a> · <a href="https://github.com/ncvbot/ReadyForAnything">GitHub</a></p>
     </div>
   </footer>
 
+  <script src="/i18n.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>
