@@ -1,0 +1,158 @@
+/* Phone first: the form sits above the map. On a wide screen the form becomes
+   a side panel and the map fills the rest. */
+
+:root {
+  --ink: #17202a;
+  --muted: #5b6672;
+  --line: #d9dee4;
+  --surface: #ffffff;
+  --accent: #1746a2;      /* buttons and the route line */
+  --accent-ink: #ffffff;
+  --banner-bg: #fff4d6;
+  --banner-ink: #5c4300;
+  --error: #a4262c;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+/* Safety banner: always visible, never scrolls away. */
+.banner {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--banner-bg);
+  color: var(--banner-ink);
+  font-size: 0.875rem;
+  border-bottom: 1px solid #ecd9a0;
+}
+
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.map {
+  flex: 1;
+  min-height: 55vh;
+}
+
+h1 { font-size: 1.25rem; margin: 0 0 12px; }
+h2 { font-size: 1rem; margin: 20px 0 8px; }
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+input, select, button {
+  font: inherit;
+  min-height: 44px;            /* comfortable touch target */
+  border-radius: var(--radius);
+}
+
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #9aa5b1;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid #7aa7ff;
+  outline-offset: 1px;
+}
+
+.field-row { display: flex; gap: 8px; }
+.field-row input { flex: 1; min-width: 0; }
+
+.file-label { margin-top: 20px; }
+input[type="file"] { padding: 8px; }
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+button:disabled { opacity: 0.6; cursor: progress; }
+
+#submit { width: 100%; margin-top: 16px; }
+
+.status { min-height: 1.45em; margin: 12px 0 0; color: var(--muted); }
+.status.error { color: var(--error); font-weight: 600; }
+
+.summary {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.summary > div { flex: 1; }
+.summary dt { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.summary dd { margin: 0; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.places { margin: 12px 0 0; font-size: 0.875rem; }
+.places > div { display: flex; gap: 8px; padding: 2px 0; }
+.places dt { flex: none; width: 3em; color: var(--muted); }
+.places dd { margin: 0; }
+
+.roads { list-style: none; margin: 0; padding: 0; }
+.roads li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.roads .time { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.roads .unnamed { color: var(--muted); font-style: italic; }
+
+.disclaimer { font-size: 0.875rem; color: var(--muted); margin: 16px 0 12px; }
+
+/* Start and destination pins. */
+.pin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.pin.start { background: #1e8e3e; }
+.pin.end { background: #c5221f; }
+
+@media (min-width: 800px) {
+  .layout { flex-direction: row; }
+  .panel { width: 380px; flex: none; border-right: 1px solid var(--line); }
+  .map { min-height: 0; }
+}
