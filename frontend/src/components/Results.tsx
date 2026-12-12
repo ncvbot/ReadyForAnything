@@ -47,7 +47,7 @@ function formatDuration(min: number, locale: string) {
 }
 
 /* From / To fields stacked, with a swap button: the directions box. */
-function Directions(props: {
+export function Directions(props: {
   from: string;
   to: string;
   setFrom: (v: string) => void;
