@@ -1,0 +1,18 @@
+{
+  "name": "neighborhood-disaster-brief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Neighborhood Disaster Brief: route builder (start + destination -> trip details JSON)",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "node --test tests/routing.test.js",
+    "start": "node server/index.js",
+    "route": "node server/route-cli.js"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.22.0"
+  }
+}

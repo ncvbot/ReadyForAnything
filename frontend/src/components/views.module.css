@@ -1,0 +1,92 @@
+/* Shared screen layouts. Mobile first; desktop (≥1024px) puts the list left and the map right. */
+.narrow { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 24px; }
+.stack8 { display: flex; flex-direction: column; gap: 8px; }
+.stack10 { display: flex; flex-direction: column; gap: 10px; }
+.stack12 { display: flex; flex-direction: column; gap: 12px; }
+.stack20 { display: flex; flex-direction: column; gap: 20px; }
+.wrapRow { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.h1 { font-size: var(--fs-xl); line-height: 1.2; font-weight: 700; }
+.h1 label { cursor: default; }
+.h2 { font-size: var(--fs-lg); line-height: 1.25; }
+.h3 { font-size: var(--fs-lg); line-height: 1.25; font-weight: 700; }
+.strong { font-weight: 700; }
+.overview { font-size: var(--fs-body); color: var(--ink-2); min-height: 2.9em; }
+.overview span { display: block; }
+.checked { font-size: var(--fs-sm); color: var(--muted); }
+
+.rowText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rowTitle { font-weight: 700; font-size: 1.125rem; }
+
+/* Loading */
+.loadHead { display: flex; gap: 14px; align-items: center; }
+.checklist { list-style: none; margin: 0; padding: 6px 16px; }
+.checkItem { display: flex; gap: 14px; align-items: center; min-height: 60px; transition: opacity 200ms ease; }
+.checkItem + .checkItem { border-top: 1px solid var(--line); }
+.tick, .spinner, .pending { width: 28px; height: 28px; border-radius: var(--r-full); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.tick { background: var(--clear-ink); }
+.spinner { border: 3px solid var(--accent-tint); border-top-color: var(--accent); animation: spin 0.7s linear infinite; }
+.pending { border: 2px solid var(--line-strong); }
+.checkText { display: flex; flex-direction: column; }
+.checkLabel { font-weight: 700; }
+.skel { border-radius: var(--r-md); background: #e1e7e5; animation: breathe 1.6s ease-in-out infinite; }
+
+/* Results */
+.results {
+  max-width: 560px; margin: 0 auto; padding: 16px 16px 48px;
+  display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "status" "controls" "map" "list";
+}
+.noControls { grid-template-areas: "status" "map" "list"; }
+.areaStatus { grid-area: status; }
+.areaControls { grid-area: controls; }
+.areaMap { grid-area: map; }
+.areaList { grid-area: list; }
+
+.status { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-md); border: 2px solid; }
+.status_heads_up { background: var(--heads-box); border-color: var(--heads-line); }
+.status_take_action { background: var(--warn-box); border-color: var(--warn-line); }
+.status_clear { background: var(--clear-box); border-color: var(--clear-line); }
+.stale { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 1px solid rgb(20 33 43 / 0.15); }
+
+.nudge { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.nudgeText { display: flex; gap: 10px; align-items: flex-start; }
+
+.mapBox { position: relative; height: 240px; border-radius: var(--r-md); overflow: hidden; border: 1.5px solid var(--line-strong); }
+.mapTall { height: 380px; }
+.legend {
+  position: absolute; left: 10px; bottom: 10px; display: flex; gap: 12px; padding: 6px 10px;
+  background: rgb(255 255 255 / 0.94); border-radius: var(--r-sm); font-size: 0.9375rem; font-weight: 700;
+}
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legDot, .legRing { width: 16px; height: 16px; border-radius: var(--r-full); display: inline-block; }
+.legDot { background: var(--ink); }
+.legRing { border: 3px solid var(--ink); background: #fff; }
+
+.tripForm { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+
+.areaSection { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; }
+.areaToggle {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px;
+  background: var(--surface-2); border: 1.5px dashed var(--line-strong); border-radius: var(--r-md);
+  text-align: left; cursor: pointer;
+}
+.areaToggle:hover { border-color: var(--control); }
+.areaBtn { display: flex; align-items: center; gap: 4px; font-weight: 700; color: var(--accent); flex-shrink: 0; min-height: 48px; }
+
+.closing { display: flex; flex-direction: column; gap: 12px; padding: 18px; }
+.how { font-size: var(--fs-sm); }
+.how[open] .howLink { margin-bottom: 8px; }
+.howLink { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: var(--fs-body); color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.howLink::-webkit-details-marker { display: none; }
+
+@media (min-width: 1024px) {
+  .results {
+    max-width: 1440px; padding: 24px 32px 64px; column-gap: 32px;
+    grid-template-columns: minmax(380px, 480px) minmax(0, 1fr);
+    grid-template-areas: "status map" "controls map" "list map";
+    grid-template-rows: auto auto 1fr;
+  }
+  .noControls { grid-template-areas: "status map" "list map"; grid-template-rows: auto 1fr; }
+  .mapBox, .mapTall { position: sticky; top: 92px; height: calc(100vh - 124px); min-height: 480px; align-self: start; }
+}

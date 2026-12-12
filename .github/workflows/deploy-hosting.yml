@@ -1,0 +1,79 @@
+name: Deploy to Firebase Hosting
+
+# Builds the front-end prototype (frontend/, static demo with sample data) and deploys it to
+# https://ready4any.web.app and https://wpwt.web.app (sites "ready4any" and "wpwt" in Firebase project ncweblink).
+# Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key).
+# Hosting only for now: the translate Cloud Function and Firestore rules need the Blaze plan and
+# extra roles first (README "Translation setup"); then add functions,firestore:rules to --only.
+# The project comes from repo variable FIREBASE_PROJECT_ID if set, else .firebaserc.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and test functions
+        run: |
+          npm ci --prefix functions
+          npm test --prefix functions
+
+      - name: Build front end (static demo)
+        run: |
+          npm ci --prefix frontend
+          npm run build:static --prefix frontend
+
+      - name: Write service account key
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is empty or missing"; exit 1; fi
+          if [ -z "$PROJECT_ID" ]; then PROJECT_ID=$(jq -r .projects.default .firebaserc); fi
+          echo "PROJECT_ID=$PROJECT_ID" >> "$GITHUB_ENV"
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          if ! jq -e '.type == "service_account"' "$RUNNER_TEMP/sa.json" >/dev/null; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT is not a service account JSON key"; exit 1
+          fi
+          KEY_PROJECT=$(jq -r .project_id "$RUNNER_TEMP/sa.json")
+          echo "::notice::Key project: $KEY_PROJECT, target project: $PROJECT_ID"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Create Hosting sites if missing
+        run: |
+          set -o pipefail
+          for SITE in $(jq -r '.hosting[].site' firebase.json); do
+            if npx --yes firebase-tools@latest hosting:sites:get "$SITE" --project "$PROJECT_ID" --non-interactive >/dev/null 2>&1; then
+              echo "Site $SITE exists"
+            elif ! npx --yes firebase-tools@latest hosting:sites:create "$SITE" --project "$PROJECT_ID" --non-interactive 2>&1 | tee site.log; then
+              grep -v 'npm warn' site.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
+              exit 1
+            fi
+          done
+
+      - name: Deploy
+        run: |
+          set -o pipefail
+          if ! npx --yes firebase-tools@latest deploy --only hosting --project "$PROJECT_ID" --non-interactive 2>&1 | tee deploy.log; then
+            grep -v 'npm warn' deploy.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
+            exit 1
+          fi
+
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"

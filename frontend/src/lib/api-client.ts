@@ -1,0 +1,35 @@
+import type { CheckRequest, CheckResponse, ErrorResponse, Lang, OverviewResponse, TripRequest, TripResponse } from "./contract";
+
+export class ApiError extends Error {
+  constructor(public body: ErrorResponse, public status: number) {
+    super(body.message);
+  }
+}
+
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(url, { ...init, headers: { "content-type": "application/json", ...init?.headers } });
+  } catch {
+    throw new ApiError({ error: "upstream_unavailable", message: "Network error" }, 0);
+  }
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json) throw new ApiError(json ?? { error: "upstream_unavailable", message: `HTTP ${res.status}` }, res.status);
+  return json as T;
+}
+
+// Static demo build (Firebase Hosting, no server): run the mock in the browser.
+const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+const demo = () => import("./static-backend");
+
+export const api = STATIC_DEMO ? {
+  overview: async (lang: Lang) => (await demo()).overview(lang),
+  check: async (body: CheckRequest) => (await demo()).check(body),
+  trip: async (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
+    (await demo()).trip({ nearby_radius_miles: 15, ...body }),
+} : {
+  overview: (lang: Lang) => request<OverviewResponse>(`/api/overview?lang=${lang}`),
+  check: (body: CheckRequest) => request<CheckResponse>("/api/check", { method: "POST", body: JSON.stringify(body) }),
+  trip: (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
+    request<TripResponse>("/api/trip", { method: "POST", body: JSON.stringify(body) }),
+};
