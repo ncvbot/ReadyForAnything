@@ -113,5 +113,22 @@
   "how1": "We only show an advisory if we can link you to where it came from.",
   "how2": "Official sources come first: the National Weather Service, CAL FIRE, USGS and Caltrans. Each card says who issued it and when we last checked.",
   "how3": "News and other reports are marked “Reported, not yet confirmed” with a dashed border, so you can tell them apart.",
-  "errAmbiguous": "More than one place matches. Pick the one you mean."
+  "errAmbiguous": "More than one place matches. Pick the one you mean.",
+  "viewMap": "View map",
+  "searchAgain": "Search",
+  "directions": "Directions",
+  "fromPlaceholder": "Choose starting point",
+  "toPlaceholder": "Choose destination",
+  "swap": "Swap start and destination",
+  "advisories": "Advisories",
+  "nothingHere": "Nothing to report here right now.",
+  "clearSearch": "Clear search",
+  "searchLabel": "Search for a place",
+  "tripFrom": "Starting point",
+  "tripTo": "Destination",
+  "moreInArea": "{n} more in the area around your route",
+  "details": "Details",
+  "leaveNow": "Leave now",
+  "change": "Change",
+  "errTime": "Pick a time between now and 48 hours from now."
 }

@@ -113,5 +113,22 @@
   "how1": "只有能链接到来源的提示，我们才会显示。",
   "how2": "优先使用官方来源：美国国家气象局、CAL FIRE、USGS 和 Caltrans。每张卡片都注明发布机构和我们最近一次检查的时间。",
   "how3": "新闻和其他报告会标注“他人报告，尚未确认”，并使用虚线边框，方便您区分。",
-  "errAmbiguous": "有多个地点符合。请选择您要找的地点。"
+  "errAmbiguous": "有多个地点符合。请选择您要找的地点。",
+  "viewMap": "查看地图",
+  "searchAgain": "搜索",
+  "directions": "路线",
+  "fromPlaceholder": "选择出发地",
+  "toPlaceholder": "选择目的地",
+  "swap": "交换出发地和目的地",
+  "advisories": "提示",
+  "nothingHere": "此处目前没有需要报告的情况。",
+  "clearSearch": "清除搜索",
+  "searchLabel": "搜索地点",
+  "tripFrom": "出发地",
+  "tripTo": "目的地",
+  "moreInArea": "路线周边另有 {n} 条",
+  "details": "详情",
+  "leaveNow": "现在出发",
+  "change": "更改",
+  "errTime": "请选择从现在起 48 小时内的时间。"
 }

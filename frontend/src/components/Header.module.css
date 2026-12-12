@@ -1,24 +1,34 @@
-.header { background: var(--surface); border-bottom: 1.5px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.header { background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 30; flex-shrink: 0; }
 .inner {
-  max-width: 1440px; margin: 0 auto; min-height: 68px; padding: 10px 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px; padding: 6px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
 .brand {
   display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer;
-  font-weight: 700; font-size: 1.25rem; line-height: 1.1; min-height: 48px; text-align: left;
+  font-weight: 700; font-size: 1.125rem; line-height: 1.1; min-height: 48px; text-align: left;
 }
-.back {
-  display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 16px 0 8px;
-  border: 0; border-radius: var(--r-full); background: var(--tile); font-weight: 700; font-size: 1.0625rem; cursor: pointer;
+.demo {
+  order: 3; flex-basis: 100%; margin: 0 -16px -6px; padding: 6px 16px;
+  background: var(--accent-tint); color: var(--accent-ink); font-size: 0.9375rem; line-height: 1.3; text-align: center;
 }
 .lang { position: relative; display: flex; align-items: center; flex-shrink: 0; }
 .lang select {
-  appearance: none; min-height: 48px; padding: 0 36px 0 42px; border: 1.5px solid var(--control-soft);
+  appearance: none; min-height: 44px; padding: 0 34px 0 38px; border: 1.5px solid var(--line-strong);
   border-radius: var(--r-full); background: var(--surface); font-size: 1rem; font-weight: 700; cursor: pointer;
 }
+.lang select:hover { border-color: var(--control); }
 .globe { position: absolute; left: 13px; pointer-events: none; }
-.chev { position: absolute; right: 13px; pointer-events: none; }
-.demo {
-  margin: 0; padding: 8px 16px; background: var(--accent-tint); color: var(--accent-ink);
-  font-size: 0.9375rem; line-height: 1.35; text-align: center;
+.chev { position: absolute; right: 12px; pointer-events: none; }
+
+@media (min-width: 900px) {
+  .demo { order: 0; flex-basis: auto; margin: 0; padding: 6px 14px; border-radius: var(--r-full); }
+}
+
+@media (max-width: 480px) {
+  .inner { padding: 4px 12px; gap: 8px; flex-wrap: wrap; }
+  .brand { font-size: 1rem; gap: 8px; }
+  .lang select { padding: 0 28px 0 34px; min-height: 40px; font-size: 0.9375rem; }
+  .globe { left: 11px; }
+  .chev { right: 9px; }
+  .demo { margin: 0 -12px -4px; font-size: 0.875rem; }
 }

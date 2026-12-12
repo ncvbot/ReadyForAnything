@@ -113,5 +113,22 @@
   "how1": "출처로 연결할 수 있는 주의보만 보여드려요.",
   "how2": "공식 출처가 먼저입니다: 미국 기상청, CAL FIRE, USGS, Caltrans. 각 카드에 발령 기관과 마지막 확인 시간이 적혀 있어요.",
   "how3": "뉴스와 기타 제보는 점선 테두리와 함께 “제보됨, 미확인”으로 표시해 구별할 수 있어요.",
-  "errAmbiguous": "일치하는 장소가 여러 곳이에요. 원하는 곳을 골라 주세요."
+  "errAmbiguous": "일치하는 장소가 여러 곳이에요. 원하는 곳을 골라 주세요.",
+  "viewMap": "지도 보기",
+  "searchAgain": "검색",
+  "directions": "길찾기",
+  "fromPlaceholder": "출발지 선택",
+  "toPlaceholder": "목적지 선택",
+  "swap": "출발지와 목적지 바꾸기",
+  "advisories": "주의보",
+  "nothingHere": "현재 이곳에 알릴 내용이 없어요.",
+  "clearSearch": "검색어 지우기",
+  "searchLabel": "장소 검색",
+  "tripFrom": "출발지",
+  "tripTo": "목적지",
+  "moreInArea": "경로 주변에 {n}건 더",
+  "details": "자세히",
+  "leaveNow": "지금 출발",
+  "change": "변경",
+  "errTime": "지금부터 48시간 이내의 시간을 선택하세요."
 }

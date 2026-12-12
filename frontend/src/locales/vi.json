@@ -113,5 +113,22 @@
   "how1": "Chúng tôi chỉ hiển thị khuyến cáo khi có thể dẫn bạn đến nguồn gốc của nó.",
   "how2": "Nguồn chính thức được ưu tiên: Sở Khí tượng Quốc gia, CAL FIRE, USGS và Caltrans. Mỗi thẻ ghi rõ ai ban hành và lần kiểm tra gần nhất.",
   "how3": "Tin tức và các báo cáo khác được ghi “Được báo cáo, chưa xác nhận” với viền nét đứt để bạn dễ phân biệt.",
-  "errAmbiguous": "Có nhiều nơi trùng tên. Hãy chọn nơi bạn muốn."
+  "errAmbiguous": "Có nhiều nơi trùng tên. Hãy chọn nơi bạn muốn.",
+  "viewMap": "Xem bản đồ",
+  "searchAgain": "Tìm kiếm",
+  "directions": "Chỉ đường",
+  "fromPlaceholder": "Chọn điểm xuất phát",
+  "toPlaceholder": "Chọn điểm đến",
+  "swap": "Đổi điểm xuất phát và điểm đến",
+  "advisories": "Khuyến cáo",
+  "nothingHere": "Hiện không có gì cần báo ở đây.",
+  "clearSearch": "Xóa tìm kiếm",
+  "searchLabel": "Tìm một địa điểm",
+  "tripFrom": "Điểm xuất phát",
+  "tripTo": "Điểm đến",
+  "moreInArea": "Thêm {n} trong khu vực quanh tuyến đường",
+  "details": "Chi tiết",
+  "leaveNow": "Đi ngay",
+  "change": "Đổi",
+  "errTime": "Chọn thời gian từ bây giờ đến 48 giờ tới."
 }

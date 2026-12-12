@@ -113,5 +113,22 @@
   "how1": "Solo mostramos un aviso si podemos enlazarle a su origen.",
   "how2": "Primero van las fuentes oficiales: el Servicio Nacional de Meteorología, CAL FIRE, USGS y Caltrans. Cada tarjeta dice quién lo emitió y cuándo lo revisamos.",
   "how3": "Las noticias y otros reportes dicen “Reportado, sin confirmar” y tienen un borde punteado, para que los distinga.",
-  "errAmbiguous": "Hay más de un lugar con ese nombre. Elija el que busca."
+  "errAmbiguous": "Hay más de un lugar con ese nombre. Elija el que busca.",
+  "viewMap": "Ver mapa",
+  "searchAgain": "Buscar",
+  "directions": "Cómo llegar",
+  "fromPlaceholder": "Elige el punto de partida",
+  "toPlaceholder": "Elige el destino",
+  "swap": "Intercambiar partida y destino",
+  "advisories": "Avisos",
+  "nothingHere": "No hay nada que reportar aquí ahora.",
+  "clearSearch": "Borrar búsqueda",
+  "searchLabel": "Buscar un lugar",
+  "tripFrom": "Punto de partida",
+  "tripTo": "Destino",
+  "moreInArea": "{n} más en la zona alrededor de tu ruta",
+  "details": "Detalles",
+  "leaveNow": "Salir ahora",
+  "change": "Cambiar",
+  "errTime": "Elige una hora entre ahora y las próximas 48 horas."
 }

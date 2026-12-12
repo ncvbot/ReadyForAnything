@@ -30,6 +30,8 @@ export type MapProps = {
   route?: Pos[] | null;
   selectedId?: string | null;
   onSelect?: (id: string) => void;
+  /** Space kept clear of overlays (side panel, search card) when fitting the view. */
+  padding?: { top: number; right: number; bottom: number; left: number };
 };
 
 function centroid(g: Geometry): Pos | null {
@@ -51,7 +53,10 @@ function sevKey(a: Advisory) {
   return a.verification === "reported" ? "reported" : a.severity === "take_action" ? "warn" : "heads";
 }
 
-export default function AdvisoryMap({ mode, lang, label, advisories, place, route, selectedId, onSelect }: MapProps) {
+const NO_PAD = { top: 24, right: 24, bottom: 24, left: 24 };
+
+export default function AdvisoryMap({ mode, lang, label, advisories, place, route, selectedId, onSelect, padding = NO_PAD }: MapProps) {
+  const { top, right, bottom, left } = padding;
   const ref = useRef<MapRef>(null);
 
   const areas = useMemo<FeatureCollection>(
@@ -73,7 +78,7 @@ export default function AdvisoryMap({ mode, lang, label, advisories, place, rout
     const map = ref.current;
     if (!map) return;
     if (mode === "live") {
-      map.fitBounds(SOCAL_BOUNDS, { padding: 24, duration: 0 });
+      map.fitBounds(SOCAL_BOUNDS, { padding: { top, right, bottom, left }, duration: 400 });
       return;
     }
     const pts: Pos[] = [];
@@ -83,8 +88,8 @@ export default function AdvisoryMap({ mode, lang, label, advisories, place, rout
     if (!pts.length) return;
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
-    map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 40, maxZoom: 11, duration: 0 });
-  }, [mode, place, route, advisories]);
+    map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: top + 40, right: right + 40, bottom: bottom + 40, left: left + 40 }, maxZoom: 11, duration: 600 });
+  }, [mode, place, route, advisories, top, right, bottom, left]);
 
   const localizeLabels = useCallback(() => {
     const map = ref.current?.getMap();
@@ -122,10 +127,9 @@ export default function AdvisoryMap({ mode, lang, label, advisories, place, rout
           fit();
         }}
         attributionControl={{ compact: true }}
-        cooperativeGestures={mode !== "live"}
         style={{ width: "100%", height: "100%" }}
       >
-        <NavigationControl position="top-right" showCompass={false} />
+        <NavigationControl position="bottom-right" showCompass={false} />
         <Source id="areas" type="geojson" data={areas}>
           <Layer
             id="areas-fill"

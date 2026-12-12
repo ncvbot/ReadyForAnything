@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { Logo } from "./icons";
-import s from "./views.module.css";
+import v from "./views.module.css";
+import s from "./Shell.module.css";
 
 /*
  * Timed checklist (PRD §12, v1 decision). Steps tick on a timer; the last
@@ -32,39 +33,39 @@ export function Loading({ subject }: { subject: string }) {
   }, [steps.length]);
 
   return (
-    <main className={s.narrow}>
-      <div className={s.loadHead}>
-        <span className="breathe" style={{ animation: "breathe 1.8s ease-in-out infinite", display: "flex" }}>
-          <Logo size={48} />
-        </span>
-        <div>
-          <h1 id="page-h1" tabIndex={-1} className={s.h2}>{t("loadingTitle")}</h1>
-          <p className="muted">{subject}</p>
+    <div className={s.center}>
+      <div className={`rise ${s.loadCard}`} role="status">
+        <div className={v.loadHead}>
+          <span className="breathe" style={{ animation: "breathe 1.8s ease-in-out infinite", display: "flex" }}>
+            <Logo size={44} />
+          </span>
+          <div>
+            <h1 id="page-h1" tabIndex={-1} className={s.loadTitle}>{t("loadingTitle")}</h1>
+            <p className="muted">{subject}</p>
+          </div>
         </div>
-      </div>
-      <ul className={`card ${s.checklist}`}>
-        {steps.map((st, i) => (
-          <li key={st.label} className={s.checkItem} style={{ opacity: i > step ? 0.6 : 1 }}>
-            {i < step ? (
-              <span className={`rise ${s.tick}`}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <ul className={v.checklist}>
+          {steps.map((st, i) => (
+            <li key={st.label} className={v.checkItem} style={{ opacity: i > step ? 0.55 : 1 }}>
+              {i < step ? (
+                <span className={`rise ${v.tick}`}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                </span>
+              ) : i === step ? (
+                <span className={`spin ${v.spinner}`} />
+              ) : (
+                <span className={v.pending} />
+              )}
+              <span className={v.checkText}>
+                <span className={v.checkLabel}>{st.label}</span>
+                {st.agency ? <span className="muted">{st.agency}</span> : null}
               </span>
-            ) : i === step ? (
-              <span className={`spin ${s.spinner}`} />
-            ) : (
-              <span className={s.pending} />
-            )}
-            <span className={s.checkText}>
-              <span className={s.checkLabel}>{st.label}</span>
-              {st.agency ? <span className="muted">{st.agency}</span> : null}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="sr-only" aria-live="polite">{step > 0 ? t("stepDone", { step: steps[step - 1].label }) : ""}</p>
-      {slow ? <p className="muted" role="status">{t("loadingSlow")}</p> : null}
-      <div className={`breathe ${s.skel}`} style={{ height: 112 }} />
-      <div className={`breathe ${s.skel}`} style={{ height: 220 }} />
-    </main>
+            </li>
+          ))}
+        </ul>
+        <p className="sr-only" aria-live="polite">{step > 0 ? t("stepDone", { step: steps[step - 1].label }) : ""}</p>
+        {slow ? <p className="muted">{t("loadingSlow")}</p> : null}
+      </div>
+    </div>
   );
 }
