@@ -7,6 +7,7 @@
 //
 // --depart  "now+1h", "tomorrow 08:30", or an ISO time with offset. Moves the whole trip.
 // --nearby  how far "near your route" reaches, 10-15 miles (default 10)
+// --no-reports  fast path: official sources only (no destination profile, Tavily search or Claude step)
 // --record  also save every outside response to a recording file
 // --replay  answer every outside call from a recording; "now" is frozen at the recording time
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -29,6 +30,7 @@ async function main() {
     options: {
       depart: { type: "string" },
       nearby: { type: "string" },
+      "no-reports": { type: "boolean" },
       record: { type: "string" },
       replay: { type: "string" },
       note: { type: "string" },
@@ -65,6 +67,7 @@ async function main() {
     tavilyKey: process.env.TAVILY_API_KEY,
     anthropicKey: process.env.ANTHROPIC_API_KEY,
     nearbyRadiusMiles: values.nearby ? Number(values.nearby) : undefined,
+    localReports: !values["no-reports"],
   });
   printSummary(result, values.record ? `live, recording to ${values.record}` : dataSource);
 

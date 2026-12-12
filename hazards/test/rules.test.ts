@@ -17,6 +17,7 @@ import {
   type TripPlaces,
 } from "../src/reports/rules.js";
 import { sourceType } from "../src/search.js";
+import { localDate, parseDepart, toLocalIso } from "../src/time.js";
 import { cityNames, ownDomain, rootDomain } from "../src/entity.js";
 import { radiusKm } from "../src/sources/calfire.js";
 import { hazardType } from "../src/sources/nws-alerts.js";
@@ -157,4 +158,11 @@ test("destination profile: a city's own domain carries its name; directories don
   for (const [d, c] of [["citydirectory.us", "Laguna Beach"], ["zipcode.org", "Silverado"], ["laalmanac.com", "Santa Monica"], ["tavily.com", "Malibu"], ["wikipedia.org", "Malibu"]]) {
     assert.equal(ownDomain(d!, c!), false, d);
   }
+});
+
+test("front-end departure chips match the routing step: later today = halfway to midnight, tomorrow = noon", () => {
+  const now = new Date("2026-12-12T20:20:00Z"); // 12:20 pm PST -> 6:10 pm (routing.js's own example)
+  assert.equal(toLocalIso(parseDepart("later_today", now)), "2026-12-12T18:10:00-08:00");
+  assert.equal(toLocalIso(parseDepart("tomorrow", now)), "2026-12-13T12:00:00-08:00");
+  assert.equal(localDate(parseDepart("now", now)), "2026-12-12");
 });

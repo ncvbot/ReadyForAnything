@@ -38,7 +38,10 @@ export interface Spot {
  */
 export type Area = { zones: string[] } | { lat: number; lon: number; radius_km: number } | { place: string };
 
-/** PRD §22: "near your route" means within 10 miles of it (the front-end contract allows 10-15 per request). */
+/**
+ * "Near your route" = within 10 miles: PRD §22, confirmed by the team on 2026-12-12. The front-end contract
+ * still accepts 10-15 per request (and defaults to 15 there; to be changed to 10 in frontend/src/lib/contract.ts).
+ */
 export const DEFAULT_NEARBY_MILES = 10;
 /** Sources fetch point hazards out to the widest radius the contract allows; hazards.ts applies the request's. */
 export const NEARBY_KM = 15 * 1.609;

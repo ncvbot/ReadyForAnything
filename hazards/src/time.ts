@@ -57,8 +57,19 @@ export function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Parse --depart: "now", "now+1h", "now+90m", "today 18:00", "tomorrow 08:30", or an ISO time with offset. */
+/**
+ * Parse a departure: "now", "now+1h", "now+90m", "today 18:00", "tomorrow 08:30", an ISO time with offset,
+ * or the front end's chips, defined as the routing step defines them (server/services/routing.js
+ * resolveDeparture on main): "later_today" = halfway between now and midnight tonight (to the minute),
+ * "tomorrow" = noon tomorrow.
+ */
 export function parseDepart(input: string, now = new Date()): Date {
+  if (input.trim() === "later_today") {
+    const midnight = parseLocalWallClock(`${addDays(localDate(now), 1)} 00:00`);
+    const halfway = Math.floor((now.getTime() + (midnight.getTime() - now.getTime()) / 2) / 60_000) * 60_000;
+    return new Date(Math.max(halfway, now.getTime()));
+  }
+  if (input.trim() === "tomorrow") return parseDepart("tomorrow 12:00", now);
   const day = /^(today|tomorrow)\s+(\d{1,2}):(\d{2})$/i.exec(input.trim());
   if (day) {
     const date = addDays(localDate(now), day[1]!.toLowerCase() === "tomorrow" ? 1 : 0);

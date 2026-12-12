@@ -57,6 +57,11 @@ export interface CheckInput {
   nearbyRadiusMiles?: number;
   /** Tavily freshness: accept cached pages fetched within this many hours (a monitor passes its cadence). */
   searchMaxAgeHours?: number;
+  /**
+   * false = fast path: official sources only; skip the destination profile, the Tavily search and the Claude
+   * step (for a quick first answer). Default true.
+   */
+  localReports?: boolean;
 }
 
 export interface PointOut {
@@ -207,13 +212,18 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
       ? [dest.search_query]
       : searchQueries(dest.name, county, kept.map((f) => f.type));
   // The local government responsible for the destination (Tavily entity pattern); its site joins the search.
-  const profile: ProfileResult = destSpot.covered
-    ? await destinationProfile(destSpot.zones?.city ?? null, county, input.tavilyKey)
-    : { skipped: `destination is outside ${REGION.name}` };
+  const fast = input.localReports === false;
+  const profile: ProfileResult = fast
+    ? { skipped: "fast path (localReports: false)" }
+    : destSpot.covered
+      ? await destinationProfile(destSpot.zones?.city ?? null, county, input.tavilyKey)
+      : { skipped: `destination is outside ${REGION.name}` };
   const cityDomains = "status" in profile && profile.status === "filled" && profile.identified_by ? [profile.identified_by.domain] : [];
-  const localReports = destSpot.covered
-    ? await searchDestination(queries, dest.name, input.tavilyKey, input.searchMaxAgeHours, cityDomains)
-    : { skipped: `destination is outside ${REGION.name}` };
+  const localReports = fast
+    ? { skipped: "fast path (localReports: false)" }
+    : destSpot.covered
+      ? await searchDestination(queries, dest.name, input.tavilyKey, input.searchMaxAgeHours, cityDomains)
+      : { skipped: `destination is outside ${REGION.name}` };
   const tripStart = new Date(Math.min(depart.getTime(), destFrom.getTime()));
   const reportCheck: ReportsResult =
     "results" in localReports

@@ -2,7 +2,7 @@
 
 Given an A-to-B trip and a departure time (now up to 48 hours ahead), this collects every hazard that touches that drive and arrival, plus the local government responsible for the destination: official alerts, forecast risk, wildfires, earthquakes, king tides, and local reports that Claude reads and a second Claude pass verifies, with deterministic checks around both. Each item says whether it is on the route, at the destination, or within 10 miles. The full result is saved as JSON for the front end.
 
-For the full picture (decisions, design, data contract, known issues, next steps), read [HANDOFF.md](HANDOFF.md).
+For the full picture (decisions, design, data contract, known issues, next steps), read [HANDOFF.md](HANDOFF.md). To wire it into the app, read [INTEGRATION.md](INTEGRATION.md).
 
 ## Quick start
 
@@ -13,7 +13,7 @@ cd hazards
 npm install
 cp .env.example .env        # then put TAVILY_API_KEY and ANTHROPIC_API_KEY in .env (never commit it)
 
-npm test                    # 49 tests, offline, from recordings
+npm test                    # 50 tests, offline, from recordings
 npm run typecheck
 
 # Live checks (real APIs; Tavily and Claude cost credits)
