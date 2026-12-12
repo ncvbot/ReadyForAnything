@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "ready4any-7e8e5",
+    "site": "ready4any",
     "public": "public",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,

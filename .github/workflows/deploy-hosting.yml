@@ -1,6 +1,6 @@
 name: Deploy to Firebase Hosting
 
-# Deploys public/ to https://ready4any-7e8e5.web.app (site in firebase.json).
+# Deploys public/ to https://ready4any.web.app (site "ready4any" in Firebase project ncweblink).
 # Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key)
 # The project comes from repo variable FIREBASE_PROJECT_ID if set, else .firebaserc.
 on:

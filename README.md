@@ -25,12 +25,12 @@ Developers: @fireup924, @rivacoit, @fringe-create, @wildblue-ai (area owners to 
 The app skeleton lands in milestone M0. Until then, contribute to the plan through PRs against `docs/`.
 
 ## Test site
-A static placeholder lives in `public/` and is served by Firebase Hosting at https://ready4any-7e8e5.web.app (site `ready4any-7e8e5`, see `firebase.json`). It reads live NWS alerts and the forecast in the browser for a few sample cities or your location.
+A static placeholder lives in `public/` and is served by Firebase Hosting at https://ready4any.web.app (site `ready4any` in Firebase project `ncweblink`, see `firebase.json`). It reads live NWS alerts and the forecast in the browser for a few sample cities or your location.
 
 Preview locally: `npx serve public` (or any static server).
 Deploys run automatically on every merge to `main` (`.github/workflows/deploy-hosting.yml`), or from the Actions tab with "Run workflow". The workflow needs:
 - repo secret `FIREBASE_SERVICE_ACCOUNT`: a service account JSON key for the Firebase project
-- the Firebase project ID, from `.firebaserc` (`ready4any-7e8e5`), or repo variable `FIREBASE_PROJECT_ID` to override it
+- the Firebase project ID, from `.firebaserc` (`ncweblink`), or repo variable `FIREBASE_PROJECT_ID` to override it
 
 Manual deploy, if you have access to the Firebase project: `npx firebase-tools login`, then `npx firebase-tools deploy --only hosting --project <firebase-project-id>`.
 
