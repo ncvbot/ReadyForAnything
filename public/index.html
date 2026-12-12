@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ready for Anything (test site)</title>
+  <meta name="description" content="Free public-service site with up-to-date weather alerts and emergency information for your city. Test build.">
+  <meta name="theme-color" content="#0b3d91">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <h1>Ready for Anything</h1>
+      <p class="tag">Weather and emergency info for wherever you are. <span class="badge">Test site</span></p>
+    </div>
+  </header>
+
+  <div id="status" class="status status-loading" role="status" aria-live="polite">
+    <div class="wrap"><strong>Checking for alerts…</strong></div>
+  </div>
+
+  <main id="main" class="wrap">
+    <section class="card" aria-labelledby="loc-h">
+      <h2 id="loc-h">Location</h2>
+      <form id="loc-form" class="loc-form">
+        <label for="city">Pick a city</label>
+        <select id="city"></select>
+        <button type="button" id="locate">Use my location</button>
+      </form>
+      <p id="place" class="muted"></p>
+    </section>
+
+    <section class="card" aria-labelledby="alerts-h">
+      <h2 id="alerts-h">Active alerts</h2>
+      <p class="muted small">Official text from the National Weather Service, shown as issued.</p>
+      <div id="alerts"><p class="muted">Loading…</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="fc-h">
+      <h2 id="fc-h">Forecast</h2>
+      <div id="forecast"><p class="muted">Loading…</p></div>
+    </section>
+
+    <p id="updated" class="muted small"></p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="sos"><strong>In an emergency, call 911.</strong> Follow instructions from local officials. This site supplements, and never replaces, official alerts.</p>
+      <p class="small muted">Data: <a href="https://www.weather.gov/">National Weather Service</a> (api.weather.gov). Your location stays in your browser and is rounded before any request. Early test build of <a href="https://github.com/ncvbot/ReadyForAnything">Ready for Anything</a>.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -24,5 +24,11 @@ Developers: @fireup924, @rivacoit, @fringe-create, @wildblue-ai (area owners to 
 ## Getting started
 The app skeleton lands in milestone M0. Until then, contribute to the plan through PRs against `docs/`.
 
+## Test site
+A static placeholder lives in `public/` and is served by Firebase Hosting at https://ready4any.web.app (site `ready4any`, see `firebase.json`). It reads live NWS alerts and the forecast in the browser for a few sample cities or your location.
+
+Preview locally: `npx serve public` (or any static server).
+Deploy (needs access to the Firebase project): `npx firebase-tools login`, then `npx firebase-tools deploy --only hosting --project <firebase-project-id>`.
+
 ## License
 To be decided (MIT suggested for code, CC BY 4.0 for curated content).
