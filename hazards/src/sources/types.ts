@@ -5,18 +5,12 @@
 // write a HazardSource in this folder and add it to SOURCES in hazards.ts.
 import type { PointInfo } from "../nws.js";
 
-/** Hazard types, as in the front-end PRD data contract (§14). */
-export type HazardType =
-  | "wildfire"
-  | "flood"
-  | "debris_flow"
-  | "earthquake"
-  | "heat"
-  | "wind"
-  | "winter_storm"
-  | "tsunami"
-  | "smoke"
-  | "other";
+/** Hazard types, as in the front-end contract (frontend/src/lib/contract.ts on feat/web-prototype). */
+export const HAZARD_TYPES = [
+  "wildfire", "fire_weather", "flood", "debris_flow", "earthquake", "heat", "wind",
+  "winter_storm", "tsunami", "high_surf", "smoke", "dust", "other",
+] as const;
+export type HazardType = (typeof HAZARD_TYPES)[number];
 
 /** A path point or the destination, with when the traveler is there and its weather.gov zones. */
 export interface Spot {
@@ -44,8 +38,12 @@ export interface Spot {
  */
 export type Area = { zones: string[] } | { lat: number; lon: number; radius_km: number } | { place: string };
 
-/** PRD §7.4 / §22: "near your route" means within 10 miles of it. */
-export const NEARBY_KM = 16.09;
+/** PRD §22: "near your route" means within 10 miles of it (the front-end contract allows 10-15 per request). */
+export const DEFAULT_NEARBY_MILES = 10;
+/** Sources fetch point hazards out to the widest radius the contract allows; hazards.ts applies the request's. */
+export const NEARBY_KM = 15 * 1.609;
+/** API.md: a route passing within about a mile of a point hazard counts as on the route. */
+export const ON_ROUTE_MARGIN_KM = 1.609;
 
 /**
  * What a finding rests on. Where an official alert of the same hazard type is in effect, a forecast

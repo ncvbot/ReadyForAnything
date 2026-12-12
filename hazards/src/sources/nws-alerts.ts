@@ -60,10 +60,13 @@ function toFinding(a: NwsAlert, queriedZone: string): Finding {
   };
 }
 
-/** Map an NWS event name to a PRD hazard type. First match wins. */
+/** Map an NWS event name to a contract hazard type. First match wins. */
 const TYPE_RULES: [RegExp, HazardType][] = [
   [/tsunami/i, "tsunami"],
-  [/red flag|fire weather|fire warning/i, "wildfire"],
+  [/red flag|fire weather/i, "fire_weather"],
+  [/fire warning/i, "wildfire"],
+  [/high surf|beach hazard|rip current|sneaker wave/i, "high_surf"],
+  [/dust/i, "dust"],
   [/debris flow/i, "debris_flow"],
   [/flood|storm surge/i, "flood"],
   [/heat/i, "heat"],

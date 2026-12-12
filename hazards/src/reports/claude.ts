@@ -7,14 +7,12 @@ import { z } from "zod";
 
 import { recorded } from "../recorder.js";
 import { REGION } from "../region.js";
+import { HAZARD_TYPES } from "../sources/types.js";
 
 export const MODEL = "claude-opus-5-5";
 /** Bump when a prompt or schema changes, so old recordings are not reused for new prompts. */
 const PROMPT_VERSION = 1;
 
-export const HAZARD_TYPES = [
-  "wildfire", "flood", "debris_flow", "earthquake", "heat", "wind", "winter_storm", "tsunami", "smoke", "other",
-] as const;
 
 // ---------- extraction ----------
 

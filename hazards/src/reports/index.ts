@@ -137,6 +137,7 @@ function toFinding(item: Extracted["items"][number], page: Page, match: Match, v
     relation: match.relation,
     where: [match.precision === "county" ? `${match.where} (county-wide or place not specific)` : match.where],
     distance_miles: null,
+    first_at: null,
     area: { place: item.place },
     summary: `${item.title} (${item.place})`,
     details: item.quote, // verbatim from the source

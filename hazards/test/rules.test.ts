@@ -109,7 +109,10 @@ test("source labels: agencies are official, news is reported", () => {
 
 test("NWS event names map to the PRD hazard types", () => {
   const cases: [string, string][] = [
-    ["Red Flag Warning", "wildfire"],
+    ["Red Flag Warning", "fire_weather"],
+    ["Fire Weather Watch", "fire_weather"],
+    ["High Surf Advisory", "high_surf"],
+    ["Blowing Dust Advisory", "dust"],
     ["Coastal Flood Advisory", "flood"],
     ["Flash Flood Warning", "flood"],
     ["High Wind Warning", "wind"],
@@ -118,7 +121,7 @@ test("NWS event names map to the PRD hazard types", () => {
     ["Winter Storm Warning", "winter_storm"],
     ["Tsunami Advisory", "tsunami"],
     ["Air Quality Alert", "smoke"],
-    ["Beach Hazards Statement", "other"],
+    ["Beach Hazards Statement", "high_surf"],
   ];
   for (const [event, type] of cases) assert.equal(hazardType(event), type, event);
 });

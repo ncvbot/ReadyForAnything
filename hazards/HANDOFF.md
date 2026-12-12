@@ -13,7 +13,8 @@ Written so a teammate, or their Claude session, can pick up this step without as
 |---|---|---|
 | Routing: start + end + time -> trip details | Cheryl, `feat/route-map` | Its output (`trip_details_format.txt`) is this step's input, unchanged. Tested: `trips/route-map-sample.json` is its own sample. |
 | **Hazard check (this folder)** | `feat/hazard-check` | `runCheck(trip)` -> every hazard that touches the trip, with sources. Includes the Claude step that reads local reports. |
-| Front end / backend (Firebase) | `docs/front-end-prd`, `claude/project-thread-vgl2c3` | Reads `out/{trip_id}.json` (or calls `runCheck`). Field mapping to the PRD contract in §5. |
+| Front end | Abhijat, `feat/web-prototype` | Its `frontend/src/lib/contract.ts` defines `TripResponse`. Our `trip_response` field matches it exactly; `test/contract.test.ts` validates every recording against a verbatim copy (`test/frontend-contract.ts`, commit 34d203c). |
+| Translation (Firebase function) | Kevin, merged to `main` | `/api/translate?type=alert&id=urn:oid:...` translates weather.gov alerts; our NWS finding ids are those `urn:oid` ids. |
 
 `runCheck()` in `src/hazards.ts` is a plain async function, so it can run in a Cloud Function or behind the routing server's `POST /api/route` as is.
 
@@ -23,7 +24,8 @@ Written so a teammate, or their Claude session, can pick up this step without as
 
 1. **A to B only**, departure **from now to 48 hours ahead** (PRD §7.4). Anything else is rejected with a clear message.
 2. **No stay length.** The destination is checked from **3 hours before arrival to 3 hours after**.
-3. **Only what touches the trip** is returned: on the route while you drive it, at the destination around arrival, or **within 10 miles** of the route (PRD §7.4, §22; for hazards with a location: fires, quakes). Active-but-not-during-your-trip items are left out.
+3. **Only what touches the trip** is returned: on the route while you drive it (point hazards: within about 1 mile, per API.md), at the destination around arrival, or **near the route** (fires, quakes). Active-but-not-during-your-trip items are left out.
+   - **Nearby radius:** the request may set 10-15 miles (contract `nearby_radius_miles`); **default 10, from PRD §22 ("Confirmed")**. ⚠ The front-end contract's own default is 15; the team should settle one.
 4. **Natural hazards plus their effects** (closures, evacuations, power shutoffs, boil-water notices). No crime or ordinary crashes.
 5. **Tides: only king tides** (top 2.5% of the nearest station's highs for the year). Ordinary tides are notes.
 6. **Facts plus neutral timing hints** ("until Mon 12:00"); official text verbatim; never our own safety advice.
@@ -75,14 +77,18 @@ On 2026-12-12 the real searches found no hazard news yet for the new wind event 
 
 **Input** (`src/types.ts`) = the routing step's trip details: `trip_id`, `depart_at`, `stops[0] {name, lat, lon, arrive_at?}` (`leave_at` ignored), `path[{lat, lon, eta, road|null}]`. Optional: `origin` (only for the test router), `stops[0].search_query` (override the searches).
 
-**Output** `out/{trip_id}.json` (`CheckResult`): `trip_id, checked_at, depart_at, arrive_at, destination, destination_window, recheck_suggested, coverage, path_source, points[], findings[], sources[], local_reports, report_check, dropped[], trip`.
+**Output** `out/{trip_id}.json` (`CheckResult`): `trip_id, checked_at, depart_at, arrive_at, destination, destination_window, recheck_suggested, coverage, path_source, points[], findings[], sources[], local_reports, report_check, dropped[], nearby_radius_miles, trip_response, trip`.
+
+**`trip_response` is the front end's `TripResponse`**, ready to send (`src/contract.ts`): from/to, route line, distance and duration, `status` from on-route advisories only, an English `summary` in the PRD's wording ("Your route looks clear." / "2 advisories along your route: ..."), `sources_checked`, and `advisories[]` with `route_order` in driving order, `definition_tier`, `location_label`, Point `geometry` for fires and quakes, `sources[].retrieved_at`. The destination counts as on route (API.md). Not filled yet: translated text (`translated: false`) and alert polygons.
+
+The richer internal findings (below) keep `at_location` vs `on_route` and every source's raw record.
 
 Each finding, mapped to the PRD §14 `Advisory`:
 
 | Field | Meaning | PRD |
 |---|---|---|
 | `id` | stable id | `id` |
-| `type` | wildfire, flood, debris_flow, earthquake, heat, wind, winter_storm, tsunami, smoke, other | `type` |
+| `type` | the contract's 13: wildfire, fire_weather, flood, debris_flow, earthquake, heat, wind, winter_storm, tsunami, high_surf, smoke, dust, other | `type` |
 | `basis` | alert, forecast, incident, prediction, report | (new) |
 | `severity` | heads_up / take_action | `severity` |
 | `title` | source's own name ("Wind Advisory", "M4.6 earthquake", fire name) | `official_name` |
@@ -118,7 +124,7 @@ Real recordings (2026-12-12 ~12:30 PST, Santa Ana wind event):
 
 TEST EDIT recordings, made by `npm run fixtures:reports` (real oc-coast + made-up pages from `test/report-pages.ts`, real Claude answers): `oc-coast-reports-test-edit`, `oc-coast-verifier-test-edit`.
 
-Tests (`npm test`, 34, offline, ~1 s): `test/rules.test.ts` (every deterministic rule), `test/scenarios.test.ts` (real recordings + in-memory TEST EDITs for king tide, coastal flood warning, forecast gusts and alert precedence, fires on route and nearby, quakes, test/cancelled alerts, insecure or expired findings, outside the region, the 48 h window), `test/reports.test.ts` (§4).
+Tests (`npm test`, 37, offline, ~1 s): `test/contract.test.ts` (front-end schema, status, driving order, nearby radius), `test/rules.test.ts` (every deterministic rule), `test/scenarios.test.ts` (real recordings + in-memory TEST EDITs for king tide, coastal flood warning, forecast gusts and alert precedence, fires on route and nearby, quakes, test/cancelled alerts, insecure or expired findings, outside the region, the 48 h window), `test/reports.test.ts` (§4).
 
 New recording: `npm run check -- trips/x.json --depart "..." --record fixtures/x.json --note "what was happening"`. Made-up cases are TEST EDITs in tests or generated by a script from a real recording, never hand edits to a fixture.
 

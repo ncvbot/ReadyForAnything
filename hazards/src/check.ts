@@ -1,11 +1,12 @@
 // Route hazard check, command line. Prints a summary and saves everything to out/{trip_id}.json.
 //
-//   npm run check -- trips/live-wind.json --depart now+1h
-//   npm run check -- trips/live-coast.json --depart "tomorrow 08:30"
-//   npm run check -- trips/live-wind.json --depart now+1h --record fixtures/wind-advisory.json
-//   npm run check -- trips/live-wind.json --depart now+1h --replay fixtures/wind-advisory.json
+//   npm run check -- trips/oc-canyon.json --depart now+1h
+//   npm run check -- trips/malibu-canyon.json --depart "tomorrow 07:30" --nearby 15
+//   npm run check -- trips/oc-canyon.json --depart now+1h --record fixtures/oc-canyon.json --note "..."
+//   npm run check -- trips/oc-canyon.json --depart now+1h --replay fixtures/oc-canyon.json
 //
 // --depart  "now+1h", "tomorrow 08:30", or an ISO time with offset. Moves the whole trip.
+// --nearby  how far "near your route" reaches, 10-15 miles (default 10)
 // --record  also save every outside response to a recording file
 // --replay  answer every outside call from a recording; "now" is frozen at the recording time
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -27,6 +28,7 @@ async function main() {
     allowPositionals: true,
     options: {
       depart: { type: "string" },
+      nearby: { type: "string" },
       record: { type: "string" },
       replay: { type: "string" },
       note: { type: "string" },
@@ -62,6 +64,7 @@ async function main() {
     now,
     tavilyKey: process.env.TAVILY_API_KEY,
     anthropicKey: process.env.ANTHROPIC_API_KEY,
+    nearbyRadiusMiles: values.nearby ? Number(values.nearby) : undefined,
   });
   printSummary(result, values.record ? `live, recording to ${values.record}` : dataSource);
 

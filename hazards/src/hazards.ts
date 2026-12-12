@@ -21,7 +21,8 @@ import { calFire } from "./sources/calfire.js";
 import { nwsAlerts } from "./sources/nws-alerts.js";
 import { nwsForecast } from "./sources/nws-forecast.js";
 import { tides } from "./sources/tides.js";
-import { NEARBY_KM, type Area, type Finding, type HazardSource, type Spot } from "./sources/types.js";
+import { DEFAULT_NEARBY_MILES, ON_ROUTE_MARGIN_KM, type Area, type Finding, type HazardSource, type Spot } from "./sources/types.js";
+import { toTripResponse, type TripResponse } from "./contract.js";
 import { usgsQuakes } from "./sources/usgs-quakes.js";
 import { dayLabel, hhmm, overlaps, parseDepart, toLocalIso } from "./time.js";
 import type { PathPoint, Trip } from "./types.js";
@@ -51,6 +52,8 @@ export interface CheckInput {
   now?: Date;
   tavilyKey?: string;
   anthropicKey?: string;
+  /** How far "near your route" reaches, 10-15 miles (front-end contract); default 10 (PRD §22). */
+  nearbyRadiusMiles?: number;
 }
 
 export interface PointOut {
@@ -80,6 +83,7 @@ export interface FindingOut extends Omit<Finding, "starts" | "ends"> {
   relation: "at_location" | "on_route" | "near_route";
   where: string[]; // the roads and places it covers while you are there, or the closest point for near_route
   distance_miles: number | null; // near_route only: miles from the trip to the edge of the hazard
+  first_at: string | null; // on_route / at_location: when the traveler first meets it (for driving order)
 }
 
 export interface SearchOut {
@@ -109,6 +113,9 @@ export interface CheckResult {
   report_check: ReportsResult;
   /** Findings from any source that failed a deterministic rule, with the rule. */
   dropped: { id: string; title: string; source: string; reason: string }[];
+  nearby_radius_miles: number;
+  /** The same result in the front end's TripResponse shape (contract.ts). */
+  trip_response: TripResponse;
   trip: Trip;
 }
 
@@ -184,7 +191,8 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
     });
 
   // 4. Keep what touches the trip.
-  const { kept, inEffectAt } = classify(findings, covered, now);
+  const nearbyMiles = Math.min(15, Math.max(10, input.nearbyRadiusMiles ?? DEFAULT_NEARBY_MILES));
+  const { kept, inEffectAt } = classify(findings, covered, now, nearbyMiles * 1.609);
 
   // 5. Local reports: search, then Claude reads, rules check, Claude verifies.
   const county = REGION.counties[destSpot.zones?.county ?? ""] ?? null;
@@ -208,7 +216,7 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
       : { skipped: "no search results to read" };
   const reportFindings = "findings" in reportCheck ? reportCheck.findings : [];
 
-  return {
+  const base: Omit<CheckResult, "trip_response"> = {
     trip_id: trip.trip_id,
     checked_at: toLocalIso(now),
     depart_at: toLocalIso(depart),
@@ -247,8 +255,10 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
     local_reports: localReports,
     report_check: reportCheck,
     dropped,
+    nearby_radius_miles: nearbyMiles,
     trip,
   };
+  return { ...base, trip_response: toTripResponse(base) };
 }
 
 // ---------- deterministic rules for every finding ----------
@@ -373,7 +383,7 @@ export function isCoastalZoneName(name: string | null | undefined): boolean {
  * destination), or, for findings with a point area, within 10 miles of such a spot (near_route).
  * A forecast finding is dropped at spots where an official alert of the same type is in effect.
  */
-function classify(findings: Finding[], spots: Spot[], now: Date): { kept: FindingOut[]; inEffectAt: Map<Spot, string[]> } {
+function classify(findings: Finding[], spots: Spot[], now: Date, nearbyKm: number): { kept: FindingOut[]; inEffectAt: Map<Spot, string[]> } {
   const kept: FindingOut[] = [];
   const inEffectAt = new Map<Spot, string[]>();
   const alertCovers = (type: string, s: Spot) =>
@@ -385,7 +395,8 @@ function classify(findings: Finding[], spots: Spot[], now: Date): { kept: Findin
     const hit = spots.filter((s) => covers(f.area, s) && inEffect(f, s.start, s.end) && !(f.basis === "forecast" && alertCovers(f.type, s)));
     if (hit.length) {
       for (const s of hit) inEffectAt.set(s, [...(inEffectAt.get(s) ?? []), f.id]);
-      kept.push({ ...base, relation: hit.some((s) => s.kind === "destination") ? "at_location" : "on_route", where: describeWhere(hit), distance_miles: null });
+      const first = new Date(Math.min(...hit.map((s) => s.start.getTime())));
+      kept.push({ ...base, relation: hit.some((s) => s.kind === "destination") ? "at_location" : "on_route", where: describeWhere(hit), distance_miles: null, first_at: toLocalIso(first) });
       continue;
     }
     // Near the route: only findings with a point area (a fire, a quake) have a distance to measure.
@@ -395,10 +406,10 @@ function classify(findings: Finding[], spots: Spot[], now: Date): { kept: Findin
       .filter((s) => inEffect(f, s.start, s.end))
       .map((s) => ({ s, km: Math.max(0, haversineKm(area.lat, area.lon, s.lat, s.lon) - area.radius_km) }))
       .sort((a, b) => a.km - b.km)[0];
-    if (closest && closest.km <= NEARBY_KM) {
+    if (closest && closest.km <= nearbyKm) {
       const miles = Math.round((closest.km / 1.609) * 10) / 10;
       const place = closest.s.kind === "destination" ? closest.s.label : `${closest.s.road} around ${hhmm(closest.s.start)}`;
-      kept.push({ ...base, relation: "near_route", where: [`${miles} miles from ${place}`], distance_miles: miles });
+      kept.push({ ...base, relation: "near_route", where: [`${miles} miles from ${place}`], distance_miles: miles, first_at: null });
     }
   }
   return { kept, inEffectAt };
@@ -409,7 +420,8 @@ function covers(area: Area, s: Spot): boolean {
   if ("zones" in area) {
     return [s.zones?.forecastZone, s.zones?.county, s.zones?.fireWeatherZone, s.marineZone].some((z) => !!z && area.zones.includes(z));
   }
-  return haversineKm(area.lat, area.lon, s.lat, s.lon) <= area.radius_km;
+  // A route passing within about a mile of a point hazard counts as on it (API.md).
+  return haversineKm(area.lat, area.lon, s.lat, s.lon) <= area.radius_km + ON_ROUTE_MARGIN_KM;
 }
 
 function inEffect(f: Finding, start: Date, end: Date): boolean {

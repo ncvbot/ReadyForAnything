@@ -13,7 +13,7 @@ cd hazards
 npm install
 cp .env.example .env        # then put TAVILY_API_KEY and ANTHROPIC_API_KEY in .env (never commit it)
 
-npm test                    # 34 tests, offline, from recordings
+npm test                    # 37 tests, offline, from recordings
 npm run typecheck
 
 # Live checks (real APIs; Tavily and Claude cost credits)
