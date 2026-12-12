@@ -26,7 +26,7 @@ Developers: @fireup924, @rivacoit, @fringe-create, @wildblue-ai (area owners to 
 The app skeleton lands in milestone M0. Until then, contribute to the plan through PRs against `docs/`.
 
 ## Test site
-https://ready4any.web.app (site `ready4any` in Firebase project `ncweblink`, see `firebase.json`) serves the front-end prototype from `frontend/` as a static demo with sample data: `npm run build:static --prefix frontend` exports it to `frontend/out/`, with the mock backend running in the browser. The earlier NWS placeholder page is still in `public/` but is no longer deployed.
+https://ready4any.web.app and https://wpwt.web.app (sites `ready4any` and `wpwt` in Firebase project `ncweblink`, see `firebase.json`) serve the front-end prototype from `frontend/` as a static demo with sample data: `npm run build:static --prefix frontend` exports it to `frontend/out/`, with the mock backend running in the browser. The earlier NWS placeholder page is still in `public/` but is no longer deployed.
 
 Preview locally: `npx serve public` (or any static server).
 Deploys run automatically on every merge to `main` (`.github/workflows/deploy-hosting.yml`), or from the Actions tab with "Run workflow". The workflow needs:
