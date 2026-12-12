@@ -3,7 +3,8 @@
 // 1. Work out times: departure (now to 48 h ahead), route ETAs, arrival, and the window around arrival.
 // 2. Look up weather.gov zones for every route point and the destination; mark what is in coverage.
 // 3. Run every hazard source the same way (src/sources/). Each returns findings in one common shape.
-// 4. Sort findings into "during your trip" and "active, but not during your trip" (with the reason).
+// 4. Keep the findings that touch the trip while the traveler is there: on the route, at the destination,
+//    or within 10 miles (PRD §7.4). Everything else is dropped.
 // 5. Search local reports for the destination (unstructured text for the next step).
 import type { TavilySearchResponse } from "@tavily/core";
 
@@ -12,18 +13,24 @@ import { errorText, mapLimit } from "./http.js";
 import { lookupPoint, zoneName, type PointInfo } from "./nws.js";
 import { inRegion, REGION } from "./region.js";
 import { fillPathFromOsrm, UNNAMED_ROAD } from "./route.js";
-import { defaultQuery, searchPlace, sourceType, SEARCH_OPTIONS, type SourceType } from "./search.js";
+import { searchPlace, searchQueries, sourceType, SEARCH_OPTIONS, type SourceType } from "./search.js";
+import { isReplaying } from "./recorder.js";
+import { analyzeReports, type ReportsResult } from "./reports/index.js";
+import { roadAliases, type TripPlaces } from "./reports/rules.js";
+import { calFire } from "./sources/calfire.js";
 import { nwsAlerts } from "./sources/nws-alerts.js";
+import { nwsForecast } from "./sources/nws-forecast.js";
 import { tides } from "./sources/tides.js";
-import type { Area, Finding, HazardSource, Spot } from "./sources/types.js";
-import { dayLabel, duration, hhmm, overlaps, parseDepart, toLocalIso } from "./time.js";
-import type { Trip } from "./types.js";
+import { NEARBY_KM, type Area, type Finding, type HazardSource, type Spot } from "./sources/types.js";
+import { usgsQuakes } from "./sources/usgs-quakes.js";
+import { dayLabel, hhmm, overlaps, parseDepart, toLocalIso } from "./time.js";
+import type { PathPoint, Trip } from "./types.js";
 
 /**
- * Every hazard source. To add one (earthquakes, wildfire incidents, air quality, road closures,
- * forecast risk), write a HazardSource in src/sources/ and list it here.
+ * Every hazard source. To add one (air quality, road closures, power shutoffs, ...), write a
+ * HazardSource in src/sources/ and list it here.
  */
-export const SOURCES: HazardSource[] = [nwsAlerts, tides];
+export const SOURCES: HazardSource[] = [nwsAlerts, nwsForecast, calFire, usgsQuakes, tides];
 
 /** The destination is checked from this many hours before arrival to this many after. */
 export const ARRIVAL_BUFFER_H = 3;
@@ -43,6 +50,7 @@ export interface CheckInput {
   /** The current time. Replays pass the recording time. */
   now?: Date;
   tavilyKey?: string;
+  anthropicKey?: string;
 }
 
 export interface PointOut {
@@ -68,14 +76,15 @@ export interface FindingOut extends Omit<Finding, "starts" | "ends"> {
   starts: string | null;
   ends: string | null;
   timing: string; // "until Mon, Dec 14, 12:00" / "from Sun, Dec 13, 18:00 until ..."
-  relation: "at_location" | "on_route"; // PRD §14: touches the destination, or only the drive
-  where: string[]; // during the trip: the roads and places it covers while you are there
-  reason: string | null; // not during the trip: why it doesn't apply
+  /** PRD §14: touches the destination, touches only the drive, or is within 10 miles of the trip. */
+  relation: "at_location" | "on_route" | "near_route";
+  where: string[]; // the roads and places it covers while you are there, or the closest point for near_route
+  distance_miles: number | null; // near_route only: miles from the trip to the edge of the hazard
 }
 
 export interface SearchOut {
   place: string;
-  query: string;
+  queries: string[];
   options: typeof SEARCH_OPTIONS;
   results: (TavilySearchResponse["results"][number] & { source_type: SourceType })[];
 }
@@ -91,9 +100,15 @@ export interface CheckResult {
   coverage: { region: string; destination_covered: boolean; points_outside: number; note: string | null };
   path_source: string;
   points: PointOut[];
-  findings: { during_trip: FindingOut[]; not_during_trip: FindingOut[] };
+  /** Only what touches this trip while the traveler is there, in order of start time. */
+  findings: FindingOut[];
   sources: { name: string; status: "ok" | "skipped" | "error"; message: string | null; notes: string[]; data: unknown }[];
+  /** Raw search results for the destination. */
   local_reports: SearchOut | { skipped: string } | { error: string };
+  /** How the search results were read (Claude), checked (rules) and verified (Claude). Every drop is listed. */
+  report_check: ReportsResult;
+  /** Findings from any source that failed a deterministic rule, with the rule. */
+  dropped: { id: string; title: string; source: string; reason: string }[];
   trip: Trip;
 }
 
@@ -130,11 +145,11 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
   const destFrom = new Date(arrival.getTime() - ARRIVAL_BUFFER_H * HOUR);
   const destTo = new Date(arrival.getTime() + ARRIVAL_BUFFER_H * HOUR);
 
-  // 2. Zones and coverage.
+  // 2. Zones and coverage, on a point about every 1.5 km (routing output has one every few metres).
   const spots: Spot[] = [
-    ...trip.path.map((p, i): Spot => {
+    ...samplePath(trip.path).map((p, i): Spot => {
       const eta = new Date(p.eta);
-      return { kind: "path", label: `path ${i + 1}`, lat: p.lat, lon: p.lon, road: p.road, start: eta, end: eta, coastal: false, covered: false };
+      return { kind: "path", label: `path ${i + 1}`, lat: p.lat, lon: p.lon, road: p.road ?? UNNAMED_ROAD, start: eta, end: eta, coastal: false, covered: false };
     }),
     { kind: "destination", label: dest.name, lat: dest.lat, lon: dest.lon, road: null, start: destFrom, end: destTo, coastal: false, covered: false },
   ];
@@ -159,16 +174,39 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
       }
     }),
   );
-  const findings = sourceRuns.flatMap((r) => (r.result && "findings" in r.result ? r.result.findings : []));
+  const dropped: CheckResult["dropped"] = [];
+  const findings = sourceRuns
+    .flatMap((r) => (r.result && "findings" in r.result ? r.result.findings : []))
+    .filter((f) => {
+      const reason = invalid(f, now);
+      if (reason) dropped.push({ id: f.id, title: f.title, source: f.source.name, reason });
+      return !reason;
+    });
 
-  // 4. During / not during.
-  const { during, notDuring } = classify(findings, covered, now);
+  // 4. Keep what touches the trip.
+  const { kept, inEffectAt } = classify(findings, covered, now);
 
-  // 5. Local reports.
+  // 5. Local reports: search, then Claude reads, rules check, Claude verifies.
   const county = REGION.counties[destSpot.zones?.county ?? ""] ?? null;
+  const queries = dest.search_query ? [dest.search_query] : searchQueries(dest.name, county, kept.map((f) => f.type));
   const localReports = destSpot.covered
-    ? await searchDestination(dest.search_query ?? defaultQuery(dest.name, county), dest.name, input.tavilyKey)
+    ? await searchDestination(queries, dest.name, input.tavilyKey)
     : { skipped: `destination is outside ${REGION.name}` };
+  const tripStart = new Date(Math.min(depart.getTime(), destFrom.getTime()));
+  const reportCheck: ReportsResult =
+    "results" in localReports
+      ? await analyzeReports({
+          search: localReports,
+          places: tripPlaces(covered, destSpot, dest.name),
+          checkedAt: now,
+          tripStart,
+          tripEnd: destTo,
+          context: promptContext(trip, covered, destSpot, depart, arrival, destFrom, destTo, now),
+          apiKey: input.anthropicKey,
+          replaying: isReplaying(),
+        })
+      : { skipped: "no search results to read" };
+  const reportFindings = "findings" in reportCheck ? reportCheck.findings : [];
 
   return {
     trip_id: trip.trip_id,
@@ -195,10 +233,10 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
       marine_zone: s.marineZone ?? null,
       coastal: s.coastal,
       covered: s.covered,
-      findings_in_effect: s.covered ? findings.filter((f) => covers(f.area, s) && inEffect(f, s.start, s.end)).map((f) => f.id) : [],
+      findings_in_effect: inEffectAt.get(s) ?? [],
       error: s.error ?? null,
     })),
-    findings: { during_trip: during, not_during_trip: notDuring },
+    findings: [...kept, ...reportFindings],
     sources: sourceRuns.map(({ source, result, error }) =>
       error !== undefined
         ? { name: source.name, status: "error" as const, message: error, notes: [], data: null }
@@ -207,11 +245,76 @@ export async function runCheck(input: CheckInput): Promise<CheckResult> {
           : { name: source.name, status: "ok" as const, message: null, notes: result?.notes ?? [], data: result?.data ?? null },
     ),
     local_reports: localReports,
+    report_check: reportCheck,
+    dropped,
     trip,
   };
 }
 
+// ---------- deterministic rules for every finding ----------
+
+/** A finding that fails any of these is dropped and listed in `dropped`, whatever its source. */
+function invalid(f: Finding, now: Date): string | null {
+  if (!/^https:\/\/\S+$/.test(f.source.url)) return "no https source link (PRD §9.1: no source, no advisory)";
+  if (!f.source.name) return "no source name";
+  if (f.starts && Number.isNaN(f.starts.getTime())) return "start time does not parse";
+  if (f.ends && Number.isNaN(f.ends.getTime())) return "end time does not parse";
+  if (f.starts && f.ends && f.starts > f.ends) return "starts after it ends";
+  if (f.ends && f.ends < now) return "already over";
+  return null;
+}
+
+// ---------- context for the Claude step ----------
+
+/** Names along the trip a local report must mention to count (see reports/rules.ts matchPlace). */
+function tripPlaces(spots: Spot[], dest: Spot, destName: string): TripPlaces {
+  const path = spots.filter((s) => s.kind === "path");
+  const roads = new Map<string, Date>();
+  for (const s of path) if (s.road && s.road !== UNNAMED_ROAD && !roads.has(s.road)) roads.set(s.road, s.start);
+  const cities = new Map<string, Date>();
+  for (const s of path) if (s.zones?.city && !cities.has(s.zones.city)) cities.set(s.zones.city, s.start);
+  const counties = [...new Set(spots.map((s) => REGION.counties[s.zones?.county ?? ""]).filter((c): c is string => !!c))];
+  // "Main Beach, Laguna Beach, CA, USA" -> "Main Beach", "Laguna Beach" (plus the city weather.gov reports).
+  const names = [
+    ...destName.split(",").map((p) => p.trim()).filter((p) => p.length >= 4 && !/^(usa|united states|california)$/i.test(p) && !/\d{5}/.test(p)),
+    ...(dest.zones?.city ? [dest.zones.city] : []),
+  ];
+  return {
+    destination: { names: [...new Set(names)], county: REGION.counties[dest.zones?.county ?? ""] ?? null },
+    roads: [...roads].map(([name, at]) => ({ name, aliases: roadAliases(name), at })),
+    cities: [...cities].filter(([name]) => !names.includes(name)).map(([name, at]) => ({ name, at })),
+    counties,
+  };
+}
+
+function promptContext(trip: Trip, spots: Spot[], dest: Spot, depart: Date, arrival: Date, from: Date, to: Date, now: Date): string {
+  const places = tripPlaces(spots, dest, trip.stops[0].name);
+  return [
+    `Trip in ${REGION.name}${trip.origin ? ` from ${trip.origin.name}` : ""} to ${trip.stops[0].name}.`,
+    `Checked at ${toLocalIso(now)}. Leaves ${toLocalIso(depart)}, arrives about ${toLocalIso(arrival)}; the destination matters from ${toLocalIso(from)} to ${toLocalIso(to)}.`,
+    `Destination: ${places.destination.names.join(" / ")}${places.destination.county ? `, ${places.destination.county} County` : ""}.`,
+    `Roads on the route, in order: ${places.roads.map((r) => `${r.name} (${hhmm(r.at)})`).join("; ") || "unknown"}.`,
+    `Cities along the route: ${places.cities.map((c) => c.name).join(", ") || "none reported"}.`,
+    `Counties: ${places.counties.join(", ") || "unknown"}.`,
+  ].join("\n");
+}
+
 // ---------- steps ----------
+
+/** Check zones about this often along the route. */
+const SAMPLE_KM = 1.5;
+
+/** Keep a point about every SAMPLE_KM, plus the first and last. */
+function samplePath(path: PathPoint[]): PathPoint[] {
+  const out: PathPoint[] = [];
+  for (const p of path) {
+    const last = out[out.length - 1];
+    if (!last || haversineKm(last.lat, last.lon, p.lat, p.lon) >= SAMPLE_KM) out.push(p);
+  }
+  const end = path[path.length - 1];
+  if (end && out[out.length - 1] !== end) out.push(end);
+  return out;
+}
 
 function shiftTrip(trip: Trip, ms: number) {
   if (!ms) return;
@@ -265,28 +368,44 @@ export function isCoastalZoneName(name: string | null | undefined): boolean {
   return !!name && /coast|beach/i.test(name) && !/inland/i.test(name);
 }
 
-function classify(findings: Finding[], spots: Spot[], now: Date): { during: FindingOut[]; notDuring: FindingOut[] } {
-  const during: FindingOut[] = [];
-  const notDuring: FindingOut[] = [];
+/**
+ * Keep each finding that is in effect at some spot while the traveler is there (on the route or at the
+ * destination), or, for findings with a point area, within 10 miles of such a spot (near_route).
+ * A forecast finding is dropped at spots where an official alert of the same type is in effect.
+ */
+function classify(findings: Finding[], spots: Spot[], now: Date): { kept: FindingOut[]; inEffectAt: Map<Spot, string[]> } {
+  const kept: FindingOut[] = [];
+  const inEffectAt = new Map<Spot, string[]>();
+  const alertCovers = (type: string, s: Spot) =>
+    findings.some((a) => a.basis === "alert" && a.type === type && covers(a.area, s) && inEffect(a, s.start, s.end));
   const sorted = [...findings].sort((a, b) => (a.starts?.getTime() ?? 0) - (b.starts?.getTime() ?? 0) || a.id.localeCompare(b.id));
+
   for (const f of sorted) {
-    const touched = spots.filter((s) => covers(f.area, s));
-    const hit = touched.filter((s) => inEffect(f, s.start, s.end));
-    const out: FindingOut = {
-      ...f,
-      starts: f.starts ? toLocalIso(f.starts) : null,
-      ends: f.ends ? toLocalIso(f.ends) : null,
-      timing: timing(f, now),
-      relation: (hit.length ? hit : touched).some((s) => s.kind === "destination") ? "at_location" : "on_route",
-      where: hit.length ? describeWhere(hit) : [],
-      reason: hit.length ? null : whyNot(f, touched, now),
-    };
-    (hit.length ? during : notDuring).push(out);
+    const base = { ...f, starts: f.starts ? toLocalIso(f.starts) : null, ends: f.ends ? toLocalIso(f.ends) : null, timing: timing(f, now) };
+    const hit = spots.filter((s) => covers(f.area, s) && inEffect(f, s.start, s.end) && !(f.basis === "forecast" && alertCovers(f.type, s)));
+    if (hit.length) {
+      for (const s of hit) inEffectAt.set(s, [...(inEffectAt.get(s) ?? []), f.id]);
+      kept.push({ ...base, relation: hit.some((s) => s.kind === "destination") ? "at_location" : "on_route", where: describeWhere(hit), distance_miles: null });
+      continue;
+    }
+    // Near the route: only findings with a point area (a fire, a quake) have a distance to measure.
+    const area = f.area;
+    if (!("lat" in area) || f.basis === "forecast") continue;
+    const closest = spots
+      .filter((s) => inEffect(f, s.start, s.end))
+      .map((s) => ({ s, km: Math.max(0, haversineKm(area.lat, area.lon, s.lat, s.lon) - area.radius_km) }))
+      .sort((a, b) => a.km - b.km)[0];
+    if (closest && closest.km <= NEARBY_KM) {
+      const miles = Math.round((closest.km / 1.609) * 10) / 10;
+      const place = closest.s.kind === "destination" ? closest.s.label : `${closest.s.road} around ${hhmm(closest.s.start)}`;
+      kept.push({ ...base, relation: "near_route", where: [`${miles} miles from ${place}`], distance_miles: miles });
+    }
   }
-  return { during, notDuring };
+  return { kept, inEffectAt };
 }
 
 function covers(area: Area, s: Spot): boolean {
+  if ("place" in area) return false; // matched by name in the reports step, not by map
   if ("zones" in area) {
     return [s.zones?.forecastZone, s.zones?.county, s.zones?.fireWeatherZone, s.marineZone].some((z) => !!z && area.zones.includes(z));
   }
@@ -326,29 +445,21 @@ function describeWhere(allSpots: Spot[]): string[] {
   return out;
 }
 
-/** Why a finding doesn't touch the traveler: not on the route, ends before they get there, or starts after. */
-function whyNot(f: Finding, touched: Spot[], now: Date): string {
-  if (touched.length === 0) return "does not cover your route or destination";
-  const first = new Date(Math.min(...touched.map((s) => s.start.getTime())));
-  const last = new Date(Math.max(...touched.map((s) => s.end.getTime())));
-  if (f.ends && f.ends < first) {
-    return `${f.ends < now ? "ended" : "ends"} ${dayLabel(f.ends)}, ${duration(first.getTime() - f.ends.getTime())} before you get there`;
-  }
-  if (f.starts && f.starts > last) {
-    return `starts ${dayLabel(f.starts)}, ${duration(f.starts.getTime() - last.getTime())} after you have passed through`;
-  }
-  return "does not overlap your time in this area";
-}
-
+/** Run each search, merge results by URL (keeping the best score), most relevant first. */
 async function searchDestination(
-  query: string,
+  queries: string[],
   place: string,
   apiKey: string | undefined,
 ): Promise<SearchOut | { skipped: string } | { error: string }> {
   try {
-    const response = await searchPlace(query, apiKey);
-    if (!response) return { skipped: "TAVILY_API_KEY is not set. Add it to hazards/.env (see .env.example)." };
-    return { place, query, options: SEARCH_OPTIONS, results: response.results.map((r) => ({ ...r, source_type: sourceType(r.url) })) };
+    const responses = await Promise.all(queries.map((q) => searchPlace(q, apiKey)));
+    if (responses.some((r) => !r)) return { skipped: "TAVILY_API_KEY is not set. Add it to hazards/.env (see .env.example)." };
+    const byUrl = new Map<string, SearchOut["results"][number]>();
+    for (const r of responses.flatMap((x) => x!.results)) {
+      const prev = byUrl.get(r.url);
+      if (!prev || r.score > prev.score) byUrl.set(r.url, { ...r, source_type: sourceType(r.url) });
+    }
+    return { place, queries, options: SEARCH_OPTIONS, results: [...byUrl.values()].sort((a, b) => b.score - a.score) };
   } catch (e) {
     return { error: errorText(e) };
   }

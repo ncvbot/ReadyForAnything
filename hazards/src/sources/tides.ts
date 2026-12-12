@@ -54,6 +54,7 @@ export const tides: HazardSource = {
       .map((p) => ({
         id: `noaa-tide-${station.id}-${p.t.replace(/\D/g, "")}`,
         type: "flood",
+        basis: "prediction",
         title: `King tide ${p.feet} ft`,
         severity: "heads_up",
         verification: "official",

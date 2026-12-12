@@ -22,11 +22,18 @@ export const nwsAlerts: HazardSource = {
     if (results.every((r) => "error" in r)) throw new Error(results.map((r) => `${r.zone}: ${"error" in r ? r.error : ""}`).join("; "));
 
     // One alert can cover several zones on the route: keep it once.
+    // Only real, live messages: drop tests, exercises, drafts and cancellations.
     const byId = new Map<string, Finding>();
+    let skipped = 0;
     for (const r of results) {
       if ("error" in r) notes.push(`Could not get alerts for zone ${r.zone}: ${r.error}`);
-      else for (const a of r.alerts ?? []) if (!byId.has(a.id)) byId.set(a.id, toFinding(a, r.zone));
+      else
+        for (const a of r.alerts ?? []) {
+          if (a.status !== "Actual" || a.messageType === "Cancel") skipped++;
+          else if (!byId.has(a.id)) byId.set(a.id, toFinding(a, r.zone));
+        }
     }
+    if (skipped) notes.push(`Left out ${skipped} alert message(s) that were tests, exercises, drafts or cancellations.`);
     return { findings: [...byId.values()], notes, data: { zones_checked: zones } };
   },
 };
@@ -36,6 +43,7 @@ function toFinding(a: NwsAlert, queriedZone: string): Finding {
   return {
     id: a.id,
     type: hazardType(a.event),
+    basis: "alert",
     title: a.event,
     severity: /warning|evacuat|emergency/i.test(a.event) || a.severity === "Extreme" ? "take_action" : "heads_up",
     verification: "official",

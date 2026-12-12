@@ -56,7 +56,13 @@ async function main() {
     dataSource = `recording ${values.replay} (recorded ${dayLabel(now)}; "now" is frozen at that time)`;
   }
 
-  const result = await runCheck({ trip, depart: values.depart, now, tavilyKey: process.env.TAVILY_API_KEY });
+  const result = await runCheck({
+    trip,
+    depart: values.depart,
+    now,
+    tavilyKey: process.env.TAVILY_API_KEY,
+    anthropicKey: process.env.ANTHROPIC_API_KEY,
+  });
   printSummary(result, values.record ? `live, recording to ${values.record}` : dataSource);
 
   const outFile = path.join(ROOT, "out", `${result.trip_id.replace(/[^A-Za-z0-9_-]/g, "_")}.json`);

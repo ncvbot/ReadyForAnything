@@ -1,5 +1,6 @@
 // The common shape every hazard source reports in. hazards.ts treats all sources the same:
-// it runs each one, then sorts every finding into "during your trip" / "not during your trip".
+// it runs each one, then keeps the findings that touch the trip (on the route, at the destination,
+// or within 10 miles) while the traveler is there.
 // To add a hazard (earthquakes, wildfire incidents, air quality, road closures, forecast risk),
 // write a HazardSource in this folder and add it to SOURCES in hazards.ts.
 import type { PointInfo } from "../nws.js";
@@ -37,14 +38,27 @@ export interface Spot {
   error?: string;
 }
 
-/** Where a finding applies: a set of weather.gov zone ids, or a radius around a point. */
-export type Area = { zones: string[] } | { lat: number; lon: number; radius_km: number };
+/**
+ * Where a finding applies: a set of weather.gov zone ids, a radius around a point, or (for local reports)
+ * only a place as the source describes it, which is matched by name rather than by map.
+ */
+export type Area = { zones: string[] } | { lat: number; lon: number; radius_km: number } | { place: string };
+
+/** PRD §7.4 / §22: "near your route" means within 10 miles of it. */
+export const NEARBY_KM = 16.09;
+
+/**
+ * What a finding rests on. Where an official alert of the same hazard type is in effect, a forecast
+ * finding is dropped: the alert says it with authority.
+ */
+export type Basis = "alert" | "forecast" | "incident" | "prediction" | "report";
 
 export interface Finding {
   id: string;
   type: HazardType;
+  basis: Basis;
   title: string; // as the source names it, e.g. "Wind Advisory"
-  severity: "heads_up" | "take_action"; // PRD §8: warnings and evacuations are take_action
+  severity: "heads_up" | "take_action"; // PRD §8: warnings, evacuations and active fires nearby are take_action
   verification: "official" | "reported"; // PRD §9.4
   source: { name: string; url: string };
   starts: Date | null;

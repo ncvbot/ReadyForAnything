@@ -24,7 +24,7 @@ interface OsrmResponse {
 /** One leg from `from` to `to`, leaving at `departAt`, sampled every ~1.5 km with ETA and road name. */
 export async function fillPathFromOsrm(from: Place, to: Place, departAt: Date): Promise<PathPoint[]> {
   const url = `${OSRM}/${from.lon},${from.lat};${to.lon},${to.lat}?overview=full&geometries=geojson&steps=true`;
-  const data = await getJson<OsrmResponse>(url);
+  const data = await getJson<OsrmResponse>(url, {}, trimOsrm);
   const route = data.routes?.[0];
   if (data.code !== "Ok" || !route) throw new Error(`OSRM: ${data.code} ${data.message ?? ""}`);
 
@@ -68,6 +68,19 @@ export async function fillPathFromOsrm(from: Place, to: Place, departAt: Date): 
 }
 
 export const UNNAMED_ROAD = "(unnamed road)";
+
+/** Recordings keep only the step fields used above (the full response repeats the geometry). */
+export function trimOsrm(d: OsrmResponse): OsrmResponse {
+  return {
+    code: d.code,
+    message: d.message,
+    routes: d.routes?.slice(0, 1).map((r) => ({
+      legs: r.legs.map((l) => ({
+        steps: l.steps.map((s) => ({ name: s.name, ref: s.ref, distance: s.distance, duration: s.duration, geometry: { coordinates: s.geometry.coordinates } })),
+      })),
+    })),
+  };
+}
 
 function roadName(step: OsrmStep): string {
   const name = step.name?.trim();

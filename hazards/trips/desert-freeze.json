@@ -1,0 +1,7 @@
+{
+  "trip_id": "desert-freeze",
+  "depart_at": "2026-12-13T07:00:00-08:00",
+  "origin": { "name": "Palm Springs", "lat": 33.8303, "lon": -116.5453 },
+  "stops": [{ "name": "Yucca Valley", "lat": 34.1142, "lon": -116.4322 }],
+  "path": []
+}

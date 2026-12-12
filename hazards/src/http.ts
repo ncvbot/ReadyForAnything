@@ -1,8 +1,11 @@
 import { recorded } from "./recorder.js";
 
-/** GET JSON (recordable). One retry on network errors and 5xx responses, 20 s timeout. */
-export function getJson<T>(url: string, headers: Record<string, string> = {}): Promise<T> {
-  return recorded(`GET ${url}`, () => fetchJson<T>(url, headers));
+/**
+ * GET JSON (recordable). One retry on network errors and 5xx responses, 20 s timeout.
+ * `forRecording` keeps only what the caller reads, so recordings stay small; it must keep every field used.
+ */
+export function getJson<T>(url: string, headers: Record<string, string> = {}, forRecording?: (body: T) => T): Promise<T> {
+  return recorded(`GET ${url}`, () => fetchJson<T>(url, headers), forRecording);
 }
 
 /** GET JSON without recording. Use getJson unless the caller records a smaller derived answer itself. */

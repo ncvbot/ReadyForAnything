@@ -18,7 +18,10 @@ export interface Recording {
   responses: Record<string, unknown>;
 }
 
-type State = { kind: "live" } | { kind: "record"; rec: Recording } | { kind: "replay"; rec: Recording };
+type State =
+  | { kind: "live" }
+  | { kind: "record"; rec: Recording }
+  | { kind: "replay"; rec: Recording; liveFor?: (key: string) => boolean };
 let state: State = { kind: "live" };
 
 export function startRecording(now: Date, note?: string): Recording {
@@ -27,8 +30,13 @@ export function startRecording(now: Date, note?: string): Recording {
   return rec;
 }
 
-export function useRecording(rec: Recording) {
-  state = { kind: "replay", rec };
+/**
+ * Replay a recording. `liveFor` lets a few keys missing from it be called live and added to it, which is
+ * only sound for calls whose answer depends on nothing but their input (the Claude calls), never for data
+ * sources, whose answer depends on when they are asked.
+ */
+export function useRecording(rec: Recording, liveFor?: (key: string) => boolean) {
+  state = { kind: "replay", rec, liveFor };
 }
 
 export function goLive() {
@@ -43,8 +51,11 @@ export const isReplaying = () => state.kind === "replay";
  */
 export async function recorded<T>(key: string, live: () => Promise<T>, forRecording?: (value: T) => T): Promise<T> {
   if (state.kind === "replay") {
-    if (!(key in state.rec.responses)) throw new Error(`not in the recording: ${key}`);
-    return structuredClone(state.rec.responses[key]) as T;
+    if (key in state.rec.responses) return structuredClone(state.rec.responses[key]) as T;
+    if (!state.liveFor?.(key)) throw new Error(`not in the recording: ${key}`);
+    const value = await live();
+    state.rec.responses[key] = structuredClone(forRecording ? forRecording(value) : value);
+    return value;
   }
   const value = await live();
   if (state.kind === "record") state.rec.responses[key] = structuredClone(forRecording ? forRecording(value) : value);

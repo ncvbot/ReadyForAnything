@@ -1,0 +1,7 @@
+{
+  "trip_id": "malibu-canyon",
+  "depart_at": "2026-12-13T07:30:00-08:00",
+  "origin": { "name": "Woodland Hills", "lat": 34.1683, "lon": -118.6059 },
+  "stops": [{ "name": "Zuma Beach", "lat": 34.0152, "lon": -118.8228 }],
+  "path": []
+}

@@ -10,15 +10,18 @@ export interface Place {
 export interface Stop extends Place {
   /** Optional: arrival time (ISO with offset). Default: the ETA at the end of the path. */
   arrive_at?: string;
+  /** Ignored (the routing step sends null; trips are A to B with no stay length). */
+  leave_at?: string | null;
   /** Optional: Tavily query for this place. Default is built from the place name. */
   search_query?: string;
 }
 
+/** One point of the route, as the routing step (branch feat/route-map) produces it. */
 export interface PathPoint {
   lat: number;
   lon: number;
   eta: string; // ISO time with offset
-  road: string;
+  road: string | null; // routing may join two names ("I 405 North / San Diego Freeway"); null for the last few metres
 }
 
 export interface Trip {

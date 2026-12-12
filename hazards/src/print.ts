@@ -4,7 +4,7 @@ import { ARRIVAL_BUFFER_H } from "./hazards.js";
 import { dayLabel, hhmm } from "./time.js";
 
 export function printSummary(r: CheckResult, dataSource: string) {
-  const all = [...r.findings.during_trip, ...r.findings.not_during_trip];
+  const all = r.findings;
   const titleOf = (id: string) => all.find((f) => f.id === id)?.title ?? id;
   const path = r.points.filter((p) => p.kind === "path");
   const dest = r.points.find((p) => p.kind === "destination")!;
@@ -47,21 +47,40 @@ export function printSummary(r: CheckResult, dataSource: string) {
 
   const reports = r.local_reports;
   if ("results" in reports) {
-    console.log(`  Local reports: "${reports.query}" (last day, pages fetched within ${reports.options.maxAgeHours} h): ${reports.results.length} result(s)`);
+    console.log(`  Local reports (past week, pages fetched within ${reports.options.maxAgeHours} h): ${reports.results.length} result(s) from ${reports.queries.map((q) => `"${q}"`).join(", ")}`);
     reports.results.forEach((res, i) => {
-      console.log(`    ${i + 1}. [${res.source_type}] ${res.title}`);
+      console.log(`    ${i + 1}. [${res.source_type}, relevance ${res.score.toFixed(2)}] ${res.title}`);
       console.log(`       ${res.url}${res.publishedDate ? `  (published ${res.publishedDate})` : ""}`);
       console.log(`       ${snip(res.content, 200)}`);
     });
   } else console.log(`  Local reports: ${"error" in reports ? `failed: ${reports.error}` : `skipped: ${reports.skipped}`}`);
 
-  heading("During your trip");
-  if (r.findings.during_trip.length === 0) console.log("  Nothing found.");
-  for (const f of r.findings.during_trip) printFinding(f, `Where     ${f.where.join("; ")}`);
+  // PRD §7.4 trip results: at your destination, on your route, near your route (within 10 miles).
+  const sections: [string, FindingOut["relation"]][] = [
+    ["At your destination", "at_location"],
+    ["On your route", "on_route"],
+    ["Near your route (within 10 miles)", "near_route"],
+  ];
+  if (all.length === 0) {
+    heading("Advisories for this trip");
+    console.log("  Nothing found for this route and time.");
+  }
+  for (const [title, relation] of sections) {
+    const list = all.filter((f) => f.relation === relation);
+    if (list.length === 0) continue;
+    heading(title);
+    for (const f of list) printFinding(f, `Where     ${f.where.join("; ")}`);
+  }
 
-  heading("Active, but not during your trip");
-  if (r.findings.not_during_trip.length === 0) console.log("  None.");
-  for (const f of r.findings.not_during_trip) printFinding(f, `Why not   ${f.reason}`);
+  heading("Local reports: Claude reads, rules check, Claude verifies");
+  const rc = r.report_check;
+  if ("audit" in rc) {
+    const a = rc.audit;
+    console.log(`  Model ${a.model}. Pages read ${a.pages.filter((p) => p.read).length} of ${a.pages.length}; items extracted ${a.extracted.length}; kept ${rc.findings.length}.`);
+    for (const p of a.pages.filter((p) => !p.read)) console.log(`    page skipped: ${p.url} (${p.reason})`);
+    for (const x of a.rejected) console.log(`    dropped by ${x.stage}: "${x.title}" (${x.reason})`);
+  } else console.log(`  ${"error" in rc ? `failed: ${rc.error}` : `skipped: ${rc.skipped}`}`);
+  for (const d of r.dropped) console.log(`  dropped by rules: ${d.title} [${d.source}] (${d.reason})`);
 
   heading("Sources checked");
   for (const s of r.sources) {
@@ -72,7 +91,7 @@ export function printSummary(r: CheckResult, dataSource: string) {
 
 function printFinding(f: FindingOut, extra: string) {
   const level = f.severity === "take_action" ? "take action" : "heads up";
-  console.log(`  • ${f.title}  [${f.type}, ${level}, ${f.verification}]  ${f.timing}`);
+  console.log(`  • ${f.title}  [${f.type}, ${level}, ${f.verification} ${f.basis}]  ${f.timing}`);
   console.log(`      ${extra}`);
   console.log(`      Source    ${f.source.name}  ${f.source.url}`);
   if (f.summary) console.log(`      Summary   ${snip(f.summary, 300)}`);

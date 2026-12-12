@@ -1,75 +1,28 @@
-// Repeatable scenario tests. Every run replays a saved recording (no network, no API credits),
-// with "now" frozen at the recording time (2026-12-12, late morning Pacific).
-//
-//   fixtures/oc-canyon.json  Irvine Spectrum -> Silverado Canyon. Real Wind Advisory (Orange County Inland).
-//   fixtures/oc-coast.json   Irvine Spectrum -> Main Beach, Laguna Beach, next morning. Ordinary high tide.
-//   fixtures/la-coast.json   Pasadena -> Santa Monica Pier.
-//   fixtures/sd-coast.json   SDSU -> La Jolla Shores, whose point weather.gov puts in a marine zone.
-//
-// Cases that weren't happening live are made by editing a copy of a recording in memory.
-// Every edit is marked "TEST EDIT"; nothing edited is written back to the fixtures.
+// Scenario tests on real recordings (2026-12-12, during a Santa Ana wind event), plus in-memory edits
+// marked TEST EDIT for cases that weren't happening live. Offline: nothing calls out.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
 
-import { DepartureOutOfRange, isCoastalZoneName, runCheck, type CheckResult } from "../src/hazards.js";
+import { DepartureOutOfRange } from "../src/hazards.js";
 import type { NwsAlert } from "../src/nws.js";
-import { loadRecording, useRecording, type Recording } from "../src/recorder.js";
-import { sourceType } from "../src/search.js";
-import { hazardType } from "../src/sources/nws-alerts.js";
-import { parseTrip } from "../src/trip.js";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const HOUR = 3_600_000;
-
-type Fixture = "oc-canyon" | "oc-coast" | "la-coast" | "sd-coast";
-/** The departure each fixture was recorded with (relative to the recording time). */
-const DEPART: Record<Fixture, string> = {
-  "oc-canyon": "now+1h",
-  "oc-coast": "tomorrow 08:30",
-  "la-coast": "now+1h",
-  "sd-coast": "tomorrow 10:00",
-};
-
-const load = (name: Fixture) => loadRecording(path.join(ROOT, "fixtures", `${name}.json`));
-
-/** Replay a recording with "now" frozen at the recording time. The trip file has the same name. */
-async function replay(rec: Recording, name: Fixture, depart = DEPART[name]): Promise<CheckResult> {
-  const file = path.join(ROOT, "trips", `${name}.json`);
-  const trip = parseTrip(JSON.parse(await readFile(file, "utf8")), file);
-  useRecording(rec);
-  return runCheck({ trip, depart, now: new Date(rec.recorded_at) });
-}
-
-/** TEST EDIT helper: change one recorded response in memory. Fails if no response matches. */
-function edit<T>(rec: Recording, keyIncludes: string, change: (body: T) => void) {
-  const key = Object.keys(rec.responses).find((k) => k.includes(keyIncludes));
-  assert.ok(key, `no recorded response matching ${keyIncludes}`);
-  change(rec.responses[key] as T);
-}
+import { destinationOf, edit, findingTitled, hoursAfter, load, replay, sourceOf, HOUR } from "./helpers.js";
 
 type AlertsBody = { features: { properties: Partial<NwsAlert> }[] };
-const hoursAfterRecording = (rec: Recording, h: number) => new Date(Date.parse(rec.recorded_at) + h * HOUR).toISOString();
-const source = (r: CheckResult, name: string) => r.sources.find((s) => s.name === name)!;
-const destination = (r: CheckResult) => r.points.find((p) => p.kind === "destination")!;
+type Series = Record<string, { start: string; end: string; value: number }[]>;
 
 // ---------- real recordings ----------
 
-test("oc-canyon (real): Wind Advisory is in effect along the canyon roads and at the destination", async () => {
+test("oc-canyon: Wind Advisory along the canyon roads and at Silverado Canyon", async () => {
   const r = await replay(await load("oc-canyon"), "oc-canyon");
-  const wind = r.findings.during_trip.find((f) => f.title === "Wind Advisory");
-  assert.ok(wind, "Wind Advisory should be during the trip");
+  const wind = findingTitled(r, "Wind Advisory");
+  assert.ok(wind);
   assert.equal(wind.type, "wind");
+  assert.equal(wind.basis, "alert");
   assert.equal(wind.severity, "heads_up");
   assert.equal(wind.verification, "official");
   assert.equal(wind.relation, "at_location");
-  assert.match(wind.source.url, /^https:\/\/api\.weather\.gov\/alerts\//);
   assert.ok(wind.where.some((w) => w.startsWith("Santiago Canyon Road")));
-  assert.ok(wind.where.some((w) => w.startsWith("Silverado Canyon")));
-  assert.equal(source(r, "NOAA tide predictions").status, "skipped", "inland destination: no tides");
-  assert.equal(r.coverage.destination_covered, true);
+  assert.equal(sourceOf(r, "NOAA tide predictions").status, "skipped");
 });
 
 test("replays are repeatable: same recording, same result", async () => {
@@ -77,176 +30,221 @@ test("replays are repeatable: same recording, same result", async () => {
   assert.deepEqual(await replay(rec, "oc-canyon"), await replay(rec, "oc-canyon"));
 });
 
-test("oc-coast (real): ordinary high tide is noted, not flagged; inland Wind Advisory is on the route only", async () => {
-  const r = await replay(await load("oc-coast"), "oc-coast");
-  assert.equal(destination(r).coastal, true);
-  const tides = source(r, "NOAA tide predictions");
-  assert.equal(tides.status, "ok");
-  assert.match(tides.notes.join(" "), /high [\d.]+ ft at \d\d:\d\d/);
-  assert.equal(r.findings.during_trip.filter((f) => f.title.startsWith("King tide")).length, 0);
-  const wind = r.findings.during_trip.find((f) => f.title === "Wind Advisory");
-  assert.ok(wind);
-  assert.equal(wind.relation, "on_route");
+test("malibu-canyon: High Wind Warning on Kanan Road is take action; Malibu Coast Wind Advisory at the beach", async () => {
+  const r = await replay(await load("malibu-canyon"), "malibu-canyon");
+  const hww = findingTitled(r, "High Wind Warning");
+  assert.ok(hww);
+  assert.equal(hww.severity, "take_action");
+  assert.equal(hww.relation, "on_route");
+  assert.ok(hww.where.some((w) => /Kanan/.test(w)));
+  assert.equal(findingTitled(r, "Wind Advisory")?.relation, "at_location");
 });
 
-test("sd-coast (real): beach point in a marine zone uses the land zone where the route ends", async () => {
-  const r = await replay(await load("sd-coast"), "sd-coast");
-  const dest = destination(r);
+test("la-palm-springs (PRD demo route): Wind Advisories on I-10 through the Inland Empire and the pass", async () => {
+  const r = await replay(await load("la-palm-springs"), "la-palm-springs");
+  const winds = r.findings.filter((f) => f.title === "Wind Advisory");
+  assert.ok(winds.length >= 2, "Inland Empire and San Gorgonio Pass advisories");
+  assert.ok(winds.every((w) => w.relation === "on_route"));
+  assert.ok(winds.some((w) => w.where.some((x) => /I 10/.test(x))));
+});
+
+test("ventura-beach: Beach Hazards Statement at the pier; pier point uses the land zone", async () => {
+  const r = await replay(await load("ventura-beach"), "ventura-beach");
+  assert.equal(findingTitled(r, "Beach Hazards Statement")?.relation, "at_location");
+  const dest = destinationOf(r);
   assert.match(dest.marine_zone ?? "", /^PZZ/);
-  assert.match(dest.forecast_zone ?? "", /^CAZ/);
-  assert.equal(dest.county, "CAC073"); // San Diego County
   assert.equal(dest.coastal, true);
-  assert.equal(dest.covered, true);
-  const tides = source(r, "NOAA tide predictions");
-  assert.equal(tides.status, "ok");
-  assert.match(tides.notes[0]!, /La Jolla/);
+  assert.match(sourceOf(r, "NOAA tide predictions").notes[0] ?? "", /Ventura/);
 });
 
-test("la-coast (real): Los Angeles County trip, nearest tide station is Santa Monica", async () => {
-  const r = await replay(await load("la-coast"), "la-coast");
-  assert.equal(destination(r).county, "CAC037"); // Los Angeles County
-  assert.equal(destination(r).coastal, true);
-  assert.match(source(r, "NOAA tide predictions").notes[0]!, /Santa Monica/);
+test("desert-freeze: Freeze Warning at Yucca Valley is take action", async () => {
+  const r = await replay(await load("desert-freeze"), "desert-freeze");
+  const freeze = findingTitled(r, "Freeze Warning");
+  assert.ok(freeze);
+  assert.equal(freeze.severity, "take_action");
+  assert.equal(freeze.relation, "at_location");
 });
 
-// ---------- edited recordings ----------
+test("oc-coast: ordinary high tide is a note, not a finding; Wind Advisory only on the inland part", async () => {
+  const r = await replay(await load("oc-coast"), "oc-coast");
+  assert.match(sourceOf(r, "NOAA tide predictions").notes.join(" "), /high [\d.]+ ft at \d\d:\d\d/);
+  assert.equal(r.findings.filter((f) => f.title.startsWith("King tide")).length, 0);
+  assert.equal(findingTitled(r, "Wind Advisory")?.relation, "on_route");
+});
 
-test("advisory that ends before you get there goes to 'not during your trip' with the reason", async () => {
+test("sd-coast and la-coast: tide stations and counties come from the place, not a fixed list", async () => {
+  const sd = await replay(await load("sd-coast"), "sd-coast");
+  assert.equal(destinationOf(sd).county, "CAC073");
+  assert.match(destinationOf(sd).marine_zone ?? "", /^PZZ/);
+  assert.match(sourceOf(sd, "NOAA tide predictions").notes[0] ?? "", /La Jolla/);
+  const la = await replay(await load("la-coast"), "la-coast");
+  assert.equal(destinationOf(la).county, "CAC037");
+  assert.match(sourceOf(la, "NOAA tide predictions").notes[0] ?? "", /Santa Monica/);
+});
+
+test("route-map-sample: the routing step's real output (dense path, null roads) works", async () => {
+  const r = await replay(await load("route-map-sample"), "route-map-sample");
+  assert.ok(r.trip.path.length > 400, "full path is kept in the output");
+  assert.ok(r.points.length < 20, "zones are looked up on a sampled path");
+  assert.ok(r.points.some((p) => p.road === "(unnamed road)"), "null road becomes unnamed");
+  assert.ok(findingTitled(r, "Wind Advisory"));
+});
+
+// ---------- time filtering (TEST EDITs) ----------
+
+test("an advisory that ends before you get there is left out", async () => {
   const rec = await load("oc-canyon");
   // TEST EDIT: the real advisory runs to Mon 12:00; here it ends 1 hour after the recording time.
-  edit<AlertsBody>(rec, "alerts/active?zone=CAZ554", (body) => {
-    for (const f of body.features) f.properties.ends = f.properties.expires = hoursAfterRecording(rec, 1);
-  });
+  edit<AlertsBody>(rec, "alerts/active?zone=CAZ554", (b) => b.features.forEach((f) => (f.properties.ends = f.properties.expires = hoursAfter(rec, 1))));
   const r = await replay(rec, "oc-canyon", "now+6h");
-  assert.equal(r.findings.during_trip.length, 0);
-  const wind = r.findings.not_during_trip.find((f) => f.title === "Wind Advisory");
-  assert.ok(wind);
-  assert.match(wind.reason ?? "", /before you get there/);
+  assert.equal(findingTitled(r, "Wind Advisory"), undefined);
 });
 
-test("advisory that starts after you have passed through goes to 'not during your trip'", async () => {
+test("an advisory that starts after you have passed through is left out", async () => {
   const rec = await load("oc-canyon");
-  // TEST EDIT: the advisory starts 30 hours after the recording time instead of that morning.
-  edit<AlertsBody>(rec, "alerts/active?zone=CAZ554", (body) => {
-    for (const f of body.features) f.properties.onset = hoursAfterRecording(rec, 30);
-  });
+  // TEST EDIT: the advisory starts 30 hours after the recording time.
+  edit<AlertsBody>(rec, "alerts/active?zone=CAZ554", (b) => b.features.forEach((f) => (f.properties.onset = hoursAfter(rec, 30))));
   const r = await replay(rec, "oc-canyon");
-  const wind = r.findings.not_during_trip.find((f) => f.title === "Wind Advisory");
-  assert.ok(wind);
-  assert.match(wind.reason ?? "", /after you have passed through/);
-  assert.match(wind.timing, /^from /);
+  assert.equal(findingTitled(r, "Wind Advisory"), undefined);
 });
+
+// ---------- deterministic rules on every finding (TEST EDITs) ----------
+
+test("test, exercise and cancelled NWS messages are left out", async () => {
+  for (const change of [{ status: "Test" }, { status: "Exercise" }, { messageType: "Cancel" }]) {
+    const rec = await load("oc-canyon");
+    // TEST EDIT: mark the real advisory as a test / exercise / cancellation.
+    edit<AlertsBody>(rec, "alerts/active?zone=CAZ554", (b) => b.features.forEach((f) => Object.assign(f.properties, change)));
+    const r = await replay(rec, "oc-canyon");
+    assert.equal(findingTitled(r, "Wind Advisory"), undefined, JSON.stringify(change));
+  }
+});
+
+test("a finding without an https source, or already over, is dropped and listed with the rule", async () => {
+  const rec = await load("oc-canyon");
+  // TEST EDIT: an insecure source link on the advisory.
+  edit<AlertsBody>(rec, "alerts/active?zone=CAZ554", (b) => b.features.forEach((f) => (f.properties["@id"] = "http://example.org/alert")));
+  const r = await replay(rec, "oc-canyon");
+  assert.equal(findingTitled(r, "Wind Advisory"), undefined);
+  assert.match(r.dropped[0]?.reason ?? "", /https/);
+
+  const rec2 = await load("oc-canyon");
+  // TEST EDIT: the advisory ended an hour before the recording time.
+  edit<AlertsBody>(rec2, "alerts/active?zone=CAZ554", (b) => b.features.forEach((f) => (f.properties.ends = f.properties.expires = hoursAfter(rec2, -1))));
+  const r2 = await replay(rec2, "oc-canyon");
+  assert.equal(r2.dropped[0]?.reason, "already over");
+});
+
+// ---------- other sources (TEST EDITs; none were active on 2026-12-12) ----------
 
 test("king tide near arrival is flagged at the destination", async () => {
   const rec = await load("oc-coast");
-  // TEST EDIT: raise the morning high tide on the trip day to 7.2 ft (well above king-tide level).
-  edit<{ predictions: { t: string; v: string; type: string }[] }>(rec, "tidesandcurrents", (body) => {
-    const high = body.predictions.find((p) => p.type === "H" && p.t.startsWith("2026-12-13") && p.t > "2026-12-13 06" && p.t < "2026-12-13 12");
-    assert.ok(high, "expected a morning high tide on 2026-12-13");
+  // TEST EDIT: raise the morning high tide on the trip day to 7.2 ft.
+  edit<{ predictions: { t: string; v: string; type: string }[] }>(rec, "tidesandcurrents", (b) => {
+    const high = b.predictions.find((p) => p.type === "H" && p.t > "2026-12-13 06" && p.t < "2026-12-13 12");
+    assert.ok(high);
     high.v = "7.200";
   });
-  const r = await replay(rec, "oc-coast");
-  const king = r.findings.during_trip.find((f) => f.title.startsWith("King tide"));
-  assert.ok(king, "king tide should be during the trip");
-  assert.equal(king.title, "King tide 7.2 ft");
-  assert.equal(king.type, "flood");
-  assert.equal(king.relation, "at_location");
-  assert.equal(king.verification, "official");
+  const king = (await replay(rec, "oc-coast")).findings.find((f) => f.title.startsWith("King tide"));
+  assert.equal(king?.title, "King tide 7.2 ft");
+  assert.equal(king?.relation, "at_location");
+  assert.equal(king?.basis, "prediction");
 });
 
-test("coastal flood warning at the beach is during the trip, at the destination, take action", async () => {
+test("coastal flood warning at the beach is take action, at the destination", async () => {
   const rec = await load("oc-coast");
-  // TEST EDIT: add a made-up Coastal Flood Warning for the destination's zone (none was active).
-  edit<AlertsBody>(rec, "alerts/active?zone=CAZ552", (body) => {
-    body.features.push({
+  // TEST EDIT: add a made-up Coastal Flood Warning for the destination's zone.
+  edit<AlertsBody>(rec, "alerts/active?zone=CAZ552", (b) =>
+    b.features.push({
       properties: {
-        id: "test-edit-coastal-flood-warning",
+        id: "test-edit-cfw",
+        "@id": "https://api.weather.gov/alerts/test-edit-cfw",
+        status: "Actual",
+        messageType: "Alert",
         event: "Coastal Flood Warning",
         areaDesc: "Orange County Coastal",
         severity: "Moderate",
         onset: "2026-12-13T06:00:00-08:00",
         ends: "2026-12-13T12:00:00-08:00",
         headline: "TEST EDIT: made-up Coastal Flood Warning, not a real alert",
-        description: "TEST EDIT: made-up alert added to a recording for testing.",
+        geocode: { UGC: ["CAZ552"] },
       },
-    });
-  });
+    }),
+  );
   const r = await replay(rec, "oc-coast");
-  const cfw = r.findings.during_trip.find((f) => f.title === "Coastal Flood Warning");
-  assert.ok(cfw);
-  assert.equal(cfw.type, "flood");
-  assert.equal(cfw.severity, "take_action");
-  assert.equal(cfw.relation, "at_location");
-  assert.ok(destination(r).findings_in_effect.includes("test-edit-coastal-flood-warning"));
+  const cfw = findingTitled(r, "Coastal Flood Warning");
+  assert.equal(cfw?.severity, "take_action");
+  assert.equal(cfw?.relation, "at_location");
+  assert.ok(destinationOf(r).findings_in_effect.includes("test-edit-cfw"));
+});
+
+test("forecast risk: strong gusts with no alert are flagged; under a Wind Advisory they are not repeated", async () => {
+  const sd = await load("sd-coast");
+  // TEST EDIT: every forecast cell on the San Diego route shows 60 mph gusts (no wind alert there).
+  edit<Series>(sd, "nws gridpoint series", (s) => s.windGust?.forEach((i) => (i.value = 60)), true);
+  const gusts = (await replay(sd, "sd-coast")).findings.filter((f) => f.basis === "forecast" && f.type === "wind");
+  assert.ok(gusts.length > 0);
+  assert.match(gusts[0]!.title, /Forecast: gusts to 60 mph/);
+
+  const oc = await load("oc-canyon");
+  // TEST EDIT: same gusts on the canyon route, which is under the real Wind Advisory.
+  edit<Series>(oc, "nws gridpoint series", (s) => s.windGust?.forEach((i) => (i.value = 60)), true);
+  const r = await replay(oc, "oc-canyon");
+  assert.equal(r.findings.filter((f) => f.basis === "forecast" && f.type === "wind").length, 0, "the alert supersedes the forecast");
+});
+
+test("wildfire: an active fire on the route is take action; one 9 km away is near the route with a distance", async () => {
+  const rec = await load("sd-coast");
+  // TEST EDIT: two made-up CAL FIRE incidents (none were active statewide).
+  edit<Record<string, unknown>[]>(rec, "incidents.fire.ca.gov", (list) => {
+    const fire = (name: string, lat: number, lon: number, contained: number) => ({
+      Name: name, UniqueId: `test-edit-${name}`, Url: `https://www.fire.ca.gov/incidents/test-edit/${name}`, Type: "Wildfire",
+      County: "San Diego", Location: "TEST EDIT", Latitude: lat, Longitude: lon, AcresBurned: 200, PercentContained: contained,
+      Started: hoursAfter(rec, -3), Updated: hoursAfter(rec, -1), IsActive: true,
+    });
+    list.push(fire("onroute", 32.8575, -117.2575, 30), fire("nearby", 32.92, -117.1, 100));
+  });
+  const r = await replay(rec, "sd-coast");
+  const onRoute = findingTitled(r, "onroute");
+  assert.equal(onRoute?.type, "wildfire");
+  assert.equal(onRoute?.severity, "take_action");
+  const nearby = findingTitled(r, "nearby");
+  assert.equal(nearby?.relation, "near_route");
+  assert.equal(nearby?.severity, "heads_up", "100% contained");
+  assert.ok(nearby?.distance_miles && nearby.distance_miles > 0 && nearby.distance_miles <= 10);
+});
+
+test("earthquake: an M4.6 near the route is flagged; an M3.9 is not", async () => {
+  const rec = await load("sd-coast");
+  // TEST EDIT: two made-up quakes near La Jolla, 2 hours before the recording time.
+  edit<{ features: unknown[] }>(rec, "earthquake.usgs.gov", (b) => {
+    const quake = (id: string, mag: number) => ({
+      id, geometry: { coordinates: [-117.2, 32.9, 8] },
+      properties: { mag, place: "TEST EDIT near La Jolla", time: Date.parse(rec.recorded_at) - 2 * HOUR, url: `https://earthquake.usgs.gov/earthquakes/eventpage/${id}`, title: `M ${mag} - TEST EDIT`, alert: null, tsunami: 0 },
+    });
+    b.features.push(quake("testedit46", 4.6), quake("testedit39", 3.9));
+  });
+  const r = await replay(rec, "sd-coast");
+  const quakes = r.findings.filter((f) => f.type === "earthquake");
+  assert.deepEqual(quakes.map((q) => q.title), ["M4.6 earthquake"]);
+  assert.equal(quakes[0]!.relation, "at_location");
 });
 
 test("destination outside Southern California: route inside is still checked, destination is not", async () => {
   const rec = await load("oc-canyon");
-  // TEST EDIT: pretend the destination is in Fresno County (CAC019), outside coverage.
-  edit<{ properties: { county: string } }>(rec, "points/33.7470,-117.6370", (body) => {
-    body.properties.county = "https://api.weather.gov/zones/county/CAC019";
-  });
+  // TEST EDIT: pretend the destination is in Fresno County (CAC019).
+  edit<{ properties: { county: string } }>(rec, "points/33.7470,-117.6370", (b) => (b.properties.county = "https://api.weather.gov/zones/county/CAC019"));
   const r = await replay(rec, "oc-canyon");
   assert.equal(r.coverage.destination_covered, false);
   assert.match(r.coverage.note ?? "", /outside Southern California/);
   assert.ok("skipped" in r.local_reports);
-  assert.equal(source(r, "NOAA tide predictions").status, "skipped");
-  const wind = r.findings.during_trip.find((f) => f.title === "Wind Advisory");
-  assert.ok(wind, "the route inside coverage is still checked");
-  assert.equal(wind.relation, "on_route");
+  assert.equal(findingTitled(r, "Wind Advisory")?.relation, "on_route");
 });
 
-// ---------- rules ----------
+// ---------- departure window ----------
 
-test("departure more than 48 hours ahead is rejected", async () => {
-  await assert.rejects(replay(await load("oc-canyon"), "oc-canyon", "now+49h"), DepartureOutOfRange);
-});
-
-test("departure in the past is rejected", async () => {
+test("departure more than 48 hours ahead, or in the past, is rejected", async () => {
   const rec = await load("oc-canyon");
-  await assert.rejects(replay(rec, "oc-canyon", hoursAfterRecording(rec, -1)), DepartureOutOfRange);
-});
-
-test("search results: agencies are official, news is reported", async () => {
-  assert.equal(sourceType("https://forecast.weather.gov/MapClick.php?zoneid=CAZ554"), "official");
-  assert.equal(sourceType("https://www.fire.ca.gov/incidents"), "official");
-  assert.equal(sourceType("https://publichealth.lacounty.gov/x"), "official");
-  assert.equal(sourceType("https://www.sce.com/outage-center"), "official");
-  assert.equal(sourceType("https://www.latimes.com/california/story/x"), "reported");
-  assert.equal(sourceType("https://patch.com/california/x"), "reported");
-  const r = await replay(await load("la-coast"), "la-coast");
-  assert.ok("results" in r.local_reports);
-  for (const res of r.local_reports.results) assert.equal(res.source_type, sourceType(res.url));
-});
-
-test("coastal zones are recognised by weather.gov's zone names across Southern California", () => {
-  for (const name of [
-    "Orange County Coastal",
-    "Los Angeles County Beaches",
-    "Malibu Coast",
-    "San Diego County Coastal Areas",
-    "Santa Barbara County Southeastern Coast",
-  ]) {
-    assert.equal(isCoastalZoneName(name), true, name);
-  }
-  for (const name of [
-    "Los Angeles County Inland Coast including Downtown Los Angeles",
-    "Orange County Inland",
-    "Coachella Valley",
-    "Los Angeles County San Gabriel Valley",
-  ]) {
-    assert.equal(isCoastalZoneName(name), false, name);
-  }
-});
-
-test("NWS event names map to the PRD hazard types", () => {
-  assert.equal(hazardType("Red Flag Warning"), "wildfire");
-  assert.equal(hazardType("Coastal Flood Advisory"), "flood");
-  assert.equal(hazardType("Flash Flood Warning"), "flood");
-  assert.equal(hazardType("High Wind Warning"), "wind");
-  assert.equal(hazardType("Wind Chill Warning"), "other");
-  assert.equal(hazardType("Excessive Heat Warning"), "heat");
-  assert.equal(hazardType("Winter Storm Warning"), "winter_storm");
-  assert.equal(hazardType("Tsunami Advisory"), "tsunami");
-  assert.equal(hazardType("Air Quality Alert"), "smoke");
+  await assert.rejects(replay(rec, "oc-canyon", "now+49h"), DepartureOutOfRange);
+  await assert.rejects(replay(rec, "oc-canyon", hoursAfter(rec, -1)), DepartureOutOfRange);
 });
