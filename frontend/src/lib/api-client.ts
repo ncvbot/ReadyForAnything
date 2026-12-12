@@ -22,19 +22,31 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
 // Live trip check (Cloud Function "trip", functions/index.js). Set at build time by the deploy workflow.
 const TRIP_API = process.env.NEXT_PUBLIC_TRIP_API_URL;
+
+// Something always shows: if the live check is down (network error or 5xx), fall back to the sample data.
+// User errors (4xx: place not found, outside SoCal) still show as errors.
+async function live<T>(call: () => Promise<T>, fallback: () => Promise<T>): Promise<T> {
+  try {
+    return await call();
+  } catch (e) {
+    if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) throw e;
+    console.warn("Live check unavailable, showing sample data", e);
+    return fallback();
+  }
+}
 const demo = () => import("./static-backend");
 
 export const api = STATIC_DEMO ? {
-  // No live SoCal overview yet: with the live check on, the home map starts empty instead of showing samples.
-  overview: async (lang: Lang) => {
-    if (TRIP_API) throw new ApiError({ error: "upstream_unavailable", message: "No live overview yet" }, 0);
-    return (await demo()).overview(lang);
-  },
+  // No live SoCal overview yet, so the home map keeps the sample overview.
+  overview: async (lang: Lang) => (await demo()).overview(lang),
   check: async (body: CheckRequest) =>
-    TRIP_API ? request<CheckResponse>(TRIP_API, { method: "POST", body: JSON.stringify(body) }) : (await demo()).check(body),
+    TRIP_API ? live(() => request<CheckResponse>(TRIP_API, { method: "POST", body: JSON.stringify(body) }), async () => (await demo()).check(body)) : (await demo()).check(body),
   trip: async (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
     TRIP_API
-      ? request<TripResponse>(TRIP_API, { method: "POST", body: JSON.stringify({ nearby_radius_miles: 10, ...body }) })
+      ? live(
+          () => request<TripResponse>(TRIP_API, { method: "POST", body: JSON.stringify({ nearby_radius_miles: 10, ...body }) }),
+          async () => (await demo()).trip({ nearby_radius_miles: 10, ...body }),
+        )
       : (await demo()).trip({ nearby_radius_miles: 10, ...body }),
 } : {
   overview: (lang: Lang) => request<OverviewResponse>(`/api/overview?lang=${lang}`),
