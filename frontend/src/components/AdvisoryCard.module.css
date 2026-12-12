@@ -1,0 +1,53 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  scroll-margin: 16px;
+  transition: box-shadow 200ms var(--ease-out), border-color 200ms ease;
+}
+.warn { border: 2px solid var(--warn-line); }
+.reported { border: 2px dashed var(--control-soft); }
+.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint), 0 6px 18px rgb(20 33 43 / 0.1); }
+
+.head { display: flex; gap: 12px; align-items: flex-start; }
+.num, .ring {
+  width: 32px; height: 32px; border-radius: var(--r-full); flex-shrink: 0; margin-top: 8px;
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.num { background: var(--ink); color: #fff; }
+.ring { border: 3px solid var(--ink); background: var(--surface); }
+.tile {
+  width: 48px; height: 48px; border-radius: var(--r-sm); background: var(--tile); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.title { font-size: var(--fs-lg); line-height: 1.2; }
+.summary { font-size: var(--fs-body); }
+.note { font-size: var(--fs-sm); color: var(--muted); }
+.summary + .note { margin-top: -6px; }
+
+.facts {
+  margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 6px;
+  font-size: var(--fs-sm); line-height: 1.4;
+}
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+
+.source { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--surface-2); border-radius: var(--r-sm); }
+.official {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+  border-radius: var(--r-full); background: var(--accent-tint); color: var(--accent); font-size: var(--fs-sm); font-weight: 700;
+}
+.sourceName { font-size: var(--fs-sm); line-height: 1.4; }
+.quote { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.quote figcaption { font-size: var(--fs-sm); color: var(--muted); }
+.quote blockquote {
+  margin: 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-sm); font-size: var(--fs-sm); line-height: 1.45;
+}
+.view { width: 100%; font-size: 1.0625rem; }
