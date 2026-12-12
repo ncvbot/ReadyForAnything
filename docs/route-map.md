@@ -28,7 +28,6 @@ No database, no build step, and one library (`maplibre-gl`, installed by
 ```
 git clone https://github.com/ncvbot/ReadyForAnything.git
 cd ReadyForAnything
-git checkout feat/route-map
 npm install
 ```
 
@@ -202,12 +201,12 @@ Both are built from the same route, so they always agree.
   its points, assuming free-flowing traffic. It is worked out on the full
   line before thinning, so thinning does not change any time.
 - `origin` is the start, in the same form as a stop: the looked-up name and
-  position. It is an addition to `trip_details_format.txt`, which has no
-  field for the start; the hazard check reads it as an optional field.
+  position. It was added on December 12, 2026; the hazard check reads it as
+  an optional field and uses its name as the trip's "from" label.
   Its position is the place that was looked up; the first point of `path` is
   the nearest point on a road, so the two differ by a few metres.
-- The stop has no `leave_at`. `trip_details_format.txt` shows one, but the
-  front end sends only a start time (`depart`), so it was removed.
+- The stop has no `leave_at`. The first version of the format had one, but
+  the front end sends only a start time (`depart`), so it was removed.
 - `stops[0].name` is the address lookup's label when the place was looked up,
   and the name as given when it came with coordinates.
 
