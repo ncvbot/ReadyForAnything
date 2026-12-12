@@ -57,3 +57,13 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 
 .foot { padding: 1.5rem 0 2.5rem; }
 .sos { background: #fff3cd; border: 1px solid #e0c36b; padding: .75rem; border-radius: 6px; }
+
+.top-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+.lang-pick { display: flex; gap: .4rem; align-items: center; font-size: .95rem; }
+.lang-pick select { padding: .3rem .5rem; }
+
+.tr { border: 1px dashed #8a8a8a; border-radius: 6px; padding: .5rem .75rem; margin: .5rem 0; background: #fff; }
+.tr-label { font-size: .8rem; font-weight: 600; color: #5a4a00; background: #fff3cd; display: inline-block; padding: .1rem .4rem; border-radius: 3px; }
+.official { border: 2px solid var(--ok); border-radius: 6px; padding: .5rem .75rem; margin: .5rem 0; background: #eef7f0; }
+.official .tr-label { color: #fff; background: var(--ok); }
+.orig-label { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin-top: .75rem; }

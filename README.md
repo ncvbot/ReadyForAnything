@@ -35,5 +35,20 @@ Deploys run automatically on every merge to `main` (`.github/workflows/deploy-ho
 
 Manual deploy, if you have access to the Firebase project: `npx firebase-tools login`, then `npx firebase-tools deploy --only hosting --project <firebase-project-id>`.
 
+## Languages
+The site is in English, Spanish, Vietnamese, Chinese (Simplified) and Korean. See [ADR 0002](docs/adr/0002-translation.md).
+- **Site text** (buttons, labels, notices) lives in `public/i18n/<lang>.json`. Edit those files to fix wording; no API is involved. Add a key to `en.json` and every other file together.
+- **Live NWS text** (alerts, forecast) goes through `GET /api/translate`, a Cloud Function in `functions/` that fetches the text from api.weather.gov, translates it with Google Cloud Translation and caches each string in Firestore (`translations` collection). Translations are labelled as automatic, and the official English text always stays on the page.
+- **Official Spanish:** for alerts sent to phones as Wireless Emergency Alerts, NWS includes an official Spanish message in the CAP alert. Spanish readers see it first, marked as official.
+
+Run the function tests: `npm ci --prefix functions && npm test --prefix functions`.
+
+### Translation setup (one time, in the Firebase project)
+1. Put the project on the **Blaze** (pay as you go) plan. Cloud Functions need it. Google Translate gives 500,000 characters a month free, then $20 per million.
+2. Enable the **Cloud Translation API** and create a **Firestore** database (Native mode).
+3. Give the service account in `FIREBASE_SERVICE_ACCOUNT` these roles so the deploy workflow can ship functions: Cloud Functions Admin, Cloud Run Admin, Service Account User, Cloud Build Editor, Artifact Registry Admin, Firebase Rules Admin and Service Usage Consumer.
+4. Give the functions runtime service account (`<project-number>-compute@developer.gserviceaccount.com` by default) the **Cloud Translation API User** role.
+5. Optional: add a Firestore TTL policy on `translations.expireAt` so cached strings older than 90 days are deleted.
+
 ## License
 To be decided (MIT suggested for code, CC BY 4.0 for curated content).
