@@ -1,16 +1,31 @@
 {
   "hosting": {
     "site": "ready4any",
-    "public": "public",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "cleanUrls": true,
-    "rewrites": [
-      { "source": "/api/translate", "function": { "functionId": "translate", "region": "us-central1" } }
+    "public": "frontend/out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
     ],
+    "cleanUrls": true,
     "headers": [
       {
-        "source": "**/*.@(html|js|css|json)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+        "source": "/_next/static/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(html|txt|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
       }
     ]
   },
@@ -19,7 +34,12 @@
       "source": "functions",
       "codebase": "default",
       "runtime": "nodejs22",
-      "ignore": ["node_modules", "test", ".git", "*.log"]
+      "ignore": [
+        "node_modules",
+        "test",
+        ".git",
+        "*.log"
+      ]
     }
   ],
   "firestore": {

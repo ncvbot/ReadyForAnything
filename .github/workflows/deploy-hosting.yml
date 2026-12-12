@@ -1,9 +1,10 @@
 name: Deploy to Firebase Hosting
 
-# Deploys public/ to https://ready4any.web.app (site "ready4any" in Firebase project ncweblink),
-# plus the translate Cloud Function (functions/) and Firestore rules.
-# Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key). Deploying functions needs the
-# Blaze plan and extra roles on that service account; see README "Translation setup".
+# Builds the front-end prototype (frontend/, static demo with sample data) and deploys it to
+# https://ready4any.web.app (site "ready4any" in Firebase project ncweblink).
+# Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key).
+# Hosting only for now: the translate Cloud Function and Firestore rules need the Blaze plan and
+# extra roles first (README "Translation setup"); then add functions,firestore:rules to --only.
 # The project comes from repo variable FIREBASE_PROJECT_ID if set, else .firebaserc.
 on:
   push:
@@ -32,6 +33,11 @@ jobs:
           npm ci --prefix functions
           npm test --prefix functions
 
+      - name: Build front end (static demo)
+        run: |
+          npm ci --prefix frontend
+          npm run build:static --prefix frontend
+
       - name: Write service account key
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -51,7 +57,7 @@ jobs:
       - name: Deploy
         run: |
           set -o pipefail
-          if ! npx --yes firebase-tools@latest deploy --only hosting,functions,firestore:rules --project "$PROJECT_ID" --non-interactive 2>&1 | tee deploy.log; then
+          if ! npx --yes firebase-tools@latest deploy --only hosting --project "$PROJECT_ID" --non-interactive 2>&1 | tee deploy.log; then
             grep -v 'npm warn' deploy.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
             exit 1
           fi

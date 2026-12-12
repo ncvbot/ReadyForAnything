@@ -11,7 +11,8 @@
     "predev": "npm run copy-map-worker",
     "prebuild": "npm run copy-map-worker",
     "postinstall": "npm run copy-map-worker",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:static": "STATIC_EXPORT=1 next build"
   },
   "dependencies": {
     "maplibre-gl": "^6.22.0",
