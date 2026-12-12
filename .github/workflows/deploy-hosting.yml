@@ -1,6 +1,6 @@
 name: Deploy to Firebase Hosting
 
-# Deploys public/ to https://ready4any.web.app (site "ready4any" in firebase.json).
+# Deploys public/ to https://ready4any-7e8e5.web.app (site in firebase.json).
 # Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key)
 # The project comes from repo variable FIREBASE_PROJECT_ID if set, else .firebaserc.
 on:
@@ -40,9 +40,9 @@ jobs:
       - name: Create Hosting site if missing  # TEMP: first-time setup
         run: |
           set -o pipefail
-          if npx --yes firebase-tools@latest hosting:sites:get ready4any --project "$PROJECT_ID" --non-interactive >/dev/null 2>&1; then
-            echo "::notice::Site ready4any exists"
-          elif ! npx --yes firebase-tools@latest hosting:sites:create ready4any --project "$PROJECT_ID" --non-interactive 2>&1 | tee site.log; then
+          if npx --yes firebase-tools@latest hosting:sites:get ready4any-7e8e5 --project "$PROJECT_ID" --non-interactive >/dev/null 2>&1; then
+            echo "::notice::Site ready4any-7e8e5 exists"
+          elif ! npx --yes firebase-tools@latest hosting:sites:create ready4any-7e8e5 --project "$PROJECT_ID" --non-interactive 2>&1 | tee site.log; then
             grep -v 'npm warn' site.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
             exit 1
           fi

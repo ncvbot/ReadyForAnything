@@ -25,7 +25,7 @@ Developers: @fireup924, @rivacoit, @fringe-create, @wildblue-ai (area owners to 
 The app skeleton lands in milestone M0. Until then, contribute to the plan through PRs against `docs/`.
 
 ## Test site
-A static placeholder lives in `public/` and is served by Firebase Hosting at https://ready4any.web.app (site `ready4any`, see `firebase.json`). It reads live NWS alerts and the forecast in the browser for a few sample cities or your location.
+A static placeholder lives in `public/` and is served by Firebase Hosting at https://ready4any-7e8e5.web.app (site `ready4any-7e8e5`, see `firebase.json`). It reads live NWS alerts and the forecast in the browser for a few sample cities or your location.
 
 Preview locally: `npx serve public` (or any static server).
 Deploys run automatically on every merge to `main` (`.github/workflows/deploy-hosting.yml`), or from the Actions tab with "Run workflow". The workflow needs:
