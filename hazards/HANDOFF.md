@@ -25,7 +25,7 @@ Written so a teammate, or their Claude session, can pick up this step without as
 1. **A to B only**, departure **from now to 48 hours ahead** (PRD §7.4). Anything else is rejected with a clear message.
 2. **No stay length.** The destination is checked from **3 hours before arrival to 3 hours after**.
 3. **Only what touches the trip** is returned: on the route while you drive it (point hazards: within about 1 mile, per API.md), at the destination around arrival, or **near the route** (fires, quakes). Active-but-not-during-your-trip items are left out.
-   - **Nearby radius:** the request may set 10-15 miles (contract `nearby_radius_miles`); **10, decided by the team on 2026-12-12.** The front-end contract still defaults to 15: change it to 10.
+   - **Nearby radius:** the request may set 10-15 miles (contract `nearby_radius_miles`); **10, decided by the team on 2026-12-12.** The front-end contract defaults to 10 to match.
 4. **Natural hazards plus their effects** (closures, evacuations, power shutoffs, boil-water notices). No crime or ordinary crashes.
 5. **Tides: only king tides** (top 2.5% of the nearest station's highs for the year). Ordinary tides are notes.
 6. **Facts plus neutral timing hints** ("until Mon 12:00"); official text verbatim; never our own safety advice.

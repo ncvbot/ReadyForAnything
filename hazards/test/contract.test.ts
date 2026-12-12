@@ -56,3 +56,11 @@ test("nearby radius: 10 miles by default (PRD §22), up to 15 on request (contra
   assert.equal(wide.trip_response.status, "clear", "near_route never changes status");
   assert.match(wide.trip_response.summary, /1 more within 15 miles/);
 });
+
+test("test/frontend-contract.ts is an exact copy of frontend/src/lib/contract.ts", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const body = (s: string) => s.slice(s.indexOf("/**"));
+  const copy = await readFile(path.join(ROOT, "test", "frontend-contract.ts"), "utf8");
+  const real = await readFile(path.join(ROOT, "..", "frontend", "src", "lib", "contract.ts"), "utf8");
+  assert.equal(body(copy), body(real), "front-end contract changed: copy frontend/src/lib/contract.ts into test/frontend-contract.ts");
+});

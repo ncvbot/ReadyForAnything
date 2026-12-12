@@ -7,19 +7,10 @@
 // Tested end to end on 2026-12-12 with main's routing.js (commit 488e36a) and a live check of
 // Downtown LA -> Palm Springs: valid TripResponse (checked with the front end's own schema).
 //
-// Wiring into server/index.js on main (a sketch; that file is plain Node http):
-//
-//   import { handleTrip } from "../hazards/examples/trip-handler.mjs";
-//   if (req.method === "POST" && path === "/trip") {
-//     const body = JSON.parse(await readBody(req));
-//     const { status, body: out } = await handleTrip(body);
-//     res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(out));
-//     return;
-//   }
-//
-// The hazard check is TypeScript, so start the server with tsx (installed by hazards/):
-//   cd hazards && npm install && cd ..
-//   ./hazards/node_modules/.bin/tsx server/index.js
+// Wired into server/index.js as POST /trip (and /api/trip). The hazard check is TypeScript, so
+// start the server with tsx (installed by hazards/):
+//   npm install --prefix hazards
+//   npm run start:trip            # = hazards/node_modules/.bin/tsx server/index.js
 // Env (repo-root .env or hazards/.env): TAVILY_API_KEY, ANTHROPIC_API_KEY, and ORS_API_KEY for typed addresses.
 import { createRouteFromRequest, UserInputError } from "../../server/services/routing.js";
 import { DepartureOutOfRange, runCheck } from "../src/hazards.ts";
@@ -29,15 +20,17 @@ const NEARBY_MILES = 10;
 
 /**
  * @param {{ from: string, to: string, depart: string, nearby_radius_miles?: number, lang?: string }} request
- * @param {{ fast?: boolean }} [options] fast = official sources only (about 5 s); skips Tavily and Claude
+ * @param {{ fast?: boolean, route?: typeof createRouteFromRequest }} [options]
+ *   fast  = official sources only (about 5 s); skips Tavily and Claude
+ *   route = the routing call to use (server/index.js passes its rate-limited queue); defaults to routing.js
  * @returns {Promise<{ status: number, body: object }>} a TripResponse, or a contract ErrorResponse
  */
-export async function handleTrip(request, { fast = false } = {}) {
+export async function handleTrip(request, { fast = false, route = createRouteFromRequest } = {}) {
   // Routing takes the front end's request as it is: typed text or "lat,lon" for from/to, and the
   // departure chips ("now", "later_today", "tomorrow") or an exact time, resolved in one place (routing.js).
   let trip;
   try {
-    ({ trip } = await createRouteFromRequest(request, { apiKey: process.env.ORS_API_KEY }));
+    ({ trip } = await route(request, { apiKey: process.env.ORS_API_KEY }));
   } catch (e) {
     if (e instanceof UserInputError) return fail(400, e.code ?? "bad_request", e.message); // codes match the contract
     console.error("routing failed:", e.message); // e.g. ORS_API_KEY missing for a typed address

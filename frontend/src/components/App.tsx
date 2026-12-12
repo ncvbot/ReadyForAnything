@@ -127,7 +127,7 @@ export function App() {
       const prev = view;
       setView({ name: "loading", subject: `${from} → ${to}` });
       try {
-        const data = await withMinDelay(api.trip({ from, to, depart: toDepart(pt), nearby_radius_miles: 15, lang }));
+        const data = await withMinDelay(api.trip({ from, to, depart: toDepart(pt), nearby_radius_miles: 10, lang }));
         setView({ name: "trip", data, place });
       } catch (e) {
         const body = e instanceof ApiError ? e.body : null;

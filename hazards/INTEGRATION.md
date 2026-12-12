@@ -13,12 +13,15 @@ backend /trip handler        ->  routing: createRouteFromRequest(request)   (ser
 
 ## The glue: `examples/trip-handler.mjs`
 
-`handleTrip(request, { fast })` takes the front end's TripRequest as is and returns `{ status, body }`: a TripResponse, or a contract ErrorResponse (`bad_request`, `empty_query`, `location_not_found`, `outside_coverage`, `upstream_unavailable`). Wire it into `server/index.js` on main as shown at the top of that file, and start the server with tsx (the hazard check is TypeScript):
+`handleTrip(request, { fast })` takes the front end's TripRequest as is and returns `{ status, body }`: a TripResponse, or a contract ErrorResponse (`bad_request`, `empty_query`, `location_not_found`, `outside_coverage`, `upstream_unavailable`). It is wired into `server/index.js` as `POST /trip` (also `/api/trip`; add `?fast=1` for official sources only). Start the server with tsx (the hazard check is TypeScript), then point the front end at it:
 
 ```
-cd hazards && npm install && cd ..
-./hazards/node_modules/.bin/tsx server/index.js
+npm install && npm install --prefix hazards
+npm run start:trip                                  # server on http://localhost:3000
+BACKEND_URL=http://localhost:3000 npm run dev --prefix frontend
 ```
+
+Plain `npm start` still serves `/api/route`; `/trip` then answers 503 with these steps. The static demo on ready4any.web.app / wpwt.web.app keeps using the in-browser mock until the backend is deployed.
 
 Tested on 2026-12-12: main's routing (Valhalla, 1,567-point route) -> `runCheck` -> TripResponse valid under the front end's own Zod schema (Downtown LA -> Palm Springs: 2 Wind Advisories on I-10, in driving order).
 
@@ -34,11 +37,11 @@ Tested on 2026-12-12: main's routing (Valhalla, 1,567-point route) -> `runCheck`
 
 - Fast path `localReports: false` (official sources only): about 5 s.
 - Full check: about 5-10 s when Tavily's cache is warm; up to about 37 s the first time a destination is checked (live page fetches + two Claude calls).
-- The front end's `BACKEND_TIMEOUT_MS` is 15 s. Either raise it to 60000 for `/trip`, or call with `fast: true` first and the full check second.
+- The front end waits up to `BACKEND_TRIP_TIMEOUT_MS` (default 60 s) for `/trip`; other calls keep `BACKEND_TIMEOUT_MS` (15 s).
 
 ## Decisions to keep in step
 
-- **Nearby radius: 10 miles** (team decision 2026-12-12). The handler always uses 10. `frontend/src/lib/contract.ts` still defaults `nearby_radius_miles` to 15: change it to 10.
+- **Nearby radius: 10 miles** (team decision 2026-12-12). The handler always uses 10. `frontend/src/lib/contract.ts` defaults `nearby_radius_miles` to 10 to match.
 - **Departure chips** follow routing.js: `later_today` = halfway between now and midnight, `tomorrow` = noon. Departures must be from now to 48 h ahead.
 - **Status** comes from on-route advisories only; the destination counts as on route; near-route items never change status.
 

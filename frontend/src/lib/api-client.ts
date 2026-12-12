@@ -26,7 +26,7 @@ export const api = STATIC_DEMO ? {
   overview: async (lang: Lang) => (await demo()).overview(lang),
   check: async (body: CheckRequest) => (await demo()).check(body),
   trip: async (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
-    (await demo()).trip({ nearby_radius_miles: 15, ...body }),
+    (await demo()).trip({ nearby_radius_miles: 10, ...body }),
 } : {
   overview: (lang: Lang) => request<OverviewResponse>(`/api/overview?lang=${lang}`),
   check: (body: CheckRequest) => request<CheckResponse>("/api/check", { method: "POST", body: JSON.stringify(body) }),

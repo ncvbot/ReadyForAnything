@@ -108,7 +108,7 @@ export const TripRequest = z.object({
   from: z.string().trim().min(1),
   to: z.string().trim().min(1),
   depart: Depart,
-  nearby_radius_miles: z.number().min(10).max(15).default(15),
+  nearby_radius_miles: z.number().min(10).max(15).default(10),
   lang: Lang,
 });
 export type TripRequest = z.infer<typeof TripRequest>;

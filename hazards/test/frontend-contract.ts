@@ -1,6 +1,6 @@
-// VERBATIM COPY of frontend/src/lib/contract.ts from branch feat/web-prototype (commit 34d203c),
-// used only by test/contract.test.ts to check that our trip_response matches the front end exactly.
-// When the front end changes its contract, copy the new file here and run npm test.
+// COPY of frontend/src/lib/contract.ts (everything below this header), so hazards/ tests run without
+// installing the front end. test/contract.test.ts fails if the two drift: when the front end changes
+// its contract, copy the new file here and run npm test.
 /**
  * API contract between the Ready for Anything front end and the backend.
  * Human-readable version: docs/API.md. Keep the two in step.
@@ -111,7 +111,7 @@ export const TripRequest = z.object({
   from: z.string().trim().min(1),
   to: z.string().trim().min(1),
   depart: Depart,
-  nearby_radius_miles: z.number().min(10).max(15).default(15),
+  nearby_radius_miles: z.number().min(10).max(15).default(10),
   lang: Lang,
 });
 export type TripRequest = z.infer<typeof TripRequest>;

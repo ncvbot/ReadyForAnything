@@ -300,7 +300,7 @@ export function Results(props: PlaceProps | TripProps) {
             </button>
             {areaShown ? (
               <div id="area-list" className={s.list}>
-                <p className={s.areaNote}>{t("areaSummary", { n: area.length, r: props.kind === "trip" ? props.data.nearby_radius_miles : 15 })}</p>
+                <p className={s.areaNote}>{t("areaSummary", { n: area.length, r: props.kind === "trip" ? props.data.nearby_radius_miles : 10 })}</p>
                 {area.map(row)}
               </div>
             ) : null}

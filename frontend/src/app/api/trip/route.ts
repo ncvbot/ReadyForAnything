@@ -17,5 +17,7 @@ export async function POST(request: Request) {
     body: body.data,
     schema: TripResponse,
     mock: () => mockTrip(body.data),
+    // The hazard check (hazards/) takes ~5-10 s, up to ~40 s for a destination it hasn't seen yet.
+    timeoutMs: Number(process.env.BACKEND_TRIP_TIMEOUT_MS ?? 60000),
   });
 }
