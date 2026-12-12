@@ -1,0 +1,7 @@
+{
+  "trip_id": "oc-canyon",
+  "depart_at": "2026-12-12T13:00:00-08:00",
+  "origin": { "name": "Irvine Spectrum", "lat": 33.65, "lon": -117.74 },
+  "stops": [{ "name": "Silverado Canyon", "lat": 33.747, "lon": -117.637 }],
+  "path": []
+}
