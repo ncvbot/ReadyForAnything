@@ -37,6 +37,16 @@ jobs:
           echo "::notice::Key project: $KEY_PROJECT, target project: $PROJECT_ID"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
 
+      - name: Create Hosting site if missing  # TEMP: first-time setup
+        run: |
+          set -o pipefail
+          if npx --yes firebase-tools@latest hosting:sites:get ready4any --project "$PROJECT_ID" --non-interactive >/dev/null 2>&1; then
+            echo "::notice::Site ready4any exists"
+          elif ! npx --yes firebase-tools@latest hosting:sites:create ready4any --project "$PROJECT_ID" --non-interactive 2>&1 | tee site.log; then
+            grep -v 'npm warn' site.log | sed 's/\x1b\[[0-9;]*m//g' | tail -n 8 | sed 's/^/::error::/'
+            exit 1
+          fi
+
       - name: Deploy
         run: |
           set -o pipefail
