@@ -37,8 +37,9 @@ async function live<T>(call: () => Promise<T>, fallback: () => Promise<T>): Prom
 const demo = () => import("./static-backend");
 
 export const api = STATIC_DEMO ? {
-  // No live SoCal overview yet, so the home map keeps the sample overview.
-  overview: async (lang: Lang) => (await demo()).overview(lang),
+  // Live SoCal overview (weather.gov + CAL FIRE) when the live check is on; sample data if it's down.
+  overview: async (lang: Lang) =>
+    TRIP_API ? live(() => request<OverviewResponse>(TRIP_API), async () => (await demo()).overview(lang)) : (await demo()).overview(lang),
   check: async (body: CheckRequest) =>
     TRIP_API ? live(() => request<CheckResponse>(TRIP_API, { method: "POST", body: JSON.stringify(body) }), async () => (await demo()).check(body)) : (await demo()).check(body),
   trip: async (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>

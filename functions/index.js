@@ -97,12 +97,23 @@ const TAVILY_API_KEY = defineSecret('TAVILY_API_KEY');
 const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
 const ORS_API_KEY = defineSecret('ORS_API_KEY');
 const ALLOWED_ORIGINS = ['https://ready4any.web.app', 'https://wpwt.web.app', 'http://localhost:3000'];
+let overviewCache = null;
 const hits = new Map(); // per-instance rate limit: 10 checks per IP per 10 minutes (each costs Claude + Tavily calls)
 
 exports.trip = onRequest(
   { secrets: [TAVILY_API_KEY, ANTHROPIC_API_KEY, ORS_API_KEY], timeoutSeconds: 120, memory: '512MiB', maxInstances: 3, cors: ALLOWED_ORIGINS },
   async (req, res) => {
-    if (req.method !== 'POST') return res.status(405).json({ error: 'bad_request', message: 'Use POST.' });
+    if (req.method === 'GET') {
+      // SoCal overview for the home map (official sources only, cached 5 minutes per instance).
+      if (!overviewCache || Date.now() - overviewCache.at > 300_000) {
+        const { handleOverview } = await import('./build/trip.mjs');
+        const out = await handleOverview();
+        if (out.status !== 200) return res.status(out.status).json(out.body);
+        overviewCache = { at: Date.now(), body: out.body };
+      }
+      return res.set('Cache-Control', 'public, max-age=120').json(overviewCache.body);
+    }
+    if (req.method !== 'POST') return res.status(405).json({ error: 'bad_request', message: 'Use GET or POST.' });
     const ip = req.ip || 'unknown';
     const now = Date.now();
     const recent = (hits.get(ip) || []).filter((t) => now - t < 600_000);
