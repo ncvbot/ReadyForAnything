@@ -16,6 +16,11 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createRoute, UserInputError } from './services/routing.js';
+import { loadEnv } from './load-env.js';
+
+// Read keys from the project's env file, if there is one, before anything
+// looks at process.env.
+const envFileFound = loadEnv();
 
 const PORT = Number(process.env.PORT ?? 3000);
 const HOST = '127.0.0.1'; // local only; change deliberately when deploying
@@ -144,6 +149,10 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`Route map running at http://localhost:${PORT}`);
   if (!process.env.ORS_API_KEY) {
-    console.log('Note: ORS_API_KEY is not set, so typed addresses cannot be looked up ("lat,lon" still works).');
+    const reason = envFileFound
+      ? 'ORS_API_KEY is not set in the .env file'
+      : 'No .env file was found in the project root (next to package.json)';
+    console.log(`Note: ${reason}, so typed addresses cannot be looked up. Entering "lat,lon" still works.`);
+    console.log('      To fix: create .env in the project root with one line, ORS_API_KEY=<your key>, and restart.');
   }
 });

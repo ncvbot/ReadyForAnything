@@ -7,11 +7,15 @@
 //
 // Prints the trip details JSON to standard output, or writes it to --out.
 // The address lookup key is read from the ORS_API_KEY environment variable
-// (npm run route loads it from the env file); it is never printed.
+// (loaded from the env file in the project root); it is never printed.
 
 import { parseArgs } from 'node:util';
 import { writeFile } from 'node:fs/promises';
 import { createRoute, MODES, PROVIDERS } from './services/routing.js';
+import { loadEnv } from './load-env.js';
+
+// Read keys from the project's env file, if there is one.
+loadEnv();
 
 const { values } = parseArgs({
   options: {
