@@ -1,4 +1,4 @@
-# Ready for Anything
+# Wrong Place Wrong Time
 
 A free public-service website with **up-to-date, city-wide information on weather, disasters and similar emergencies** for wherever you are right now: active alerts, hazard maps, shelters, and what to do.
 

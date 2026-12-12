@@ -12,7 +12,7 @@ const atkinson = Atkinson_Hyperlegible_Next({
 });
 
 export const metadata: Metadata = {
-  title: "Ready for Anything — natural hazard advisories for Southern California",
+  title: "Wrong Place Wrong Time — natural hazard advisories for Southern California",
   description: "Check any place in Southern California, or a drive, for fire, flood, wind, heat and quake advisories. Every advisory links to its official source.",
 };
 
