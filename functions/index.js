@@ -111,8 +111,11 @@ exports.trip = onRequest(
     process.env.TAVILY_API_KEY = TAVILY_API_KEY.value();
     process.env.ANTHROPIC_API_KEY = ANTHROPIC_API_KEY.value();
     process.env.ORS_API_KEY = ORS_API_KEY.value();
-    const { handleTrip } = await import('./build/trip.mjs');
-    const { status, body } = await handleTrip(req.body || {}, { fast: req.query.fast === '1' });
+    const { handleTrip, handleCheck } = await import('./build/trip.mjs');
+    const input = req.body || {};
+    const fast = req.query.fast === '1';
+    // One function for both checks: { location } is a place check, { from, to } a trip.
+    const { status, body } = typeof input.location === 'string' ? await handleCheck(input, { fast }) : await handleTrip(input, { fast });
     res.set('Cache-Control', 'no-store').status(status).json(body);
   },
 );

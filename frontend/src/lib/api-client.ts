@@ -25,8 +25,13 @@ const TRIP_API = process.env.NEXT_PUBLIC_TRIP_API_URL;
 const demo = () => import("./static-backend");
 
 export const api = STATIC_DEMO ? {
-  overview: async (lang: Lang) => (await demo()).overview(lang),
-  check: async (body: CheckRequest) => (await demo()).check(body),
+  // No live SoCal overview yet: with the live check on, the home map starts empty instead of showing samples.
+  overview: async (lang: Lang) => {
+    if (TRIP_API) throw new ApiError({ error: "upstream_unavailable", message: "No live overview yet" }, 0);
+    return (await demo()).overview(lang);
+  },
+  check: async (body: CheckRequest) =>
+    TRIP_API ? request<CheckResponse>(TRIP_API, { method: "POST", body: JSON.stringify(body) }) : (await demo()).check(body),
   trip: async (body: Omit<TripRequest, "nearby_radius_miles"> & { nearby_radius_miles?: number }) =>
     TRIP_API
       ? request<TripResponse>(TRIP_API, { method: "POST", body: JSON.stringify({ nearby_radius_miles: 10, ...body }) })
