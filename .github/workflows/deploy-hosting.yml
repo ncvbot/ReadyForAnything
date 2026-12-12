@@ -2,7 +2,7 @@ name: Deploy to Firebase Hosting
 
 # Deploys public/ to https://ready4any.web.app (site "ready4any" in firebase.json).
 # Needs repo secret FIREBASE_SERVICE_ACCOUNT (service account JSON key)
-# and repo variable FIREBASE_PROJECT_ID.
+# The project comes from repo variable FIREBASE_PROJECT_ID if set, else .firebaserc.
 on:
   push:
     branches: [main, claude/project-thread-vgl2c3]  # TEMP: one-off deploy before merge; remove before merging
@@ -27,7 +27,8 @@ jobs:
           PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
         run: |
           if [ -z "$SA" ]; then echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is empty or missing"; exit 1; fi
-          if [ -z "$PROJECT_ID" ]; then echo "::error::Variable FIREBASE_PROJECT_ID is empty or missing"; exit 1; fi
+          if [ -z "$PROJECT_ID" ]; then PROJECT_ID=$(jq -r .projects.default .firebaserc); fi
+          echo "PROJECT_ID=$PROJECT_ID" >> "$GITHUB_ENV"
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           if ! jq -e '.type == "service_account"' "$RUNNER_TEMP/sa.json" >/dev/null; then
             echo "::error::FIREBASE_SERVICE_ACCOUNT is not a service account JSON key"; exit 1
@@ -37,8 +38,6 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
 
       - name: Deploy
-        env:
-          PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
         run: |
           set -o pipefail
           if ! npx --yes firebase-tools@latest deploy --only hosting --project "$PROJECT_ID" --non-interactive 2>&1 | tee deploy.log; then

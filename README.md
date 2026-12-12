@@ -30,7 +30,7 @@ A static placeholder lives in `public/` and is served by Firebase Hosting at htt
 Preview locally: `npx serve public` (or any static server).
 Deploys run automatically on every merge to `main` (`.github/workflows/deploy-hosting.yml`), or from the Actions tab with "Run workflow". The workflow needs:
 - repo secret `FIREBASE_SERVICE_ACCOUNT`: a service account JSON key for the Firebase project
-- repo variable `FIREBASE_PROJECT_ID`: the Firebase project ID
+- the Firebase project ID, from `.firebaserc` (`ready4any-7e8e5`), or repo variable `FIREBASE_PROJECT_ID` to override it
 
 Manual deploy, if you have access to the Firebase project: `npx firebase-tools login`, then `npx firebase-tools deploy --only hosting --project <firebase-project-id>`.
 
