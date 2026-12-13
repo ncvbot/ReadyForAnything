@@ -4,6 +4,8 @@ import type { Advisory, HazardType, OverviewResponse, Place } from "@/lib/contra
 import { useI18n, type Key } from "@/lib/i18n";
 import { AdvisoryCard } from "./AdvisoryCard";
 import { SearchBar } from "./SearchBar";
+import { Templates } from "./Templates";
+import type { Template } from "@/lib/templates";
 import { HazardIcon, Icon } from "./icons";
 import s from "./Shell.module.css";
 
@@ -21,6 +23,8 @@ type Props = {
   toggleType: (t: HazardType) => void;
   selected: Advisory | null;
   onCloseSelected: () => void;
+  onRunTemplate: (t: Template) => void;
+  templateError: { id: string; key: Key } | null;
 };
 
 /* The pin at the top: how many advisories are active, and the way into the clear map. */
@@ -142,9 +146,10 @@ export function Home(props: Props) {
               </button>
             ))}
           </div>
+          <Templates onRun={props.onRunTemplate} runError={props.templateError} />
         </div>
+        <p className={s.footNote}>{t("disclaimer")}</p>
       </div>
-      <p className={s.footNote}>{t("disclaimer")}</p>
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { groundedOnly, type CheckResponse, type Depart, type ErrorCode, type HazardType, type OverviewResponse, type Place, type TripResponse } from "@/lib/contract";
 import { api, ApiError } from "@/lib/api-client";
+import { nextLeave, type Template } from "@/lib/templates";
 import { useI18n, type Key } from "@/lib/i18n";
 import { Header } from "./Header";
 import { Home } from "./Home";
@@ -55,6 +56,7 @@ export function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const lastTrip = useRef<{ from: string; to: string } | null>(null);
   const lastPlace = useRef<string>("");
+  const [templateRun, setTemplateRun] = useState<string | null>(null); // the template whose trip is running, to show its error on its card
 
   // Overview for the pin and the live map. Re-fetch when the language changes.
   useEffect(() => {
@@ -148,6 +150,17 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
+  const runTemplate = (tpl: Template) => {
+    if (tpl.from.trim()) {
+      setTemplateRun(tpl.id);
+      trip(tpl.from, tpl.to, nextLeave(tpl.leaveAt), null);
+    } else {
+      setTemplateRun(null);
+      setQ(tpl.to);
+      check(tpl.to);
+    }
+  };
+
   const goHome = () => {
     setView({ name: "home" });
     setTripError(null);
@@ -220,6 +233,8 @@ export function App() {
             }
             selected={liveAdvisories.find((a) => a.id === selected) ?? null}
             onCloseSelected={() => setSelected(null)}
+            onRunTemplate={runTemplate}
+            templateError={tripError && templateRun ? { id: templateRun, key: tripError } : null}
           />
         ) : view.name === "loading" ? (
           <Loading subject={view.subject} />

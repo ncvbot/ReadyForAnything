@@ -7,6 +7,8 @@ import { INTL_LOCALE, useI18n, type Key } from "@/lib/i18n";
 import { AdvisoryCard } from "./AdvisoryCard";
 import { SearchBar } from "./SearchBar";
 import { Icon, statusIcon } from "./icons";
+import { timeOfDay, useTemplates } from "@/lib/templates";
+import ts from "./Templates.module.css";
 import s from "./Shell.module.css";
 
 
@@ -194,6 +196,13 @@ export function Results(props: PlaceProps | TripProps) {
   const [to, setTo] = useState(isTrip ? (data as TripResponse).to.label : (data as CheckResponse).query.label);
   const [areaOpen, setAreaOpen] = useState(false);
   const [when, setWhen] = useState(props.kind === "trip" ? props.pickTime : "");
+  const templates = useTemplates();
+  const [savedTpl, setSavedTpl] = useState(false);
+  const saveTemplate = () => {
+    if (props.kind === "trip") templates.add({ name: "", from: props.data.from.label, to: props.data.to.label, leaveAt: timeOfDay(props.pickTime) });
+    else templates.add({ name: "", from: "", to: props.data.query.label, leaveAt: "" });
+    setSavedTpl(true);
+  };
 
   const all = groundedOnly(data.advisories);
   const primary = isTrip ? all.filter((a) => a.relation === "on_route").sort((a, b) => (a.route_order ?? 99) - (b.route_order ?? 99)) : all;
@@ -278,6 +287,19 @@ export function Results(props: PlaceProps | TripProps) {
                 {stale ? t("refresh") : t("checkAgain")}
               </button>
             ) : null}
+          </p>
+          <p className={ts.saveRow}>
+            {savedTpl ? (
+              <span className={ts.saved} role="status">
+                <Icon name="clear" size={18} stroke={2.6} />
+                {t("tplSavedDone")}
+              </span>
+            ) : (
+              <button className={s.linkBtn} onClick={saveTemplate}>
+                <Icon name="bookmark" size={16} stroke={2.4} />
+                {t("tplSave")}
+              </button>
+            )}
           </p>
         </section>
 
